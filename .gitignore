@@ -3,5 +3,7 @@
 !.gitignore
 !README.md
 !LICENSE
+!functions/
+!functions/**
 !site/
 !site/**

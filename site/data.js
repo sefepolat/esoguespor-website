@@ -19,24 +19,63 @@
 
 const ANNOUNCEMENTS = [
   {
-    tag: "Yeni",
-    title: "Kulübümüz kuruldu!",
-    text: "ESOGÜ E-Spor Kulübü olarak yola çıktık. Gelişmeler için bizi takip edin.",
-    image: "img/genelduyuru.png",
-    alt: "ESOGÜ E-Spor Kulübü duyurusu"
-  },
-  {
     tag: "Kayıtlar Açık",
     title: "Aktif üye alımları başladı!",
     text: "Aramıza katılmak için kayıt formunu doldur.",
-    image: "img/kayit.png",
+    image: "img/kayit.webp",
+    width: 1920,
+    height: 1080,
     alt: "ESOGÜ E-Spor Kulübü aktif üye alımları başladı",
     link: "https://forms.gle/2fVHPdiinXh5jq6TA",
     linkText: "Forma Git"
+  },
+  {
+    tag: "Turnuva",
+    title: "Eskişehir'deki LoL Kafe Kupası Elemesi heyecanı MCY E-Spor'da başlıyor!",
+    text: "Tüm Türkiye'de 32 kafede yapılacak LoL Kafe Kupası Elemeleri'nden biri 19 Aralık 2026 Cumartesi günü MCY E-Spor internet kafesinde olacak. Unutmadan yerini ayır, playoff'a katılma şansını kaçırma!",
+    image: "img/mcy-lol-kafe-elemesi.webp",
+    width: 1920,
+    height: 1080,
+    alt: "Kafe Kupası MCY Espor Kafe Elemesi - 19 Aralık 11.00",
+    link: "https://optimi.gg/eskisehir---lol-kafe-kupasi-elemesi---mcy-espor",
+    linkText: "Kayıt Ol"
   }
 ];
 
 const EVENTS = [
-  // Örnek:
-  // { date: "2026-12-15T19:00", title: "İlk Kampüs Turnuvası", game: "VALORANT", place: "Online (Discord)", link: "https://..." }
+  {
+    date: "2026-12-19T11:00",
+    title: "Eskişehir - LoL Kafe Kupası Elemesi - MCY Espor",
+    game: "League of Legends",
+    gameCode: "lol",
+    place: "MCY E-spor internet kafe",
+    placeLink: "https://maps.app.goo.gl/2UEf1bvgTjZJKhNy7",
+    prize: "Kafe Kupası Play-off Aşaması Katılım Hakkı + Kupa Bardak",
+    status: "Kayıtlar Açık",
+    link: "https://optimi.gg/eskisehir---lol-kafe-kupasi-elemesi---mcy-espor",
+    linkText: "Kayıt Ol"
+  }
+];
+
+const FAQS = [
+  {
+    q: "Kulübe katılmak için belirli bir rank veya seviye gerekiyor mu?",
+    a: "Hayır. İster rekabetçi turnuvalarda mücadele etmek iste, ister haftalık topluluk lobilerinde keyifli vakit geçir; her seviyeden ESOGÜ öğrencisine kapımız açık."
+  },
+  {
+    q: "Sadece Eskişehir Osmangazi Üniversitesi öğrencileri mi katılabilir?",
+    a: "Resmi kulüp üyeliği ESOGÜ öğrencilerine yöneliktir. Ancak sesli iletişim kanalımızdaki topluluk sohbetlerine ve açık duyurularımıza oyun kültürünü paylaşan tüm arkadaşlarımız katılabilir."
+  },
+  {
+    q: "LoL, VALORANT ve TFT dışında başka oyunlar da oynanıyor mu?",
+    a: "Ana turnuva odağımız bu üç oyun olsa da sesli iletişim kanalımızda farklı oyunlar için de takım arkadaşları bulabilir, topluluk taleplerine göre düzenlenen özel etkinliklere katılabilirsin."
+  },
+  {
+    q: "Oyuncu olmak dışında organizasyon, tasarım veya yayın ekibinde yer alabilir miyim?",
+    a: "Kesinlikle! Yeni kurulan dinamik bir topluluk olarak grafik tasarım, sosyal medya, video kurgu, turnuva organizasyonu ve yayın alanlarında birlikte üretmek isteyen tüm arkadaşlarımızı bekliyoruz. Kayıt formunda ilgi alanını belirtmen yeterli."
+  },
+  {
+    q: "Kulüp üyeliği ve etkinliklere katılım ücretli mi?",
+    a: "Hayır, kulübümüze üyelik ve düzenlediğimiz topluluk etkinliklerine katılım tamamen ücretsizdir."
+  }
 ];

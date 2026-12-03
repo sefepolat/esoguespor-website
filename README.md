@@ -107,8 +107,8 @@ Duyurular ve etkinlikler tek bir merkezden, `site/data.js` dosyasından yönetil
   date: "2026-12-15T19:00",
   title: "Kampüs İçi VALORANT Turnuvası",
   game: "VALORANT",
-  place: "Online (Discord)",
-  link: "https://discord.gg/J4FfApZ74g"
+  place: "Online // Sesli İletişim Kanalı",
+  link: "https://esoguespor.pages.dev/sesli-kanal"
 }
 ```
 
@@ -156,7 +156,6 @@ git push origin main
 ## 📬 İletişim & Topluluk
 
 - **Resmi E-Posta:** [espor.esogu@gmail.com](mailto:espor.esogu@gmail.com)
-- **Discord Sunucusu:** [discord.gg/J4FfApZ74g](https://discord.gg/J4FfApZ74g)
 - **Instagram:** [@esogu_espor](https://www.instagram.com/esogu_espor/)
 - **LinkedIn:** [ESOGÜ E-Spor Kulübü](https://www.linkedin.com/company/esoguespor/)
 - **Üniversite:** Eskişehir Osmangazi Üniversitesi (ESOGÜ), Eskişehir / Türkiye
