@@ -1,7 +1,6 @@
 # Varsayılan olarak her şeyi yoksay, sadece aşağıdakileri dahil et
 *
 !.gitignore
-!netlify.toml
 !README.md
 !LICENSE
 !site/

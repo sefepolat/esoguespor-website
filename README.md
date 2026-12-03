@@ -1,13 +1,13 @@
 # ESOGÜ E-Spor Kulübü — Resmi Web Sitesi
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/deploy-status)](https://app.netlify.com/)
+[![Cloudflare Pages](https://img.shields.io/badge/Hosted%20on-Cloudflare%20Pages-F38020?logo=cloudflarepages&logoColor=white)](https://esoguespor.pages.dev/)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](https://github.com/sefepolat/esoguespor-website)
 [![Tech Stack](https://img.shields.io/badge/stack-HTML5%20%7C%20CSS3%20%7C%20Vanilla%20JS-orange)](https://github.com/sefepolat/esoguespor-website)
 [![License: MIT](https://img.shields.io/badge/License-MIT%20%2B%20Brand%20Reserved-blue.svg)](LICENSE)
 
 Eskişehir Osmangazi Üniversitesi E-Spor Kulübü'nün resmi web sitesi. **League of Legends**, **VALORANT** ve **Teamfight Tactics** odaklı rekabetçi oyuncu topluluğumuzu, turnuvalarımızı, duyurularımızı ve kurumsal iş birliklerimizi tek bir modern merkezde buluşturur.
 
-Ağır framework'ler veya derleme (build) bağımlılıkları yerine; **saf HTML5, modern CSS3 ve Vanilla ES6+ JavaScript** mimarisiyle, en yüksek performans ve erişilebilirlik standartlarında geliştirilmiştir. [Netlify](https://www.netlify.com/) üzerinde statik olarak yayınlanır.
+Ağır framework'ler veya derleme (build) bağımlılıkları yerine; **saf HTML5, modern CSS3 ve Vanilla ES6+ JavaScript** mimarisiyle, en yüksek performans ve erişilebilirlik standartlarında geliştirilmiştir. [Cloudflare Pages](https://pages.cloudflare.com/) üzerinde statik olarak yayınlanır: **[esoguespor.pages.dev](https://esoguespor.pages.dev/)**
 
 ---
 
@@ -44,7 +44,6 @@ Tüm yazı tipleri harici CDN gecikmelerini önlemek amacıyla yerel `.woff2` ol
 
 ```
 .
-├── netlify.toml        # Netlify yayın yapılandırması (publish = "site")
 ├── .gitignore          # Sadece site/ ve ana yapılandırma dosyalarını repoya dahil eder
 ├── README.md           # Proje dokümantasyonu
 ├── LICENSE             # Telif ve lisans bilgileri
@@ -54,7 +53,7 @@ Tüm yazı tipleri harici CDN gecikmelerini önlemek amacıyla yerel `.woff2` ol
     ├── script.js       # Mikro etkileşimler, slider ve animasyon motoru
     ├── data.js         # Duyurular ve etkinlik veri tabanı (JSON mantığı)
     ├── 404.html        # Özel 404 sayfası
-    ├── _headers        # Netlify güvenlik ve önbellekleme kuralları
+    ├── _headers        # Cloudflare Pages güvenlik ve önbellekleme kuralları
     ├── robots.txt      # Arama motoru indeksleme rehberi
     ├── sitemap.xml     # Site haritası
     ├── fonts/          # Yerel font dosyaları (.woff2)
@@ -117,9 +116,9 @@ Duyurular ve etkinlikler tek bir merkezden, `site/data.js` dosyasından yönetil
 
 ---
 
-## 🚀 Canlıya Alma (Netlify Deployment)
+## 🚀 Canlıya Alma (Cloudflare Pages Deployment)
 
-Depo doğrudan Netlify CI/CD hattına bağlıdır. `main` dalına push edilen her commit otomatik olarak test edilir ve 30-40 saniye içinde canlıya alınır:
+Depo doğrudan Cloudflare Pages CI/CD hattına bağlıdır. `main` dalına push edilen her commit otomatik olarak yayınlanır:
 
 ```bash
 git add site/ README.md
@@ -127,10 +126,11 @@ git commit -m "feat: yeni duyuru ve etkinlikler eklendi"
 git push origin main
 ```
 
-**Netlify Dağıtım Parametreleri:**
-- **Base directory:** *(Boş)*
+**Cloudflare Pages Dağıtım Parametreleri:**
+- **Production branch:** `main`
 - **Build command:** *(Boş)*
-- **Publish directory:** `site`
+- **Build output directory:** `site`
+- **Build watch paths (Include):** `site/*`
 
 ---
 
