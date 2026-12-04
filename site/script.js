@@ -535,7 +535,7 @@
     // 3. 3D Interactive Tilt (Hero Logo & Oyun Kartları - Belirgin ve Güçlü)
     const tiltElements = document.querySelectorAll('.tilt-element');
     tiltElements.forEach(el => {
-      const isHeroLogo = el.classList.contains('hero-logo');
+      const isHeroLogo = el.classList.contains('hero-logo-wrap') || el.classList.contains('hero-logo');
       const maxRot = isHeroLogo ? 18 : 8; // Hero logosunda 18 derece belirgin eğim
       const maxScale = isHeroLogo ? 1.05 : 1.02;
 
@@ -589,6 +589,7 @@
       setTimeout(() => { toastEl.hidden = true; }, 260);
     }, 2800);
   }
+  window.showEsoguToast = showToast;
 
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {

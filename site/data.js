@@ -15,7 +15,22 @@
  *   title, game, place : metin
  *   link  : (opsiyonel) kayıt/bilgi bağlantısı
  *   Etkinlik listesi boşsa "Etkinlikler" bölümü ve menü bağlantısı gizlenir.
+ *
+ * DÖNEMSEL TEMA (SEASONAL_THEME) — Ana site ve Player Pass (/pass) için ortak:
+ *   "auto"       : Takvime göre otomatik çalışır.
+ *                  1. Öncelik (Her zaman ezer): 10 Kasım, 29 Ekim (28-30 Eki),
+ *                     19 Mayıs (18-20 May), 23 Nisan (22-24 Nis), 30 Ağustos (29-31 Ağu)
+ *                  2. Öncelik: Kış (1 Ara–7 Oca), Bahar/Sakura (21 Mar–15 Nis),
+ *                     Hoş Geldin Kampüs (15 Eyl–10 Eki),
+ *                     Cadılar Bayramı (24 Eki–2 Kas, 28-30 Eki hariç),
+ *                     Sonbahar (11 Eki–30 Kas, Cadılar Bayramı & 10 Kas hariç)
+ *   "finals"     : Final Haftası modu (manuel; Milli Bayramlar yine önceliklidir)
+ *   "tournament" : Büyük Turnuva / Şampiyonluk modu (manuel; Milli Bayramlar yine önceliklidir)
+ *   "winter" / "sakura" / "autumn" / "campus" / "halloween" / "oct29" / "may19" / "apr23" / "aug30" / "nov10"
+ *   "none"       : Tüm dönemsel temaları kapatır
+ *   Not: Canlıda herhangi bir temayı test etmek için adresin sonuna ?theme=winter veya ?theme=oct29 ekleyebilirsiniz.
  */
+const SEASONAL_THEME = "auto";
 
 const ANNOUNCEMENTS = [
   {

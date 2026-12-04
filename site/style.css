@@ -210,13 +210,10 @@ img { max-width: 100%; display: block; }
 }
 .hero-copy { position: relative; z-index: 1; }
 .hero-logo {
-  position: relative; z-index: 1; justify-self: center; width: min(390px, 100%);
+  position: relative; z-index: 1; width: 100%;
   height: auto;
   filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.65));
   transition: transform 0.5s var(--ease-spring);
-}
-.hero-logo:hover {
-  transform: scale(1.02);
 }
 
 /* Teknik Eyebrow Badge */
@@ -1158,7 +1155,7 @@ footer {
 /* Mobil Uyumluluk */
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; text-align: center; padding-top: 104px; }
-  .hero-logo { order: -1; width: min(240px, 60vw); }
+  .hero-logo-wrap { order: -1; width: min(240px, 60vw); }
   .hero .actions, .chips { justify-content: center; }
   .hero-sub { margin-inline: auto; }
   .about-grid, .games2, .duo, .faq-grid { grid-template-columns: 1fr; gap: 24px; }

@@ -21,10 +21,12 @@
   <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/pass.css?v=3">
+  <link rel="stylesheet" href="/themes.css?v=1">
 </head>
 
-<body>
+<body class="pass-page">
   <div class="bg-grid-parallax" aria-hidden="true"></div>
+  <canvas class="season-canvas" id="season-canvas" aria-hidden="true" hidden></canvas>
 
   <header class="pass-topbar">
     <a class="back-link" href="/">
@@ -32,9 +34,11 @@
       <span>ESOGÜ E-SPOR</span>
     </a>
     <span class="topbar-tag">PLAYER PASS</span>
+    <div class="season-lights" id="season-lights" aria-hidden="true" hidden></div>
   </header>
 
   <main class="pass-main">
+    <div class="season-badge pass-season-badge" id="season-badge" hidden></div>
 
     <!-- Yalnızca localhost / yerel geliştirme ortamında görünen tasarım önizleme çubuğu -->
     <div id="localPreviewBar" class="local-preview-bar" hidden>
@@ -225,6 +229,10 @@
     </section>
   </main>
 
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/data.js?v=12"></script>
+  <script src="/themes.js?v=1"></script>
   <script src="/qr.js?v=2"></script>
   <script src="/pass.js?v=2"></script>
 </body>

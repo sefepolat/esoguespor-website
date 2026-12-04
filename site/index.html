@@ -29,7 +29,8 @@
   <link rel="preload" href="fonts/clash-display-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="themes.css?v=1">
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
@@ -53,6 +54,8 @@
 
   <!-- Gerçek Parallax Grid Katmanı -->
   <div class="bg-grid-parallax" aria-hidden="true"></div>
+  <!-- Dönemsel Tema Canvas Katmanı (Sadece aktif temada açılır) -->
+  <canvas class="season-canvas" id="season-canvas" aria-hidden="true" hidden></canvas>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
@@ -162,12 +165,14 @@
       <a href="#katil" class="nav-cta">Katıl</a>
     </nav>
     <div class="scroll-progress-bar" aria-hidden="true"></div>
+    <div class="season-lights" id="season-lights" aria-hidden="true" hidden></div>
   </header>
 
   <main id="top">
     <!-- HERO: iki sütun, sola hizalı -->
     <section class="hero">
       <div class="hero-copy">
+        <div class="season-badge" id="season-badge" hidden></div>
         <h1>ESOGÜ <span>E-Spor</span> Kulübü</h1>
         <p class="hero-sub">Eskişehir Osmangazi Üniversitesi'nde rekabetçi ruhu, takım disiplinini ve oyun tutkusunu tek
           çatı altında buluşturuyoruz.</p>
@@ -185,9 +190,126 @@
           <li>Teamfight Tactics</li>
           <li>Turnuva & Topluluk</li>
         </ul>
+        <div class="countdown-card" id="winter-countdown" hidden></div>
       </div>
-      <img class="hero-logo tilt-element" src="img/logo-400.webp" width="400" height="400"
-        alt="ESOGÜ E-Spor Kulübü logosu" fetchpriority="high">
+      <div class="hero-logo-wrap tilt-element">
+        <svg class="santa-hat" viewBox="0 0 140 112" aria-hidden="true">
+          <defs>
+            <linearGradient id="hatRed" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e63946" />
+              <stop offset="65%" stop-color="#c1121f" />
+              <stop offset="100%" stop-color="#8b0d16" />
+            </linearGradient>
+            <linearGradient id="hatFur" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#d7e8f7" />
+            </linearGradient>
+          </defs>
+          <path d="M18 76 C22 24, 62 6, 98 22 C116 30, 124 46, 120 62 C112 52, 98 46, 86 50 C88 60, 88 68, 86 76 Z" fill="url(#hatRed)" />
+          <path d="M30 68 C35 32, 64 18, 92 27" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="4" stroke-linecap="round" />
+          <rect x="8" y="68" width="88" height="22" rx="11" fill="url(#hatFur)" />
+          <ellipse cx="26" cy="77" rx="10" ry="7" fill="#ffffff" opacity="0.7" />
+          <ellipse cx="52" cy="76" rx="12" ry="7" fill="#ffffff" opacity="0.6" />
+          <ellipse cx="78" cy="77" rx="10" ry="7" fill="#ffffff" opacity="0.7" />
+          <circle cx="122" cy="65" r="13" fill="url(#hatFur)" />
+          <circle cx="118" cy="61" r="4" fill="#ffffff" opacity="0.85" />
+        </svg>
+
+        <!-- Milli Bayramlar: Dalgalanan Türk Bayrağı -->
+        <svg class="hero-emblem hero-emblem-tr" viewBox="0 0 130 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="trFlagRed" x1="0" y1="0" x2="1" y2="0.2">
+              <stop offset="0%" stop-color="#e30a17" />
+              <stop offset="45%" stop-color="#f21b28" />
+              <stop offset="72%" stop-color="#c40814" />
+              <stop offset="100%" stop-color="#e30a17" />
+            </linearGradient>
+          </defs>
+          <line x1="16" y1="14" x2="16" y2="92" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" />
+          <circle cx="16" cy="12" r="4.5" fill="#fbbf24" />
+          <path d="M18 18 C42 10, 68 26, 94 18 C104 15, 112 16, 118 19 L118 72 C108 69, 98 69, 88 73 C64 81, 40 65, 18 73 Z" fill="url(#trFlagRed)" />
+          <circle cx="52" cy="45" r="13.5" fill="#ffffff" />
+          <circle cx="56" cy="45" r="10.8" fill="url(#trFlagRed)" />
+          <polygon fill="#ffffff" points="73,37 75.3,42.3 81,42.6 76.6,46.2 78,51.8 73,48.6 68,51.8 69.4,46.2 65,42.6 70.7,42.3" />
+        </svg>
+
+        <!-- Bahar / Sakura: Kiraz Çiçeği Dalı -->
+        <svg class="hero-emblem hero-emblem-sakura" viewBox="0 0 140 120" aria-hidden="true">
+          <path d="M12 88 C36 68, 66 52, 118 30" fill="none" stroke="#6b4238" stroke-width="5" stroke-linecap="round" />
+          <path d="M56 58 C66 40, 80 28, 96 18" fill="none" stroke="#7c4f44" stroke-width="3.2" stroke-linecap="round" />
+          <ellipse cx="40" cy="76" rx="11" ry="5" transform="rotate(-32 40 76)" fill="#52b788" />
+          <ellipse cx="102" cy="44" rx="10" ry="4.5" transform="rotate(24 102 44)" fill="#74c69d" />
+          <g transform="translate(78, 44)">
+            <ellipse cx="0" cy="-13" rx="8" ry="12" fill="#f9a8d4" />
+            <ellipse cx="12" cy="-4" rx="8" ry="12" transform="rotate(72 12 -4)" fill="#fbcfe8" />
+            <ellipse cx="8" cy="11" rx="8" ry="12" transform="rotate(144 8 11)" fill="#f9a8d4" />
+            <ellipse cx="-8" cy="11" rx="8" ry="12" transform="rotate(216 -8 11)" fill="#fbcfe8" />
+            <ellipse cx="-12" cy="-4" rx="8" ry="12" transform="rotate(288 -12 -4)" fill="#f9a8d4" />
+            <circle cx="0" cy="0" r="5" fill="#fde68a" />
+          </g>
+          <g transform="translate(110, 26) scale(0.72)">
+            <ellipse cx="0" cy="-13" rx="8" ry="12" fill="#fbcfe8" />
+            <ellipse cx="12" cy="-4" rx="8" ry="12" transform="rotate(72 12 -4)" fill="#f472b6" />
+            <ellipse cx="8" cy="11" rx="8" ry="12" transform="rotate(144 8 11)" fill="#fbcfe8" />
+            <ellipse cx="-8" cy="11" rx="8" ry="12" transform="rotate(216 -8 11)" fill="#f9a8d4" />
+            <ellipse cx="-12" cy="-4" rx="8" ry="12" transform="rotate(288 -12 -4)" fill="#fbcfe8" />
+            <circle cx="0" cy="0" r="5" fill="#fef08a" />
+          </g>
+          <g transform="translate(46, 56) scale(0.62)">
+            <ellipse cx="0" cy="-12" rx="8" ry="11" fill="#f472b6" />
+            <ellipse cx="11" cy="-3" rx="8" ry="11" transform="rotate(72 11 -3)" fill="#fbcfe8" />
+            <ellipse cx="7" cy="10" rx="8" ry="11" transform="rotate(144 7 10)" fill="#f9a8d4" />
+            <ellipse cx="-7" cy="10" rx="8" ry="11" transform="rotate(216 -7 10)" fill="#fbcfe8" />
+            <ellipse cx="-11" cy="-3" rx="8" ry="11" transform="rotate(288 -11 -3)" fill="#f472b6" />
+            <circle cx="0" cy="0" r="4.5" fill="#fde68a" />
+          </g>
+        </svg>
+
+        <!-- Cadılar Bayramı: Şık Cadı Şapkası -->
+        <svg class="hero-emblem hero-emblem-halloween" viewBox="0 0 148 118" aria-hidden="true">
+          <defs>
+            <linearGradient id="witchBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4c1d95" />
+              <stop offset="60%" stop-color="#2e1065" />
+              <stop offset="100%" stop-color="#170838" />
+            </linearGradient>
+          </defs>
+          <path d="M28 84 L58 24 C66 10, 84 6, 108 16 C92 22, 86 32, 92 48 L108 84 Z" fill="url(#witchBody)" />
+          <path d="M33 74 C56 68, 82 68, 104 74 L108 84 C82 78, 56 78, 28 84 Z" fill="#F4A261" />
+          <rect x="61" y="68" width="18" height="14" rx="3" fill="none" stroke="#fef08a" stroke-width="3" />
+          <ellipse cx="70" cy="86" rx="60" ry="14" fill="#230b4d" stroke="#7c3aed" stroke-width="1.5" />
+          <path d="M52 60 L66 26 C72 17, 82 14, 94 17" fill="none" stroke="rgba(196, 181, 253, 0.35)" stroke-width="3" stroke-linecap="round" />
+        </svg>
+
+        <!-- Sonbahar: Kehribar & Kızıl Çınar Yaprakları -->
+        <svg class="hero-emblem hero-emblem-autumn" viewBox="0 0 140 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="mapleMain" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fbbf24" />
+              <stop offset="55%" stop-color="#ea580c" />
+              <stop offset="100%" stop-color="#9a3412" />
+            </linearGradient>
+            <linearGradient id="mapleSub" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#b91c1c" />
+            </linearGradient>
+          </defs>
+          <path d="M16 92 C40 72, 68 56, 114 34" fill="none" stroke="#78350f" stroke-width="4.5" stroke-linecap="round" />
+          <g transform="translate(82, 48) rotate(18)">
+            <path d="M0 -30 L7 -14 L22 -18 L12 -4 L26 6 L10 10 L12 22 L0 14 L-12 22 L-10 10 L-26 6 L-12 -4 L-22 -18 L-7 -14 Z" fill="url(#mapleMain)" />
+            <path d="M0 16 L0 -22 M0 2 L14 -8 M0 2 L-14 -8" stroke="rgba(254, 243, 199, 0.45)" stroke-width="1.6" stroke-linecap="round" fill="none" />
+          </g>
+          <g transform="translate(46, 62) rotate(-26) scale(0.68)">
+            <path d="M0 -28 L7 -13 L21 -16 L11 -3 L24 6 L9 9 L11 20 L0 13 L-11 20 L-9 9 L-24 6 L-11 -3 L-21 -16 L-7 -13 Z" fill="url(#mapleSub)" />
+          </g>
+          <g transform="translate(112, 28) rotate(38) scale(0.54)">
+            <path d="M0 -28 L7 -13 L21 -16 L11 -3 L24 6 L9 9 L11 20 L0 13 L-11 20 L-9 9 L-24 6 L-11 -3 L-21 -16 L-7 -13 Z" fill="#fbbf24" />
+          </g>
+        </svg>
+
+        <img class="hero-logo" src="img/logo-400.webp" width="400" height="400"
+          alt="ESOGÜ E-Spor Kulübü logosu" fetchpriority="high">
+      </div>
     </section>
 
     <div id="icerik"></div>
@@ -477,6 +599,23 @@
   </main>
 
   <footer>
+    <svg class="footer-snow" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="snowRidgeFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e8f5ff" stop-opacity="0.88" />
+          <stop offset="32%" stop-color="#9cc6e8" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#060812" stop-opacity="1" />
+        </linearGradient>
+        <linearGradient id="snowRidgeBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#cfe8ff" stop-opacity="0.45" />
+          <stop offset="55%" stop-color="#0d1733" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#060812" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#snowRidgeBack)" d="M0 30 C160 10, 310 38, 490 22 C670 6, 840 36, 1040 18 C1220 4, 1340 28, 1440 20 L1440 56 L0 56 Z" />
+      <path fill="url(#snowRidgeFront)" d="M0 34 C130 22, 240 40, 390 28 C540 16, 680 38, 860 24 C1040 10, 1190 36, 1330 24 C1385 19, 1415 24, 1440 28 L1440 56 L0 56 Z" />
+      <path fill="none" stroke="rgba(240, 249, 255, 0.85)" stroke-width="2" d="M0 34 C130 22, 240 40, 390 28 C540 16, 680 38, 860 24 C1040 10, 1190 36, 1330 24 C1385 19, 1415 24, 1440 28" />
+    </svg>
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="img/logo-96.png" width="48" height="46" alt="">
@@ -502,8 +641,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data.js?v=11"></script>
-  <script src="script.js?v=11"></script>
+  <script src="data.js?v=12"></script>
+  <script src="script.js?v=12"></script>
+  <script src="themes.js?v=1"></script>
 </body>
 
 </html>
