@@ -32,7 +32,7 @@ const ANNOUNCEMENTS = [
   {
     tag: "Turnuva",
     title: "Eskişehir'deki LoL Kafe Kupası Elemesi heyecanı MCY E-Spor'da başlıyor!",
-    text: "Tüm Türkiye'de 32 kafede yapılacak LoL Kafe Kupası Elemeleri'nden biri 19 Aralık 2026 Cumartesi günü MCY E-Spor internet kafesinde olacak. Unutmadan yerini ayır, playoff'a katılma şansını kaçırma!",
+    text: "Tüm Türkiye'de 32 kafede yapılacak LoL Kafe Kupası Elemeleri'nden biri 19 Aralık 2026 Cumartesi günü MCY E-Spor internet kafede olacak. Unutmadan yerini ayır, playoff'a katılma şansını kaçırma!",
     image: "img/mcy-lol-kafe-elemesi.webp",
     width: 1920,
     height: 1080,
@@ -53,6 +53,18 @@ const EVENTS = [
     prize: "Kafe Kupası Play-off Aşaması Katılım Hakkı + Kupa Bardak",
     status: "Kayıtlar Açık",
     link: "https://optimi.gg/eskisehir---lol-kafe-kupasi-elemesi---mcy-espor",
+    linkText: "Kayıt Ol"
+  },
+  {
+    date: "2026-12-20T11:00",
+    title: "Eskişehir - LoL Kafe Kupası Elemesi - LEO Game Center",
+    game: "League of Legends",
+    gameCode: "lol",
+    place: "LEO Game Center internet kafe",
+    placeLink: "https://maps.app.goo.gl/EYPMBnXbFPNNKyiSA",
+    prize: "Kafe Kupası Play-off Aşaması Katılım Hakkı + Kupa Bardak",
+    status: "Kayıtlar Açık",
+    link: "https://optimi.gg/eskisehir---lol-kafe-kupasi-elemesi---leo-game-center",
     linkText: "Kayıt Ol"
   }
 ];
