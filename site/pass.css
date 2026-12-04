@@ -274,6 +274,30 @@ body {
   line-height: 1.5;
 }
 
+.join-promo {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.join-promo a {
+  color: var(--orange);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.join-promo a:hover {
+  color: #ffc594;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .verify-mode-pill {
   text-align: center;
   font-family: var(--font-mono);

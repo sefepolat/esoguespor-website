@@ -155,13 +155,13 @@ img { max-width: 100%; display: block; }
   font-weight: 700; font-size: 1.15rem; letter-spacing: 0.01em;
 }
 .brand img { height: 42px; width: auto; }
-.nav nav { display: flex; align-items: center; gap: 28px; }
+.nav nav { display: flex; align-items: center; gap: 22px; }
 .nav nav a {
   position: relative;
   color: var(--muted); font-size: .92rem; font-weight: 500;
   transition: color .2s ease;
 }
-.nav nav a:not(.nav-cta)::after {
+.nav nav a:not(.nav-cta):not(.nav-pass)::after {
   content: "";
   position: absolute;
   left: 0;
@@ -175,8 +175,20 @@ img { max-width: 100%; display: block; }
   transition: transform .25s var(--ease-spring);
 }
 .nav nav a:hover,
-.nav nav a:not(.nav-cta).active { color: var(--teal); }
-.nav nav a:not(.nav-cta).active::after { transform: scaleX(1); }
+.nav nav a:not(.nav-cta):not(.nav-pass).active { color: var(--teal); }
+.nav nav a:not(.nav-cta):not(.nav-pass).active::after { transform: scaleX(1); }
+.nav nav .nav-pass {
+  color: var(--teal); border: 1px solid rgba(104, 182, 186, 0.38);
+  padding: 7px 14px; border-radius: 8px; font-weight: 600;
+  font-family: var(--font-mono); font-size: .82rem; letter-spacing: .03em;
+  background: rgba(104, 182, 186, 0.08);
+  white-space: nowrap;
+  transition: transform .2s var(--ease-spring), background .2s ease, border-color .2s ease, color .2s ease;
+}
+.nav nav .nav-pass:hover {
+  background: var(--teal); color: #090c19; border-color: var(--teal);
+  transform: translateY(-1px);
+}
 .nav nav .nav-cta {
   color: var(--orange); border: 1px solid rgba(244, 162, 97, 0.4);
   padding: 7px 18px; border-radius: 8px; font-weight: 600;
@@ -1054,6 +1066,23 @@ footer {
 .footer-brand img { width: 44px; height: auto; }
 .footer-brand strong { font-size: 1.05rem; }
 .footer-brand p { color: var(--muted); font-size: .88rem; }
+.footer-right {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.footer-pass-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: .8rem; font-weight: 700;
+  color: var(--teal); padding: 6px 12px; border-radius: 8px;
+  border: 1px solid rgba(104, 182, 186, 0.28);
+  background: rgba(104, 182, 186, 0.07);
+  transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+.footer-pass-link .icon { width: 15px; height: 15px; }
+.footer-pass-link:hover {
+  background: rgba(104, 182, 186, 0.18);
+  border-color: var(--teal);
+  color: #ffffff;
+}
 .copyright { margin: 0; color: #a4adc6; font-size: .88rem; opacity: .88; }
 
 /* Yukarı Çık (Back to Top) Butonu */
@@ -1146,8 +1175,9 @@ footer {
   }
   .nav nav.open { display: flex; }
   .nav nav a { padding: 14px 24px; }
-  .nav nav a:not(.nav-cta)::after { display: none; }
-  .nav nav a:not(.nav-cta).active { background: rgba(104, 182, 186, 0.08); }
+  .nav nav a:not(.nav-cta):not(.nav-pass)::after { display: none; }
+  .nav nav a:not(.nav-cta):not(.nav-pass).active { background: rgba(104, 182, 186, 0.08); }
+  .nav nav .nav-pass { margin: 8px 24px 4px; text-align: center; }
   .nav nav .nav-cta { margin: 8px 24px 16px; text-align: center; }
   .arrow { display: none; }
 }
