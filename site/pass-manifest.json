@@ -1,0 +1,21 @@
+{
+  "name": "ESOGÜ E-Spor Player Pass",
+  "short_name": "ESOGÜ Pass",
+  "description": "ESOGÜ E-Spor Kulübü QR Doğrulamalı Dijital Üye Kartı",
+  "start_url": "/pass",
+  "display": "standalone",
+  "background_color": "#090c19",
+  "theme_color": "#090c19",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    }
+  ]
+}

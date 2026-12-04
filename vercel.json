@@ -10,6 +10,10 @@
     {
       "source": "/sesli-kanal",
       "destination": "/api/sesli-kanal"
+    },
+    {
+      "source": "/pass/:code",
+      "destination": "/pass.html"
     }
   ],
   "headers": [
