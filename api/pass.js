@@ -1,18 +1,19 @@
 /**
  * ESOGÜ E-Spor Kulübü — Dijital Player Pass Doğrulama API'si (Vercel Serverless)
  *
- * Google E-Tablo (Web'de Yayınla -> CSV) bağlantısını yalnızca sunucu tarafında
- * okur (PASS_SHEET_CSV_URL env değişkeni). İstemciye asla tüm üye listesini vermez;
- * yalnızca sorgulanan tek üyenin halka açık kart bilgilerini döndürür.
+ * İki güvenli doğrulama modunu destekler:
+ *   1. Özel Token ile:   GET /api/pass?id=<TOKEN>       (Tek tık link & Kafe QR doğrulama)
+ *   2. Kod + PIN ile:    GET /api/pass?code=ESOGU-042&pin=4821  (Yedek manuel giriş)
  *
- * Desteklenen tablo sütunları (başlık sırası veya büyük/küçük harf fark etmez):
- *   - UyeKodu  (zorunlu, örn: ESOGU-042)
- *   - AdSoyad  (zorunlu, örn: Kadir Yılmaz)
- *   - Nickname (opsiyonel, örn: KadirGG)
- *   - Statu    (Aktif Üye | Takım Oyuncusu | Yönetim Kurulu)
- *   - Donem    (örn: 2026-2027)
+ * Desteklenen Google E-Tablo sütunları:
+ *   - Üye Kodu (zorunlu, örn: ESOGU-042)
+ *   - Ad Soyad (zorunlu)
+ *   - Nickname (opsiyonel)
+ *   - Statü    (Aktif Üye | Takım Oyuncusu | Yönetim Kurulu)
+ *   - Dönem    (örn: 2026-2027)
  *   - Durum    (AKTİF | PASİF)
- *   - Token    (opsiyonel: doldurulursa kart yalnızca bu gizli kodla açılır)
+ *   - Token    (21 karakterlik gizli kod — link ve QR doğrulama için)
+ *   - PIN      (4 haneli gizli PIN — yedek manuel giriş için)
  */
 
 const CACHE_HEADERS = {
@@ -30,13 +31,13 @@ function sendJson(res, statusCode, payload) {
   res.end(JSON.stringify(payload));
 }
 
-/**
- * Türkçe karakterleri ve boşluk/noktalama işaretlerini normalize eder.
- * Başlık eşleştirmesi ve durum kontrolü için kullanılır.
- */
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 function normalizeKey(value) {
   return String(value || "")
-    .replace(/^\uFEFF/, "") // UTF-8 BOM temizliği
+    .replace(/^\uFEFF/, "")
     .trim()
     .toLocaleLowerCase("tr-TR")
     .replace(/ı/g, "i")
@@ -49,11 +50,8 @@ function normalizeKey(value) {
     .replace(/[^a-z0-9]/g, "");
 }
 
-/**
- * RFC 4180 uyumlu hafif CSV ayrıştırıcı (virgül veya noktalı virgül otomatik algılama).
- */
 function detectDelimiter(text) {
-  const firstLine = (text.split(/\r?\n/, 1)[0] || "");
+  const firstLine = text.split(/\r?\n/, 1)[0] || "";
   const commas = (firstLine.match(/,/g) || []).length;
   const semis = (firstLine.match(/;/g) || []).length;
   return semis > commas ? ";" : ",";
@@ -108,8 +106,8 @@ function parseCsv(text) {
   return rows.filter((r) => r.some((cell) => cell.length > 0));
 }
 
-function isPlaceholderToken(rawToken) {
-  const norm = normalizeKey(rawToken);
+function isPlaceholderValue(rawVal) {
+  const norm = normalizeKey(rawVal);
   if (!norm) return true;
   return (
     norm === "opsiyonel" ||
@@ -194,18 +192,22 @@ module.exports = async function handler(req, res) {
   }
 
   const reqUrl = new URL(req.url, "http://localhost");
-  const rawQuery = (
+  const rawTokenOrId = (
     reqUrl.searchParams.get("id") ||
-    reqUrl.searchParams.get("code") ||
     reqUrl.searchParams.get("t") ||
     ""
   ).trim();
+  const rawCode = (reqUrl.searchParams.get("code") || "").trim();
+  const rawPin = (reqUrl.searchParams.get("pin") || "").trim();
 
-  if (!rawQuery || rawQuery.length > 64) {
+  const isPinLogin = Boolean(rawCode && rawPin);
+  const lookupStr = isPinLogin ? rawCode : rawTokenOrId || rawCode;
+
+  if (!lookupStr || lookupStr.length > 64 || rawPin.length > 16) {
     sendJson(res, 400, {
       ok: false,
       error: "INVALID_CODE",
-      message: "Geçerli bir üye kodu girin.",
+      message: "Geçerli bir üye kodu veya doğrulama linki girin.",
     });
     return;
   }
@@ -214,7 +216,7 @@ module.exports = async function handler(req, res) {
   try {
     const response = await fetch(appendCacheBuster(sheetUrl), {
       headers: {
-        "User-Agent": "ESOGU-Espor-PlayerPass/1.0",
+        "User-Agent": "ESOGU-Espor-PlayerPass/1.1",
         Accept: "text/csv,text/plain,*/*",
       },
       redirect: "follow",
@@ -225,7 +227,7 @@ module.exports = async function handler(req, res) {
     }
 
     csvText = await response.text();
-  } catch (err) {
+  } catch {
     sendJson(res, 502, {
       ok: false,
       error: "UPSTREAM_ERROR",
@@ -248,6 +250,7 @@ module.exports = async function handler(req, res) {
   const colCode = findColumnIndex(headers, [
     "uyekodu",
     "uyeno",
+    "uyenumarasi",
     "kod",
     "code",
     "id",
@@ -259,8 +262,17 @@ module.exports = async function handler(req, res) {
     "dogrulamakodu",
     "secret",
   ]);
+  const colPin = findColumnIndex(headers, [
+    "pin",
+    "pinkodu",
+    "pincode",
+    "sifre",
+    "parola",
+    "passcode",
+  ]);
   const colName = findColumnIndex(headers, [
     "adsoyad",
+    "adisoyadi",
     "isim",
     "ad",
     "name",
@@ -303,57 +315,77 @@ module.exports = async function handler(req, res) {
     sendJson(res, 500, {
       ok: false,
       error: "INVALID_SHEET_SCHEMA",
-      message: "Tablo başlıklarında en az 'UyeKodu' ve 'AdSoyad' sütunları bulunmalıdır.",
+      message: "Tablo başlıklarında en az 'Üye Kodu' ve 'Ad Soyad' sütunları bulunmalıdır.",
     });
     return;
   }
 
-  const queryNorm = rawQuery.toLocaleUpperCase("tr-TR");
-  const queryKey = normalizeKey(rawQuery);
+  const queryNorm = lookupStr.toLocaleUpperCase("tr-TR");
+  const queryKey = normalizeKey(lookupStr);
   let match = null;
+  let matchedToken = "";
   let validRowCount = 0;
-  let hasAnyToken = false;
 
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
     const rowCode = (r[colCode] || "").trim();
-    const rawRowToken = colToken !== -1 ? (r[colToken] || "").trim() : "";
-    const rowToken = isPlaceholderToken(rawRowToken) ? "" : rawRowToken;
-
     if (!rowCode) continue;
     validRowCount++;
-    if (rowToken) hasAnyToken = true;
 
-    // Eğer satırda gerçek bir özel Token tanımlıysa yalnızca Token ile eşleşir.
-    // Token boşsa (veya "(opsiyonel)" / "-" gibi yer tutucuysa) UyeKodu ile esnek eşleşir
-    // (ESOGÜ-001 / ESOGU-001 / esogu001 farkını otomatik tolere eder).
-    if (rowToken) {
+    const rawRowToken = colToken !== -1 ? (r[colToken] || "").trim() : "";
+    const rowToken = isPlaceholderValue(rawRowToken) ? "" : rawRowToken;
+    const rawRowPin = colPin !== -1 ? (r[colPin] || "").trim() : "";
+    const rowPin = isPlaceholderValue(rawRowPin) ? "" : rawRowPin;
+
+    const codeMatches =
+      rowCode.toLocaleUpperCase("tr-TR") === queryNorm ||
+      normalizeKey(rowCode) === queryKey;
+
+    if (isPinLogin) {
+      // Mod 2: Üye Kodu + 4 Haneli PIN eşleştirmesi
+      if (codeMatches) {
+        if (rowPin && rowPin === rawPin) {
+          match = r;
+          matchedToken = rowToken || rowCode;
+        }
+        break;
+      }
+    } else if (rowToken) {
+      // Mod 1: Gizli Token ile eşleştirme (UyeKodu tek başına kabul edilmez)
       if (
-        rowToken === rawQuery ||
+        rowToken === lookupStr ||
         rowToken.toLocaleUpperCase("tr-TR") === queryNorm ||
         normalizeKey(rowToken) === queryKey
       ) {
         match = r;
+        matchedToken = rowToken;
         break;
       }
-    } else if (
-      rowCode.toLocaleUpperCase("tr-TR") === queryNorm ||
-      normalizeKey(rowCode) === queryKey
-    ) {
+    } else if (!rowPin && codeMatches) {
+      // Ne Token ne PIN tanımlıysa açık kod eşleştirmesi
       match = r;
+      matchedToken = rowCode;
       break;
     }
   }
 
   if (!match) {
+    if (isPinLogin) {
+      // PIN denemelerinde hafif yavaşlatma (kaba kuvvet koruması)
+      await sleep(350);
+      sendJson(res, 401, {
+        ok: false,
+        error: "INVALID_CREDENTIALS",
+        message: "Üye kodu veya 4 haneli PIN hatalı. Lütfen kontrol edip tekrar deneyin.",
+      });
+      return;
+    }
+
     sendJson(res, 404, {
       ok: false,
       error: "NOT_FOUND",
-      message: "Bu koda ait bir Player Pass kaydı bulunamadı.",
-      meta: {
-        rowsLoaded: validRowCount,
-        tokenModeDetected: hasAnyToken,
-      },
+      message: "Bu koda ait bir Player Pass kaydı bulunamadı. Üye Kodu + 4 haneli PIN ile giriş yapmayı deneyin.",
+      meta: { rowsLoaded: validRowCount },
     });
     return;
   }
@@ -365,6 +397,7 @@ module.exports = async function handler(req, res) {
   sendJson(res, 200, {
     ok: true,
     verifiedAt: new Date().toISOString(),
+    passToken: matchedToken,
     member: {
       code: (match[colCode] || "").trim(),
       name: (match[colName] || "").trim(),

@@ -1,12 +1,14 @@
 /**
  * ESOGÜ E-Spor Kulübü — Dijital Player Pass İstemci Motoru
- * - URL'den (/pass/ESOGU-042 veya /pass?id=ESOGU-042) üye kodunu çözer
- * - /api/pass üzerinden canlı doğrulama yapar
- * - 3 kademe temasını (Aktif Üye / Takım Oyuncusu / Yönetim Kurulu) uygular
- * - Anti-SS canlı saat, 3D hologram tilt ve yerel SVG QR kod üretir
+ * - Tek tık özel link (/pass/<TOKEN>) -> telefona (localStorage) otomatik kaydeder
+ * - Yedek manuel giriş: Üye Kodu + 4 Haneli PIN -> telefona otomatik kaydeder
+ * - İşletme QR doğrulama (?verify=1) -> cihaza kaydetmeden anlık doğrulama açar
+ * - 3 kademe teması (Aktif Üye / Takım Oyuncusu / Yönetim Kurulu) + Anti-SS canlı saat & 3D tilt
  */
 (function () {
   "use strict";
+
+  const STORAGE_KEY = "esogu_player_pass_token_v1";
 
   const TIER_META = {
     member: {
@@ -29,8 +31,7 @@
     },
   };
 
-  // Yalnızca localhost / 127.0.0.1 üzerinde tasarım testi için kullanılan yerel örnekler.
-  // Canlı domain'de hiçbir şekilde erişilemez ve kullanılmaz.
+  // Yalnızca localhost / 127.0.0.1 tasarım önizlemesi için (canlı domain'de kapalı)
   const LOCAL_DEMOS = {
     member: {
       code: "ESOGU-042",
@@ -82,14 +83,15 @@
     viewCard: document.getElementById("viewCard"),
     lookupForm: document.getElementById("lookupForm"),
     lookupInput: document.getElementById("lookupInput"),
+    lookupPin: document.getElementById("lookupPin"),
     errorTitle: document.getElementById("errorTitle"),
     errorDesc: document.getElementById("errorDesc"),
     errorRetryBtn: document.getElementById("errorRetryBtn"),
+    verifyModePill: document.getElementById("verifyModePill"),
     verifyBanner: document.getElementById("verifyBanner"),
     verifyBannerText: document.getElementById("verifyBannerText"),
     bannerClock: document.getElementById("bannerClock"),
     passCard: document.getElementById("passCard"),
-    cardHolo: document.getElementById("cardHolo"),
     passiveWatermark: document.getElementById("passiveWatermark"),
     tierTagline: document.getElementById("tierTagline"),
     tierIcon: document.getElementById("tierIcon"),
@@ -103,17 +105,47 @@
     memberStatus: document.getElementById("memberStatus"),
     liveDateTime: document.getElementById("liveDateTime"),
     qrBox: document.getElementById("qrBox"),
+    cardActions: document.getElementById("cardActions"),
     refreshBtn: document.getElementById("refreshBtn"),
     copyLinkBtn: document.getElementById("copyLinkBtn"),
     copyLinkLabel: document.getElementById("copyLinkLabel"),
+    deviceSessionRow: document.getElementById("deviceSessionRow"),
+    forgetDeviceBtn: document.getElementById("forgetDeviceBtn"),
   };
 
   const isLocalHost =
     window.location.hostname === "localhost" ||
     window.location.hostname === "127.0.0.1";
 
-  let currentQueryCode = "";
+  const urlParams = new URLSearchParams(window.location.search);
+  let isVerifyMode = urlParams.get("verify") === "1";
+  let activePassToken = "";
   let clockTimer = null;
+
+  function saveDeviceToken(token) {
+    if (!token || isVerifyMode) return;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, token);
+    } catch {
+      // Gizli sekme veya depolama kısıtı varsa sessizce geç
+    }
+  }
+
+  function loadDeviceToken() {
+    try {
+      return (window.localStorage.getItem(STORAGE_KEY) || "").trim();
+    } catch {
+      return "";
+    }
+  }
+
+  function clearDeviceToken() {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Sessizce geç
+    }
+  }
 
   function showOnly(targetEl) {
     els.viewLookup.hidden = true;
@@ -123,17 +155,16 @@
     targetEl.hidden = false;
   }
 
-  function extractCodeFromUrl() {
+  function extractTokenFromUrl() {
     const params = new URLSearchParams(window.location.search);
-    const paramCode = (
+    const paramToken = (
       params.get("id") ||
-      params.get("code") ||
       params.get("t") ||
+      params.get("code") ||
       ""
     ).trim();
-    if (paramCode) return paramCode;
+    if (paramToken) return paramToken;
 
-    // /pass/ESOGU-042 biçimindeki kısa link desteği
     const segments = window.location.pathname.split("/").filter(Boolean);
     if (segments.length >= 2 && segments[0].toLowerCase() === "pass") {
       try {
@@ -174,14 +205,31 @@
     clockTimer = setInterval(updateLiveClocks, 500);
   }
 
-  function buildShareUrl(code) {
-    return window.location.origin + "/pass?id=" + encodeURIComponent(code);
+  function buildMemberLink(token) {
+    return window.location.origin + "/pass/" + encodeURIComponent(token);
   }
 
-  function renderMemberCard(member, queryCode) {
+  function buildQrVerifyUrl(token) {
+    return (
+      window.location.origin +
+      "/pass/" +
+      encodeURIComponent(token) +
+      "?verify=1"
+    );
+  }
+
+  function renderMemberCard(member, passToken) {
     const tierKey = TIER_META[member.tier] ? member.tier : "member";
     const meta = TIER_META[tierKey];
     const isActive = Boolean(member.active);
+
+    activePassToken = passToken || member.code;
+
+    // İşletme doğrulama modu vs Üye kendi cihazı ayrımı
+    els.verifyModePill.hidden = !isVerifyMode;
+    els.copyLinkBtn.hidden = isVerifyMode;
+    els.cardActions.classList.toggle("card-actions--single", isVerifyMode);
+    els.deviceSessionRow.hidden = isVerifyMode || !loadDeviceToken();
 
     // Kademe ve aktiflik attribute'ları
     els.passCard.setAttribute("data-tier", tierKey);
@@ -217,10 +265,10 @@
       "meta-cell__value " +
       (isActive ? "status-pill--active" : "status-pill--passive");
 
-    // Yerel SVG QR Kod üretimi (sıfır dış istek)
-    const verifyUrl = buildShareUrl(queryCode || member.code);
+    // Yerel SVG QR Kod (?verify=1 ekli — kafe görevlisinin telefonuna kaydetmez)
+    const qrUrl = buildQrVerifyUrl(activePassToken);
     try {
-      els.qrBox.innerHTML = window.ESOGU_QR.toSvg(verifyUrl, 2);
+      els.qrBox.innerHTML = window.ESOGU_QR.toSvg(qrUrl, 2);
     } catch {
       els.qrBox.textContent = member.code;
     }
@@ -236,18 +284,21 @@
     showOnly(els.viewError);
   }
 
-  async function fetchAndRenderPass(code) {
-    currentQueryCode = code;
+  async function requestPass(apiQuery, options) {
+    const opts = options || {};
     showOnly(els.viewLoading);
 
     try {
-      const res = await fetch(
-        "/api/pass?id=" + encodeURIComponent(code) + "&_=" + Date.now(),
-        { cache: "no-store" }
-      );
+      const res = await fetch("/api/pass?" + apiQuery + "&_=" + Date.now(), {
+        cache: "no-store",
+      });
       const data = await res.json().catch(() => null);
 
       if (!res.ok || !data || !data.ok) {
+        if (opts.fromSavedDevice) {
+          // Kayıtlı token artık geçersizse cihaz hafızasından temizle
+          clearDeviceToken();
+        }
         if (data && data.error === "NOT_CONFIGURED") {
           showError(
             "Veri Kaynağı Bağlanmadı",
@@ -255,15 +306,36 @@
           );
           return;
         }
+        if (data && data.error === "INVALID_CREDENTIALS") {
+          showError(
+            "Giriş Başarısız",
+            data.message || "Üye kodu veya 4 haneli PIN hatalı."
+          );
+          return;
+        }
         showError(
           "Kart Bulunamadı",
           (data && data.message) ||
-            "Bu koda ait kayıtlı bir Player Pass bulunamadı. Kodu kontrol edip tekrar deneyin."
+            "Bu koda ait kayıtlı bir Player Pass bulunamadı. Üye Kodu + 4 haneli PIN ile giriş yapmayı deneyin."
         );
         return;
       }
 
-      renderMemberCard(data.member, code);
+      const resolvedToken = data.passToken || data.member.code;
+
+      // Üye kendi cihazındaysa otomatik kaydet ve adres çubuğundan gizli token'ı temizle
+      if (!isVerifyMode) {
+        saveDeviceToken(resolvedToken);
+        if (window.location.pathname !== "/pass" || window.location.search) {
+          try {
+            window.history.replaceState({}, "", "/pass");
+          } catch {
+            // Sessizce geç
+          }
+        }
+      }
+
+      renderMemberCard(data.member, resolvedToken);
     } catch {
       showError(
         "Bağlantı Hatası",
@@ -272,7 +344,18 @@
     }
   }
 
-  // 3D Tilt + Hologram Parlama Efekti (fare + dokunmatik + jiroskop)
+  function fetchByToken(token, fromSavedDevice) {
+    return requestPass("id=" + encodeURIComponent(token), { fromSavedDevice });
+  }
+
+  function fetchByCodeAndPin(code, pin) {
+    return requestPass(
+      "code=" + encodeURIComponent(code) + "&pin=" + encodeURIComponent(pin),
+      { fromSavedDevice: false }
+    );
+  }
+
+  // 3D Tilt + Hologram Parlama Efekti
   function initCardEffects() {
     const card = els.passCard;
     if (!card) return;
@@ -301,7 +384,6 @@
     card.addEventListener("pointerleave", resetTilt);
     card.addEventListener("pointercancel", resetTilt);
 
-    // Mobil cihaz eğimiyle pasif hologram kayması (izin gerektirmeyen tarayıcılarda)
     window.addEventListener(
       "deviceorientation",
       (e) => {
@@ -318,32 +400,45 @@
   // Olay dinleyicileri
   els.lookupForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const val = els.lookupInput.value.trim();
-    if (!val) {
+    const codeVal = els.lookupInput.value.trim();
+    const pinVal = els.lookupPin.value.trim();
+
+    if (!codeVal) {
       els.lookupInput.focus();
       return;
     }
-    const targetUrl = "/pass?id=" + encodeURIComponent(val);
-    window.history.pushState({}, "", targetUrl);
-    fetchAndRenderPass(val);
+
+    isVerifyMode = false;
+
+    if (pinVal) {
+      fetchByCodeAndPin(codeVal, pinVal);
+    } else {
+      // Kullanıcı doğrudan gizli token'ını yapıştırdıysa yine de açsın
+      fetchByToken(codeVal, false);
+    }
   });
 
   els.errorRetryBtn.addEventListener("click", () => {
-    window.history.pushState({}, "", "/pass");
-    els.lookupInput.value = "";
+    isVerifyMode = false;
+    try {
+      window.history.replaceState({}, "", "/pass");
+    } catch {
+      // Sessizce geç
+    }
+    els.lookupPin.value = "";
     showOnly(els.viewLookup);
     els.lookupInput.focus();
   });
 
   els.refreshBtn.addEventListener("click", () => {
-    if (currentQueryCode) {
-      fetchAndRenderPass(currentQueryCode);
+    if (activePassToken) {
+      fetchByToken(activePassToken, false);
     }
   });
 
   els.copyLinkBtn.addEventListener("click", async () => {
-    const url = currentQueryCode
-      ? buildShareUrl(currentQueryCode)
+    const url = activePassToken
+      ? buildMemberLink(activePassToken)
       : window.location.href;
     try {
       await navigator.clipboard.writeText(url);
@@ -352,8 +447,23 @@
         els.copyLinkLabel.textContent = "Kart Linkini Kopyala";
       }, 2000);
     } catch {
-      window.prompt("Kart bağlantısı:", url);
+      window.prompt("Özel kart bağlantınız:", url);
     }
+  });
+
+  els.forgetDeviceBtn.addEventListener("click", () => {
+    clearDeviceToken();
+    activePassToken = "";
+    isVerifyMode = false;
+    els.lookupInput.value = "";
+    els.lookupPin.value = "";
+    try {
+      window.history.replaceState({}, "", "/pass");
+    } catch {
+      // Sessizce geç
+    }
+    showOnly(els.viewLookup);
+    els.lookupInput.focus();
   });
 
   // Yalnızca localhost önizleme çubuğu
@@ -368,24 +478,28 @@
         return;
       }
       if (LOCAL_DEMOS[mode]) {
-        currentQueryCode = LOCAL_DEMOS[mode].code;
         renderMemberCard(LOCAL_DEMOS[mode], LOCAL_DEMOS[mode].code);
       }
     });
   }
 
-  // Başlat
+  // Başlatma sırası:
+  // 1. Localhost ?preview=... varsa önizle
+  // 2. URL'de token varsa (/pass/<TOKEN> veya ?id=<TOKEN>) doğrulayıp aç
+  // 3. Cihazda kayıtlı token varsa otomatik kendi kartını aç
+  // 4. Hiçbiri yoksa Üye Kodu + PIN giriş ekranını göster
   initCardEffects();
 
-  const initialCode = extractCodeFromUrl();
-  const params = new URLSearchParams(window.location.search);
-  const localDemoParam = isLocalHost ? params.get("preview") : null;
+  const urlToken = extractTokenFromUrl();
+  const localDemoParam = isLocalHost ? urlParams.get("preview") : null;
+  const savedToken = !isVerifyMode ? loadDeviceToken() : "";
 
   if (localDemoParam && LOCAL_DEMOS[localDemoParam]) {
-    currentQueryCode = LOCAL_DEMOS[localDemoParam].code;
     renderMemberCard(LOCAL_DEMOS[localDemoParam], LOCAL_DEMOS[localDemoParam].code);
-  } else if (initialCode) {
-    fetchAndRenderPass(initialCode);
+  } else if (urlToken) {
+    fetchByToken(urlToken, false);
+  } else if (savedToken) {
+    fetchByToken(savedToken, true);
   } else {
     showOnly(els.viewLookup);
   }

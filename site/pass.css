@@ -243,7 +243,85 @@ body {
 .lookup-form {
   display: flex;
   flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  padding-left: 4px;
+}
+
+.lookup-input--pin {
+  letter-spacing: 0.35em;
+  font-size: 1.15rem;
+}
+
+.panel-footnote {
+  margin-top: 16px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.verify-mode-pill {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  padding: 7px 12px;
+  border-radius: 10px;
+}
+
+.card-actions--single {
+  grid-template-columns: 1fr;
+}
+
+.device-session-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.76rem;
+}
+
+.device-session-row__text {
+  font-family: var(--font-mono);
+  color: var(--teal);
+}
+
+.link-danger {
+  appearance: none;
+  border: none;
+  background: none;
+  color: #fca5a5;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.link-danger:hover {
+  color: #fecaca;
 }
 
 .lookup-input {

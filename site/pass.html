@@ -20,7 +20,7 @@
   <link rel="preload" href="/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/pass.css?v=1">
+  <link rel="stylesheet" href="/pass.css?v=2">
 </head>
 
 <body>
@@ -48,27 +48,45 @@
       </div>
     </div>
 
-    <!-- 1. Manuel Sorgulama Ekranı (Kod verilmediyse) -->
+    <!-- 1. Üye Kodu + 4 Haneli PIN Giriş Ekranı -->
     <section id="viewLookup" class="panel-box" hidden>
       <p class="panel-eyebrow">// DİJİTAL ÜYELİK DOĞRULAMA</p>
       <h1 class="panel-title">ESOGÜ Player Pass</h1>
       <p class="panel-desc">
-        Dijital üye kartınızı görüntülemek veya işletme indirimi doğrulamak için size tanımlanan üye kodunu girin.
+        Kartınızı açmak için <strong>Üye Kodunuzu</strong> ve <strong>4 haneli PIN</strong>'inizi girin; veya size gönderilen özel kart linkine tıklayın.
       </p>
       <form id="lookupForm" class="lookup-form" novalidate>
-        <input
-          id="lookupInput"
-          class="lookup-input"
-          type="text"
-          autocomplete="off"
-          spellcheck="false"
-          maxlength="64"
-          placeholder="Örn: ESOGU-042"
-          aria-label="Üye Kodu"
-          required
-        >
-        <button type="submit" class="btn-primary">Kartı Doğrula &amp; Aç</button>
+        <div class="field-group">
+          <label class="field-label" for="lookupInput">Üye Kodu</label>
+          <input
+            id="lookupInput"
+            class="lookup-input"
+            type="text"
+            autocomplete="username"
+            spellcheck="false"
+            maxlength="64"
+            placeholder="Örn: ESOGU-042"
+            required
+          >
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="lookupPin">4 Haneli PIN</label>
+          <input
+            id="lookupPin"
+            class="lookup-input lookup-input--pin"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            autocomplete="current-password"
+            maxlength="8"
+            placeholder="••••"
+          >
+        </div>
+        <button type="submit" class="btn-primary">Kartımı Aç</button>
       </form>
+      <p class="panel-footnote">
+        İlk girişten sonra kartınız bu cihaza otomatik kaydedilir; bir daha kod veya PIN girmeniz gerekmez.
+      </p>
     </section>
 
     <!-- 2. Yükleniyor Ekranı -->
@@ -89,6 +107,10 @@
 
     <!-- 4. Player Pass Kart Ekranı -->
     <section id="viewCard" class="pass-stage" hidden aria-live="polite">
+      <div id="verifyModePill" class="verify-mode-pill" hidden>
+        İŞLETME CANLI DOĞRULAMA EKRANI (CİHAZA KAYDEDİLMEZ)
+      </div>
+
       <div id="verifyBanner" class="verify-banner verify-banner--active">
         <div class="verify-banner__left">
           <span class="pulse-dot" aria-hidden="true"></span>
@@ -177,7 +199,7 @@
         </div>
       </article>
 
-      <div class="card-actions">
+      <div id="cardActions" class="card-actions">
         <button id="refreshBtn" type="button" class="btn-ghost">
           <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
           <span>Yeniden Doğrula</span>
@@ -188,14 +210,19 @@
         </button>
       </div>
 
+      <div id="deviceSessionRow" class="device-session-row" hidden>
+        <span class="device-session-row__text">✓ Kart bu cihaza kaydedildi</span>
+        <button id="forgetDeviceBtn" type="button" class="link-danger">Çıkış Yap / Farklı Kart</button>
+      </div>
+
       <p class="id-check-hint">
         Anlaşmalı işletmeler indirim öncesinde karttaki <strong>Ad Soyad</strong> bilgisini öğrenci kimliğinizle karşılaştırabilir.
       </p>
     </section>
   </main>
 
-  <script src="/qr.js?v=1"></script>
-  <script src="/pass.js?v=1"></script>
+  <script src="/qr.js?v=2"></script>
+  <script src="/pass.js?v=2"></script>
 </body>
 
 </html>
