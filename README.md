@@ -1,13 +1,13 @@
 # ESOGÜ E-Spor Kulübü — Resmi Web Sitesi
 
-[![Cloudflare Pages](https://img.shields.io/badge/Hosted%20on-Cloudflare%20Pages-F38020?logo=cloudflarepages&logoColor=white)](https://esoguespor.pages.dev/)
+[![Vercel](https://img.shields.io/badge/Hosted%20on-Vercel-000000?logo=vercel&logoColor=white)](https://esoguespor.vercel.app/)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](https://github.com/sefepolat/esoguespor-website)
 [![Tech Stack](https://img.shields.io/badge/stack-HTML5%20%7C%20CSS3%20%7C%20Vanilla%20JS-orange)](https://github.com/sefepolat/esoguespor-website)
 [![License: MIT](https://img.shields.io/badge/License-MIT%20%2B%20Brand%20Reserved-blue.svg)](LICENSE)
 
 Eskişehir Osmangazi Üniversitesi E-Spor Kulübü'nün resmi web sitesi. **League of Legends**, **VALORANT** ve **Teamfight Tactics** odaklı rekabetçi oyuncu topluluğumuzu, turnuvalarımızı, duyurularımızı ve kurumsal iş birliklerimizi tek bir modern merkezde buluşturur.
 
-Ağır framework'ler veya derleme (build) bağımlılıkları yerine; **saf HTML5, modern CSS3 ve Vanilla ES6+ JavaScript** mimarisiyle, en yüksek performans ve erişilebilirlik standartlarında geliştirilmiştir. [Cloudflare Pages](https://pages.cloudflare.com/) üzerinde statik olarak yayınlanır: **[esoguespor.pages.dev](https://esoguespor.pages.dev/)**
+Ağır framework'ler veya derleme (build) bağımlılıkları yerine; **saf HTML5, modern CSS3 ve Vanilla ES6+ JavaScript** mimarisiyle, en yüksek performans ve erişilebilirlik standartlarında geliştirilmiştir. [Vercel](https://vercel.com/) üzerinde statik olarak yayınlanır: **[esoguespor.vercel.app](https://esoguespor.vercel.app/)**
 
 ---
 
@@ -44,20 +44,21 @@ Tüm yazı tipleri harici CDN gecikmelerini önlemek amacıyla yerel `.woff2` ol
 
 ```
 .
-├── .gitignore          # Sadece site/ ve ana yapılandırma dosyalarını repoya dahil eder
+├── vercel.json         # Vercel dağıtım, güvenlik başlıkları ve yönlendirme ayarları
+├── .gitignore          # Sadece site/, api/ ve ana yapılandırma dosyalarını repoya dahil eder
 ├── README.md           # Proje dokümantasyonu
 ├── LICENSE             # Telif ve lisans bilgileri
+├── api/                # Gizli ortam değişkenleriyle çalışan yönlendirici fonksiyonlar
 └── site/               # Canlıya çıkan üretim dizini
     ├── index.html      # Ana sayfa (Semantik HTML5 & SEO)
     ├── style.css       # Tasarım sistemi, CSS değişkenleri ve animasyonlar
     ├── script.js       # Mikro etkileşimler, slider ve animasyon motoru
-    ├── data.js         # Duyurular ve etkinlik veri tabanı (JSON mantığı)
+    ├── data.js         # Duyurular, etkinlikler ve SSS veri tabanı
     ├── 404.html        # Özel 404 sayfası
-    ├── _headers        # Cloudflare Pages güvenlik ve önbellekleme kuralları
     ├── robots.txt      # Arama motoru indeksleme rehberi
     ├── sitemap.xml     # Site haritası
     ├── fonts/          # Yerel font dosyaları (.woff2)
-    └── img/            # Logo, afiş ve optimize edilmiş oyun görselleri
+    └── img/            # Logo, afiş ve optimize edilmiş WebP görselleri
 ```
 
 ---
@@ -108,7 +109,7 @@ Duyurular ve etkinlikler tek bir merkezden, `site/data.js` dosyasından yönetil
   title: "Kampüs İçi VALORANT Turnuvası",
   game: "VALORANT",
   place: "Online // Sesli İletişim Kanalı",
-  link: "https://esoguespor.pages.dev/sesli-kanal"
+  link: "https://esoguespor.vercel.app/sesli-kanal"
 }
 ```
 
@@ -116,9 +117,9 @@ Duyurular ve etkinlikler tek bir merkezden, `site/data.js` dosyasından yönetil
 
 ---
 
-## 🚀 Canlıya Alma (Cloudflare Pages Deployment)
+## 🚀 Canlıya Alma (Vercel Deployment)
 
-Depo doğrudan Cloudflare Pages CI/CD hattına bağlıdır. `main` dalına push edilen her commit otomatik olarak yayınlanır:
+Depo doğrudan Vercel CI/CD hattına bağlıdır. `main` dalına push edilen her commit saniyeler içinde otomatik olarak yayınlanır:
 
 ```bash
 git add site/ README.md
@@ -126,11 +127,10 @@ git commit -m "feat: yeni duyuru ve etkinlikler eklendi"
 git push origin main
 ```
 
-**Cloudflare Pages Dağıtım Parametreleri:**
+**Vercel Dağıtım Parametreleri (`vercel.json`):**
 - **Production branch:** `main`
-- **Build command:** *(Boş)*
-- **Build output directory:** `site`
-- **Build watch paths (Include):** `site/*`
+- **Output directory:** `site`
+- **Gizli Yönlendirmeler:** `/whatsapp` (`WHATSAPP_URL`) ve `/sesli-kanal` (`VOICE_CHANNEL_URL`) Vercel Environment Variables üzerinden yönetilir.
 
 ---
 

@@ -6,7 +6,5 @@
 !vercel.json
 !api/
 !api/**
-!functions/
-!functions/**
 !site/
 !site/**
