@@ -50,9 +50,17 @@ function normalizeKey(value) {
 }
 
 /**
- * RFC 4180 uyumlu hafif CSV ayrıştırıcı (tırnak içi virgül ve çift tırnak destekli).
+ * RFC 4180 uyumlu hafif CSV ayrıştırıcı (virgül veya noktalı virgül otomatik algılama).
  */
+function detectDelimiter(text) {
+  const firstLine = (text.split(/\r?\n/, 1)[0] || "");
+  const commas = (firstLine.match(/,/g) || []).length;
+  const semis = (firstLine.match(/;/g) || []).length;
+  return semis > commas ? ";" : ",";
+}
+
 function parseCsv(text) {
+  const delimiter = detectDelimiter(text);
   const rows = [];
   let row = [];
   let field = "";
@@ -73,7 +81,7 @@ function parseCsv(text) {
       }
     } else if (ch === '"') {
       inQuotes = true;
-    } else if (ch === ",") {
+    } else if (ch === delimiter) {
       row.push(field.trim());
       field = "";
     } else if (ch === "\r" && next === "\n") {
@@ -98,6 +106,20 @@ function parseCsv(text) {
   }
 
   return rows.filter((r) => r.some((cell) => cell.length > 0));
+}
+
+function isPlaceholderToken(rawToken) {
+  const norm = normalizeKey(rawToken);
+  if (!norm) return true;
+  return (
+    norm === "opsiyonel" ||
+    norm === "yok" ||
+    norm === "bos" ||
+    norm === "none" ||
+    norm === "null" ||
+    norm === "na" ||
+    norm === "optional"
+  );
 }
 
 function findColumnIndex(headers, candidates) {
@@ -287,23 +309,37 @@ module.exports = async function handler(req, res) {
   }
 
   const queryNorm = rawQuery.toLocaleUpperCase("tr-TR");
+  const queryKey = normalizeKey(rawQuery);
   let match = null;
+  let validRowCount = 0;
+  let hasAnyToken = false;
 
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
     const rowCode = (r[colCode] || "").trim();
-    const rowToken = colToken !== -1 ? (r[colToken] || "").trim() : "";
+    const rawRowToken = colToken !== -1 ? (r[colToken] || "").trim() : "";
+    const rowToken = isPlaceholderToken(rawRowToken) ? "" : rawRowToken;
 
     if (!rowCode) continue;
+    validRowCount++;
+    if (rowToken) hasAnyToken = true;
 
-    // Eğer satırda özel Token tanımlıysa yalnızca Token ile eşleşir (gizlilik modu).
-    // Token boşsa doğrudan UyeKodu ile eşleşir.
+    // Eğer satırda gerçek bir özel Token tanımlıysa yalnızca Token ile eşleşir.
+    // Token boşsa (veya "(opsiyonel)" / "-" gibi yer tutucuysa) UyeKodu ile esnek eşleşir
+    // (ESOGÜ-001 / ESOGU-001 / esogu001 farkını otomatik tolere eder).
     if (rowToken) {
-      if (rowToken === rawQuery || rowToken.toLocaleUpperCase("tr-TR") === queryNorm) {
+      if (
+        rowToken === rawQuery ||
+        rowToken.toLocaleUpperCase("tr-TR") === queryNorm ||
+        normalizeKey(rowToken) === queryKey
+      ) {
         match = r;
         break;
       }
-    } else if (rowCode.toLocaleUpperCase("tr-TR") === queryNorm) {
+    } else if (
+      rowCode.toLocaleUpperCase("tr-TR") === queryNorm ||
+      normalizeKey(rowCode) === queryKey
+    ) {
       match = r;
       break;
     }
@@ -314,6 +350,10 @@ module.exports = async function handler(req, res) {
       ok: false,
       error: "NOT_FOUND",
       message: "Bu koda ait bir Player Pass kaydı bulunamadı.",
+      meta: {
+        rowsLoaded: validRowCount,
+        tokenModeDetected: hasAnyToken,
+      },
     });
     return;
   }
