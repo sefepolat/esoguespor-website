@@ -3,6 +3,9 @@
 !.gitignore
 !README.md
 !LICENSE
+!vercel.json
+!api/
+!api/**
 !functions/
 !functions/**
 !site/
