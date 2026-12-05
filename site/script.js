@@ -610,9 +610,10 @@
   }
 
   document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
-    link.addEventListener('click', () => {
+    link.addEventListener('click', e => {
       const email = link.getAttribute('href').replace(/^mailto:/i, '').split('?')[0];
       if (email) {
+        e.preventDefault();
         copyText(email).then(() => showToast(`${email} panoya kopyalandı!`));
       }
     });
