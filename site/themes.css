@@ -75,10 +75,10 @@ body.theme-halloween .hero-emblem-halloween {
   100% { transform: rotate(14deg); }
 }
 .hero-emblem-halloween {
-  top: -26px;
-  right: 12px;
-  width: 42%;
-  transform: rotate(20deg);
+  top: -34px;
+  right: 10px;
+  width: 44%;
+  transform: rotate(19deg);
 }
 .hero-emblem-autumn {
   top: -16px;
@@ -1120,7 +1120,7 @@ body.pass-page .toast .icon {
   .hero-emblem-tr { top: -14px; right: 6px; }
   .hero-emblem-sakura { top: -12px; right: 4px; }
   .hero-emblem-autumn { top: -12px; right: 4px; }
-  .hero-emblem-halloween { top: -18px; right: 6px; }
+  .hero-emblem-halloween { top: -22px; right: 4px; }
   .countdown-card { margin-inline: auto; }
 }
 @media (max-width: 480px) {

@@ -389,15 +389,32 @@
     }
 
     function drawBat(sz, flap) {
-      const wy = Math.sin(flap) * sz * 0.45;
+      const wy = Math.sin(flap) * sz * 0.42;
+      const tipY = wy - sz * 0.16;
+      const elbowY = wy * 0.55 - sz * 0.46;
       ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(-sz * 0.55, -sz * 0.55 + wy, -sz, wy);
-      ctx.quadraticCurveTo(-sz * 0.6, sz * 0.25, -sz * 0.25, sz * 0.12);
-      ctx.lineTo(0, sz * 0.28);
-      ctx.lineTo(sz * 0.25, sz * 0.12);
-      ctx.quadraticCurveTo(sz * 0.6, sz * 0.25, sz, wy);
-      ctx.quadraticCurveTo(sz * 0.55, -sz * 0.55 + wy, 0, 0);
+      // Baş ve iki sivri yarasa kulağı
+      ctx.moveTo(0, -sz * 0.2);
+      ctx.lineTo(-sz * 0.11, -sz * 0.38);
+      ctx.lineTo(-sz * 0.2, -sz * 0.16);
+      // Sol kanat üst dirsek & kanat ucu
+      ctx.quadraticCurveTo(-sz * 0.48, elbowY, -sz * 0.66, elbowY + sz * 0.06);
+      ctx.quadraticCurveTo(-sz * 0.88, elbowY + sz * 0.18, -sz * 1.15, tipY);
+      // Sol kanat alt 3 taraklı membran kıvrımı
+      ctx.quadraticCurveTo(-sz * 0.88, wy * 0.5 + sz * 0.18, -sz * 0.72, wy * 0.35 + sz * 0.3);
+      ctx.quadraticCurveTo(-sz * 0.56, wy * 0.25 + sz * 0.12, -sz * 0.42, wy * 0.2 + sz * 0.28);
+      ctx.quadraticCurveTo(-sz * 0.26, sz * 0.14, -sz * 0.16, sz * 0.24);
+      // Sivri kuyruk
+      ctx.lineTo(0, sz * 0.36);
+      // Sağ kanat alt 3 taraklı membran kıvrımı
+      ctx.lineTo(sz * 0.16, sz * 0.24);
+      ctx.quadraticCurveTo(sz * 0.26, sz * 0.14, sz * 0.42, wy * 0.2 + sz * 0.28);
+      ctx.quadraticCurveTo(sz * 0.56, wy * 0.25 + sz * 0.12, sz * 0.72, wy * 0.35 + sz * 0.3);
+      ctx.quadraticCurveTo(sz * 0.88, wy * 0.5 + sz * 0.18, sz * 1.15, tipY);
+      // Sağ kanat üst dirsek & sağ kulak
+      ctx.quadraticCurveTo(sz * 0.88, elbowY + sz * 0.18, sz * 0.66, elbowY + sz * 0.06);
+      ctx.quadraticCurveTo(sz * 0.48, elbowY, sz * 0.2, -sz * 0.16);
+      ctx.lineTo(sz * 0.11, -sz * 0.38);
       ctx.closePath();
       ctx.fill();
     }
