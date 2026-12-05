@@ -40,6 +40,7 @@
 body.theme-winter .santa-hat,
 body.theme-national .hero-emblem-tr,
 body.theme-sakura .hero-emblem-sakura,
+body.theme-spring .hero-emblem-spring,
 body.theme-autumn .hero-emblem-autumn,
 body.theme-halloween .hero-emblem-halloween {
   display: block;
@@ -63,7 +64,8 @@ body.theme-halloween .hero-emblem-halloween {
   0% { transform: rotate(9deg) skewY(0deg); }
   100% { transform: rotate(13deg) skewY(-2.5deg); }
 }
-.hero-emblem-sakura {
+.hero-emblem-sakura,
+.hero-emblem-spring {
   top: -16px;
   right: 8px;
   width: 40%;
@@ -102,6 +104,7 @@ body.theme-halloween .hero-emblem-halloween {
 body.theme-winter .hero-logo-wrap,
 body.theme-national .hero-logo-wrap,
 body.theme-sakura .hero-logo-wrap,
+body.theme-spring .hero-logo-wrap,
 body.theme-autumn .hero-logo-wrap,
 body.theme-halloween .hero-logo-wrap {
   cursor: pointer;
@@ -284,6 +287,62 @@ body.theme-sakura .tile {
   border-color: rgba(249, 168, 212, 0.32);
 }
 body.theme-sakura footer { background: #0a050e; }
+
+/* 3b) Bahar (Eskişehir / Kampüste Bahar): Derin Orman Gecesi + Taze Bahar Yeşili & Papatya Sarısı */
+body.theme-spring {
+  --bg: #07120e;
+  --bg-subtle: #0c1d16;
+  --navy: #14382b;
+  --teal: #4ade80;
+  --orange: #facc15;
+  --card-bg: linear-gradient(165deg, rgba(22, 92, 62, 0.38) 0%, rgba(8, 18, 14, 0.96) 100%);
+  --card-border: rgba(74, 222, 128, 0.24);
+  --card-border-hover: rgba(250, 204, 21, 0.56);
+}
+body.theme-spring .nav { background: rgba(7, 18, 14, 0.9); }
+body.theme-spring .scroll-progress-bar {
+  background: linear-gradient(90deg, #4ade80, #facc15);
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.55);
+}
+body.theme-spring .bg-grid-parallax {
+  background-image:
+    radial-gradient(rgba(74, 222, 128, 0.34) 1.5px, transparent 1.5px),
+    linear-gradient(rgba(74, 222, 128, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 222, 128, 0.075) 1px, transparent 1px);
+}
+body.theme-spring .spotlight-card::before {
+  background: radial-gradient(420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(74, 222, 128, 0.16), transparent 55%);
+}
+body.theme-spring .btn-3d.primary {
+  --btn-color: #4ade80;
+  --btn-shadow: #166534;
+  --btn-border: #15803d;
+  --btn-text: #05120b;
+}
+body.theme-spring .btn-3d.primary:hover .btn-top {
+  background: #6ee7a0;
+}
+body.theme-spring .btn-3d.secondary {
+  --btn-color: #102a1f;
+  --btn-shadow: #07150f;
+  --btn-border: rgba(74, 222, 128, 0.45);
+  --btn-text: #dcfce7;
+  box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.34);
+}
+body.theme-spring .btn-3d.secondary:hover .btn-top {
+  background: #173c2c;
+  border-color: #facc15;
+}
+body.theme-spring .nav nav .nav-pass,
+body.theme-spring .footer-pass-link {
+  border-color: rgba(74, 222, 128, 0.4);
+  background: rgba(74, 222, 128, 0.1);
+}
+body.theme-spring .tile {
+  background: rgba(74, 222, 128, 0.14);
+  border-color: rgba(74, 222, 128, 0.32);
+}
+body.theme-spring footer { background: #040b08; }
 
 /* 4) Cadılar Bayramı: Gece Moru + Balkabağı Turuncusu */
 body.theme-halloween {
@@ -490,6 +549,9 @@ body.theme-national::before {
 body.theme-sakura::before {
   background: radial-gradient(ellipse 70% 55% at 50% -10%, rgba(249, 168, 212, 0.14), rgba(104, 182, 186, 0.05) 55%, transparent 80%);
 }
+body.theme-spring::before {
+  background: radial-gradient(ellipse 70% 55% at 50% -10%, rgba(74, 222, 128, 0.15), rgba(250, 204, 21, 0.05) 55%, transparent 80%);
+}
 body.theme-autumn::before {
   background: radial-gradient(ellipse 70% 55% at 50% -10%, rgba(234, 88, 12, 0.17), rgba(245, 158, 11, 0.06) 55%, transparent 80%);
 }
@@ -524,12 +586,14 @@ body.theme-winter .panel-box {
 body.theme-winter .spotlight-card::after,
 body.theme-national .spotlight-card::after,
 body.theme-sakura .spotlight-card::after,
+body.theme-spring .spotlight-card::after,
 body.theme-autumn .spotlight-card::after,
 body.theme-halloween .spotlight-card::after,
 body.theme-tournament .spotlight-card::after,
 body.theme-winter .panel-box::after,
 body.theme-national .panel-box::after,
 body.theme-sakura .panel-box::after,
+body.theme-spring .panel-box::after,
 body.theme-autumn .panel-box::after,
 body.theme-halloween .panel-box::after,
 body.theme-tournament .panel-box::after {
@@ -577,6 +641,18 @@ body.theme-sakura .spotlight-card::after,
 body.theme-sakura .panel-box::after {
   background: linear-gradient(90deg, transparent 4%, rgba(244, 114, 182, 0.75) 24%, rgba(255, 241, 248, 0.96) 50%, rgba(244, 114, 182, 0.75) 76%, transparent 96%);
   box-shadow: 0 0 12px rgba(249, 168, 212, 0.55);
+}
+body.theme-spring .spotlight-card,
+body.theme-spring .panel-box {
+  border-color: rgba(74, 222, 128, 0.36);
+  box-shadow:
+    inset 0 2px 0 0 rgba(220, 252, 231, 0.46),
+    inset 0 22px 34px -18px rgba(34, 197, 94, 0.36);
+}
+body.theme-spring .spotlight-card::after,
+body.theme-spring .panel-box::after {
+  background: linear-gradient(90deg, transparent 4%, rgba(74, 222, 128, 0.8) 24%, rgba(254, 249, 195, 0.95) 50%, rgba(74, 222, 128, 0.8) 76%, transparent 96%);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.5);
 }
 body.theme-autumn .spotlight-card,
 body.theme-autumn .panel-box {
@@ -739,6 +815,7 @@ body.theme-winter .season-badge .season-accent { color: var(--orange); }
 
 body.theme-national .season-badge,
 body.theme-sakura .season-badge,
+body.theme-spring .season-badge,
 body.theme-autumn .season-badge,
 body.theme-halloween .season-badge {
   cursor: pointer;
@@ -775,6 +852,18 @@ body.theme-sakura .season-badge:hover {
   transform: translateY(-2px);
   border-color: rgba(249, 168, 212, 0.75);
   box-shadow: 0 6px 22px rgba(244, 114, 182, 0.28);
+}
+
+body.theme-spring .season-badge {
+  color: #dcfce7;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(250, 204, 21, 0.12));
+  border: 1px solid rgba(74, 222, 128, 0.44);
+}
+body.theme-spring .season-badge .season-accent { color: #fde047; }
+body.theme-spring .season-badge:hover {
+  transform: translateY(-2px);
+  border-color: rgba(250, 204, 21, 0.78);
+  box-shadow: 0 6px 22px rgba(74, 222, 128, 0.28);
 }
 
 body.theme-autumn .season-badge {
@@ -995,6 +1084,35 @@ body.pass-page.theme-sakura .btn-ghost:hover {
   background: rgba(96, 32, 86, 0.45);
 }
 
+body.pass-page.theme-spring .topbar-tag {
+  border-color: rgba(74, 222, 128, 0.42);
+  background: rgba(34, 197, 94, 0.14);
+}
+body.pass-page.theme-spring .btn-primary {
+  color: #05120b;
+  background: linear-gradient(135deg, #86efac 0%, #4ade80 60%, #22c55e 100%);
+  box-shadow: 0 5px 0 #166534, 0 12px 26px rgba(74, 222, 128, 0.28);
+}
+body.pass-page.theme-spring .btn-primary:active {
+  box-shadow: 0 2px 0 #166534, 0 6px 14px rgba(74, 222, 128, 0.2);
+}
+body.pass-page.theme-spring .lookup-input {
+  border-color: rgba(74, 222, 128, 0.34);
+  background: rgba(7, 18, 14, 0.86);
+}
+body.pass-page.theme-spring .lookup-input:focus {
+  border-color: #facc15;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.22);
+}
+body.pass-page.theme-spring .btn-ghost {
+  border-color: rgba(74, 222, 128, 0.32);
+  background: rgba(12, 29, 22, 0.86);
+}
+body.pass-page.theme-spring .btn-ghost:hover {
+  border-color: #4ade80;
+  background: rgba(22, 92, 62, 0.45);
+}
+
 body.pass-page.theme-autumn .topbar-tag {
   border-color: rgba(245, 158, 11, 0.42);
   background: rgba(224, 109, 44, 0.15);
@@ -1118,7 +1236,8 @@ body.pass-page .toast .icon {
   .hero-logo-wrap { order: -1; width: min(240px, 60vw); }
   .santa-hat { top: -12px; right: 12px; }
   .hero-emblem-tr { top: -14px; right: 6px; }
-  .hero-emblem-sakura { top: -12px; right: 4px; }
+  .hero-emblem-sakura,
+  .hero-emblem-spring { top: -12px; right: 4px; }
   .hero-emblem-autumn { top: -12px; right: 4px; }
   .hero-emblem-halloween { top: -22px; right: 4px; }
   .countdown-card { margin-inline: auto; }
@@ -1135,6 +1254,7 @@ body.pass-page .toast .icon {
   .season-blossom,
   .hero-emblem-tr,
   .hero-emblem-sakura,
+  .hero-emblem-spring,
   .hero-emblem-autumn {
     animation: none;
   }

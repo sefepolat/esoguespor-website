@@ -15,7 +15,7 @@
 
   const VALID_THEMES = [
     'nov10', 'oct29', 'may19', 'apr23', 'aug30',
-    'winter', 'sakura', 'campus', 'autumn', 'halloween',
+    'winter', 'sakura', 'spring', 'campus', 'autumn', 'halloween',
     'finals', 'tournament', 'none'
   ];
 
@@ -27,6 +27,7 @@
     aug30: '#12070b',
     nov10: '#0a0a0d',
     sakura: '#110917',
+    spring: '#07120e',
     autumn: '#120c08',
     halloween: '#0c0716',
     tournament: '#0c0a07',
@@ -150,6 +151,7 @@
     aug30:      ['🇹🇷', '30 AĞUSTOS', '// ZAFER BAYRAMIMIZ KUTLU OLSUN'],
     winter:     ['❄', 'KIŞ SEZONU', `// HOŞ GELDİN ${targetYear}`],
     sakura:     ['🌸', 'BAHAR SEZONU', '// KİRAZ ÇİÇEĞİ'],
+    spring:     ['🌼', 'BAHAR SEZONU', '// KAMPÜSTE BAHAR'],
     campus:     ['⚡', 'YENİ DÖNEM', '// HOŞ GELDİN KAMPÜS'],
     autumn:     ['🍁', 'SONBAHAR SEZONU', '// ESKİŞEHİR\'DE GÜZ'],
     halloween:  ['🎃', 'CADILAR BAYRAMI', '// EKİM SEZONU'],
@@ -165,6 +167,7 @@
     if (activeTheme === 'winter') badgeEl.title = 'Sürpriz için tıkla ❄';
     else if (isNational) badgeEl.title = 'Bayram kutlaması için tıkla 🇹🇷';
     else if (activeTheme === 'sakura') badgeEl.title = 'Bahar sürprizi için tıkla 🌸';
+    else if (activeTheme === 'spring') badgeEl.title = 'Bahar sürprizi için tıkla 🌼';
     else if (activeTheme === 'autumn') badgeEl.title = 'Sonbahar sürprizi için tıkla 🍁';
     else if (activeTheme === 'halloween') badgeEl.title = 'Cadılar Bayramı sürprizi için tıkla 🎃';
     badgeEl.hidden = false;
@@ -209,7 +212,7 @@
 
   // C) Üst Menü Altı Kavisli Süsleme Şeridi (Ana Sayfa & Player Pass)
   const lightsEl = document.getElementById('season-lights');
-  if (lightsEl && (activeTheme === 'winter' || activeTheme === 'halloween' || isNational || activeTheme === 'sakura' || activeTheme === 'autumn')) {
+  if (lightsEl && (activeTheme === 'winter' || activeTheme === 'halloween' || isNational || activeTheme === 'sakura' || activeTheme === 'spring' || activeTheme === 'autumn')) {
     const swags = isPassPage ? 5 : 8;
     const step = 1200 / swags;
     let dPath = 'M0 1';
@@ -228,8 +231,9 @@
     wirePath.setAttribute('stroke',
       isNational ? 'rgba(255, 255, 255, 0.32)'
         : activeTheme === 'sakura' ? 'rgba(249, 168, 212, 0.3)'
-          : activeTheme === 'autumn' ? 'rgba(245, 158, 11, 0.32)'
-            : 'rgba(205, 234, 255, 0.24)'
+          : activeTheme === 'spring' ? 'rgba(74, 222, 128, 0.32)'
+            : activeTheme === 'autumn' ? 'rgba(245, 158, 11, 0.32)'
+              : 'rgba(205, 234, 255, 0.24)'
     );
     wirePath.setAttribute('stroke-width', '1.2');
     wireSvg.appendChild(wirePath);
@@ -267,6 +271,26 @@
         const col = i % 2 === 0 ? '#f9a8d4' : '#fbcfe8';
         fl.innerHTML = `<g transform="translate(12,12)"><ellipse cy="-6" rx="3.5" ry="5.5" fill="${col}"/><ellipse cx="5.7" cy="-1.8" rx="3.5" ry="5.5" transform="rotate(72 5.7 -1.8)" fill="${col}"/><ellipse cx="3.5" cy="4.8" rx="3.5" ry="5.5" transform="rotate(144 3.5 4.8)" fill="${col}"/><ellipse cx="-3.5" cy="4.8" rx="3.5" ry="5.5" transform="rotate(216 -3.5 4.8)" fill="${col}"/><ellipse cx="-5.7" cy="-1.8" rx="3.5" ry="5.5" transform="rotate(288 -5.7 -1.8)" fill="${col}"/><circle r="2.3" fill="#fde68a"/></g>`;
         lightsEl.appendChild(fl);
+      }
+    } else if (activeTheme === 'spring') {
+      const springCount = isPassPage ? (isNarrow ? 8 : 13) : (isNarrow ? 10 : 18);
+      for (let i = 0; i < springCount; i++) {
+        const swagPos = ((i + 0.5) / springCount) * swags;
+        const frac = swagPos - Math.floor(swagPos);
+        const dropPx = 3 + Math.sin(frac * Math.PI) * 7;
+        const elSvg = document.createElementNS(SVG_NS, 'svg');
+        elSvg.setAttribute('class', 'season-blossom');
+        elSvg.setAttribute('viewBox', '0 0 24 24');
+        elSvg.style.setProperty('--bulb-drop', `${dropPx.toFixed(1)}px`);
+        elSvg.style.setProperty('--bulb-dur', `${(3.6 + (i % 4) * 0.5).toFixed(2)}s`);
+        elSvg.style.setProperty('--bulb-delay', `${((i % 5) * 0.45).toFixed(2)}s`);
+        if (i % 3 === 1) {
+          elSvg.innerHTML = '<g transform="translate(12,12)"><ellipse cy="-5.8" rx="2.3" ry="4.8" fill="#ffffff"/><ellipse cx="5" cy="-2.9" rx="2.3" ry="4.8" transform="rotate(60 5 -2.9)" fill="#f8fafc"/><ellipse cx="5" cy="2.9" rx="2.3" ry="4.8" transform="rotate(120 5 2.9)" fill="#ffffff"/><ellipse cy="5.8" rx="2.3" ry="4.8" fill="#f8fafc"/><ellipse cx="-5" cy="2.9" rx="2.3" ry="4.8" transform="rotate(60 -5 2.9)" fill="#ffffff"/><ellipse cx="-5" cy="-2.9" rx="2.3" ry="4.8" transform="rotate(120 -5 -2.9)" fill="#f8fafc"/><circle r="2.8" fill="#facc15"/></g>';
+        } else {
+          const col = i % 2 === 0 ? '#4ade80' : '#22c55e';
+          elSvg.innerHTML = `<path fill="${col}" d="M12 3 C18 6, 19 14, 12 21 C5 14, 6 6, 12 3 Z"/><path d="M12 5 L12 19" stroke="rgba(220,252,231,0.55)" stroke-width="1.2" stroke-linecap="round"/>`;
+        }
+        lightsEl.appendChild(elSvg);
       }
     } else if (activeTheme === 'autumn') {
       const leafCount = isPassPage ? (isNarrow ? 8 : 13) : (isNarrow ? 10 : 18);
@@ -319,7 +343,7 @@
   }
 
   // D) Zengin Tematik Canvas Atmosferi
-  const canvasThemes = ['winter', 'sakura', 'autumn', 'tournament', 'campus', 'halloween', 'oct29', 'may19', 'apr23', 'aug30'];
+  const canvasThemes = ['winter', 'sakura', 'spring', 'autumn', 'tournament', 'campus', 'halloween', 'oct29', 'may19', 'apr23', 'aug30'];
   const canvas = document.getElementById('season-canvas');
   let spawnThemeBurst = null;
 
@@ -329,6 +353,7 @@
     let width = 0, height = 0, rafId = null, tick = 0;
     const particles = [];
     const bats = [];
+    const bees = [];
     const sparkles = [];
     const bursts = [];
 
@@ -365,6 +390,63 @@
       ctx.bezierCurveTo(-sz * 0.9, sz * 0.45, -sz * 0.85, -sz * 0.85, 0, -sz);
       ctx.closePath();
       ctx.fill();
+    }
+
+    function drawSpringLeaf(sz) {
+      ctx.beginPath();
+      ctx.moveTo(0, -sz);
+      ctx.bezierCurveTo(sz * 0.78, -sz * 0.45, sz * 0.72, sz * 0.55, 0, sz);
+      ctx.bezierCurveTo(-sz * 0.72, sz * 0.55, -sz * 0.78, -sz * 0.45, 0, -sz);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawDaisy(sz, alpha, petalTint) {
+      ctx.fillStyle = `rgba(${petalTint}, ${alpha.toFixed(2)})`;
+      for (let i = 0; i < 6; i++) {
+        ctx.save();
+        ctx.rotate((i * Math.PI) / 3);
+        ctx.beginPath();
+        ctx.ellipse(0, -sz * 0.55, sz * 0.24, sz * 0.48, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = `rgba(250, 204, 21, ${Math.min(1, alpha + 0.15).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(0, 0, sz * 0.28, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawBee(sz, dir, wingPhase, alpha) {
+      ctx.save();
+      if (dir < 0) ctx.scale(-1, 1);
+      const wingTilt = Math.sin(wingPhase) * 0.45;
+      ctx.fillStyle = `rgba(220, 252, 231, ${(alpha * 0.75).toFixed(2)})`;
+      ctx.save();
+      ctx.translate(-sz * 0.08, -sz * 0.28);
+      ctx.rotate(-0.4 + wingTilt);
+      ctx.beginPath();
+      ctx.ellipse(0, -sz * 0.34, sz * 0.22, sz * 0.42, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      ctx.save();
+      ctx.translate(sz * 0.14, -sz * 0.24);
+      ctx.rotate(0.3 - wingTilt);
+      ctx.beginPath();
+      ctx.ellipse(0, -sz * 0.28, sz * 0.18, sz * 0.34, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = `rgba(250, 204, 21, ${alpha.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, sz * 0.58, sz * 0.34, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = `rgba(12, 16, 14, ${(alpha * 0.92).toFixed(2)})`;
+      ctx.fillRect(-sz * 0.28, -sz * 0.29, sz * 0.15, sz * 0.58);
+      ctx.fillRect(sz * 0.02, -sz * 0.31, sz * 0.15, sz * 0.62);
+      ctx.beginPath();
+      ctx.arc(sz * 0.52, -sz * 0.04, sz * 0.22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
 
     function drawMapleLeaf(sz) {
@@ -423,6 +505,7 @@
       winter: ['244, 162, 97', '253, 230, 138', '186, 230, 253', '104, 182, 186', '255, 255, 255'],
       national: ['227, 10, 23', '255, 255, 255', '254, 202, 202', '248, 113, 113'],
       sakura: ['249, 168, 212', '244, 114, 182', '255, 241, 248', '253, 230, 138'],
+      spring: ['74, 222, 128', '34, 197, 94', '250, 204, 21', '255, 255, 255'],
       autumn: ['251, 191, 36', '234, 88, 12', '220, 38, 38', '245, 158, 11'],
       halloween: ['244, 162, 97', '167, 139, 250', '139, 92, 246', '52, 211, 153']
     };
@@ -441,21 +524,23 @@
           life: 1, decay: 0.014 + Math.random() * 0.013,
           kind: isNational ? (i % 2 === 0 ? 'star5' : 'orb')
             : activeTheme === 'sakura' ? 'petal'
-              : activeTheme === 'autumn' ? 'maple'
-                : (i % 3 === 0 ? 'orb' : 'star'),
+              : activeTheme === 'spring' ? (i % 3 === 0 ? 'orb' : 'sleaf')
+                : activeTheme === 'autumn' ? 'maple'
+                  : (i % 3 === 0 ? 'orb' : 'star'),
           tint: burstColors[i % burstColors.length]
         });
       }
     };
 
-    if (['winter', 'sakura', 'autumn', 'halloween'].includes(activeTheme) || isNational) {
+    if (['winter', 'sakura', 'spring', 'autumn', 'halloween'].includes(activeTheme) || isNational) {
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         let lastSpawn = 0;
         const cursorTints = isNational ? ['227, 10, 23', '255, 255, 255']
           : activeTheme === 'sakura' ? ['249, 168, 212', '255, 241, 248']
-            : activeTheme === 'autumn' ? ['251, 191, 36', '234, 88, 12']
-              : activeTheme === 'halloween' ? ['244, 162, 97', '167, 139, 250']
-                : ['210, 240, 255', '244, 162, 97'];
+            : activeTheme === 'spring' ? ['74, 222, 128', '250, 204, 21']
+              : activeTheme === 'autumn' ? ['251, 191, 36', '234, 88, 12']
+                : activeTheme === 'halloween' ? ['244, 162, 97', '167, 139, 250']
+                  : ['210, 240, 255', '244, 162, 97'];
         window.addEventListener('mousemove', e => {
           const now = performance.now();
           if (now - lastSpawn < 38) return;
@@ -506,6 +591,45 @@
           rotSpeed: (Math.random() - 0.5) * 0.025,
           alpha: 0.24 + layer * 0.14 + Math.random() * 0.16,
           tint: i % 2 === 0 ? '227, 10, 23' : '255, 255, 255'
+        });
+      }
+    } else if (activeTheme === 'spring') {
+      const count = Math.round((isMobile ? 28 : 46) * densityScale);
+      const leafTints = ['74, 222, 128', '34, 197, 94', '134, 239, 172', '16, 185, 129'];
+      const flowerTints = ['255, 255, 255', '254, 249, 195', '233, 213, 255'];
+      for (let i = 0; i < count; i++) {
+        const layer = i % 3;
+        const isFlower = i % 6 === 0;
+        particles.push({
+          x: Math.random() * width, y: Math.random() * height,
+          kind: isFlower ? 'daisy' : 'sleaf',
+          size: isFlower
+            ? 5.5 + layer * 1.8 + Math.random() * 2.0
+            : (layer === 0 ? 4.2 + Math.random() * 1.8 : layer === 1 ? 6.5 + Math.random() * 2.2 : 9.0 + Math.random() * 2.6),
+          layer,
+          speedY: 0.36 + layer * 0.25 + Math.random() * 0.28,
+          speedX: 0.22 + layer * 0.16 + Math.random() * 0.24,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.026,
+          flip: Math.random() * Math.PI * 2,
+          flipSpeed: 0.018 + Math.random() * 0.02,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.26 + layer * 0.14 + Math.random() * 0.16,
+          tint: isFlower ? flowerTints[i % flowerTints.length] : leafTints[i % leafTints.length]
+        });
+      }
+      const beeCount = isPassPage ? (isMobile ? 1 : 2) : (isMobile ? 2 : 3);
+      for (let i = 0; i < beeCount; i++) {
+        const dir = i % 2 === 0 ? 1 : -1;
+        bees.push({
+          x: Math.random() * width,
+          y: 90 + Math.random() * (height * 0.55),
+          vx: dir * (0.65 + Math.random() * 0.45),
+          size: 7.5 + Math.random() * 2.5,
+          wing: Math.random() * Math.PI * 2,
+          bob: Math.random() * Math.PI * 2,
+          bobAmp: 0.45 + Math.random() * 0.4,
+          alpha: 0.52 + Math.random() * 0.2
         });
       }
     } else if (activeTheme === 'sakura' || activeTheme === 'autumn') {
@@ -628,6 +752,42 @@
             ctx.restore();
           }
         }
+      } else if (activeTheme === 'spring') {
+        const breeze = Math.sin(tick * 0.85) * 0.4;
+        for (const p of particles) {
+          p.y += p.speedY;
+          p.phase += 0.016;
+          p.x += p.speedX + Math.sin(p.phase) * 0.55 + breeze * (p.layer + 1) * 0.3;
+          p.rot += p.rotSpeed;
+          p.flip += p.flipSpeed;
+          if (p.y > height + 18) { p.y = -18; p.x = Math.random() * width; }
+          if (p.x > width + 18) p.x = -18;
+          if (p.x < -18) p.x = width + 18;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          if (p.kind === 'daisy') {
+            drawDaisy(p.size, p.alpha, p.tint);
+          } else {
+            ctx.scale(1, Math.max(0.32, Math.abs(Math.cos(p.flip))));
+            ctx.fillStyle = `rgba(${p.tint}, ${p.alpha.toFixed(2)})`;
+            drawSpringLeaf(p.size);
+          }
+          ctx.restore();
+        }
+        for (const bee of bees) {
+          bee.x += bee.vx;
+          bee.bob += 0.045;
+          bee.y += Math.sin(bee.bob) * bee.bobAmp;
+          bee.wing += 0.55;
+          if (bee.vx > 0 && bee.x > width + 24) { bee.x = -24; bee.y = 90 + Math.random() * (height * 0.55); }
+          if (bee.vx < 0 && bee.x < -24) { bee.x = width + 24; bee.y = 90 + Math.random() * (height * 0.55); }
+          ctx.save();
+          ctx.translate(bee.x, bee.y);
+          drawBee(bee.size, bee.vx >= 0 ? 1 : -1, bee.wing, bee.alpha);
+          ctx.restore();
+        }
       } else if (activeTheme === 'sakura' || activeTheme === 'autumn') {
         const breeze = Math.sin(tick * 0.9) * 0.45;
         for (const p of particles) {
@@ -705,12 +865,13 @@
         if (b.kind === 'star5') {
           ctx.fillStyle = `rgba(${b.tint}, ${a})`;
           drawFivePointStar(b.x, b.y, sz * 1.35, sz * 0.56, b.rot);
-        } else if (b.kind === 'petal' || b.kind === 'maple') {
+        } else if (b.kind === 'petal' || b.kind === 'maple' || b.kind === 'sleaf') {
           ctx.save();
           ctx.translate(b.x, b.y);
           ctx.rotate(b.rot);
           ctx.fillStyle = `rgba(${b.tint}, ${a})`;
           if (b.kind === 'petal') drawSakuraPetal(sz * 1.5);
+          else if (b.kind === 'sleaf') drawSpringLeaf(sz * 1.5);
           else drawMapleLeaf(sz * 1.6);
           ctx.restore();
         } else if (b.kind === 'orb') {
@@ -741,7 +902,7 @@
   }
 
   // E) Tıklama Kutlama Sürprizi (Easter Egg)
-  if (['winter', 'sakura', 'autumn', 'halloween'].includes(activeTheme) || isNational) {
+  if (['winter', 'sakura', 'spring', 'autumn', 'halloween'].includes(activeTheme) || isNational) {
     const wishSets = {
       winter: [
         `ESOGÜ E-Spor'dan Mutlu Yıllar ${targetYear}! ❄`,
@@ -753,6 +914,7 @@
       apr23: ['23 Nisan Ulusal Egemenlik ve Çocuk Bayramımız Kutlu Olsun! 🇹🇷'],
       aug30: ['30 Ağustos Zafer Bayramımız Kutlu Olsun! 🇹🇷'],
       sakura: ['Bahar kampüse geldi! İyi oyunlar! 🌸', 'Yeni sezonda bol zaferler! 🌸'],
+      spring: ['Eskişehir\'e bahar geldi! İyi oyunlar! 🌿', 'Kampüste bahar havası! Bol zaferler! 🌼'],
       autumn: ['Eskişehir\'e sonbahar geldi! İyi oyunlar! 🍁', 'Güz döneminde kampüste buluşalım! 🍁'],
       halloween: ['Mutlu Cadılar Bayramı! 🎃', 'Karanlıkta bile iyi oyunlar! 👻']
     };
@@ -763,8 +925,9 @@
       activeTheme === 'winter' ? '.santa-hat'
         : isNational ? '.hero-emblem-tr'
           : activeTheme === 'sakura' ? '.hero-emblem-sakura'
-            : activeTheme === 'autumn' ? '.hero-emblem-autumn'
-              : '.hero-emblem-halloween'
+            : activeTheme === 'spring' ? '.hero-emblem-spring'
+              : activeTheme === 'autumn' ? '.hero-emblem-autumn'
+                : '.hero-emblem-halloween'
     );
 
     const triggerSurprise = e => {
