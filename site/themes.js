@@ -36,20 +36,20 @@
   };
 
   const THEME_META_COLORS_LIGHT = {
-    none: '#f4f7fc',
-    winter: '#eef6ff',
-    oct29: '#fff6f6',
-    may19: '#fff6f6',
-    apr23: '#fff6f6',
-    aug30: '#fff6f6',
-    nov10: '#f3f4f6',
-    sakura: '#fdf4f8',
-    spring: '#f1fbf4',
-    autumn: '#fdf8f2',
-    halloween: '#f5f2fc',
-    tournament: '#fefce8',
-    finals: '#faf8f3',
-    campus: '#f0fdfa'
+    none: '#dce4f0',
+    winter: '#cfe2f4',
+    oct29: '#f1d8d8',
+    may19: '#f1d8d8',
+    apr23: '#f1d8d8',
+    aug30: '#f1d8d8',
+    nov10: '#0a0a0d',
+    sakura: '#f1d4e3',
+    spring: '#cde8d5',
+    autumn: '#eed8c0',
+    halloween: '#dcd1f4',
+    tournament: '#efe3be',
+    finals: '#e7dfd0',
+    campus: '#cceae6'
   };
 
   const COLOR_MODE_KEY = 'esogu_color_mode';
@@ -150,10 +150,17 @@
     metaTheme.setAttribute('content', color);
   }
 
-  if (urlModeParam === 'light') document.documentElement.classList.add('light-mode');
-  else if (urlModeParam === 'dark') document.documentElement.classList.remove('light-mode');
-
   const modeToggleBtn = document.getElementById('mode-toggle');
+
+  // 10 Kasım anma günü her zaman saygın koyu monokrom modda kalır (açık moda geçilemez)
+  if (activeTheme === 'nov10') {
+    document.documentElement.classList.remove('light-mode');
+    if (modeToggleBtn) modeToggleBtn.hidden = true;
+  } else {
+    if (urlModeParam === 'light') document.documentElement.classList.add('light-mode');
+    else if (urlModeParam === 'dark') document.documentElement.classList.remove('light-mode');
+  }
+
   function syncModeToggleLabel() {
     if (!modeToggleBtn) return;
     const light = isLightMode();
@@ -164,7 +171,7 @@
   syncModeToggleLabel();
   syncMetaThemeColor();
 
-  if (modeToggleBtn) {
+  if (modeToggleBtn && activeTheme !== 'nov10') {
     modeToggleBtn.addEventListener('click', () => {
       const nextLight = !document.documentElement.classList.contains('light-mode');
       document.documentElement.classList.toggle('light-mode', nextLight);

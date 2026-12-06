@@ -1327,31 +1327,31 @@ html.light-mode {
   color-scheme: light;
 }
 html.light-mode body {
-  --bg: #f4f7fc;
-  --bg-subtle: #e9effa;
+  --bg: #dce4f0;
+  --bg-subtle: #cdd8ea;
   --navy: #19256E;
   --teal: #0e7490;
   --orange: #ea580c;
   --text: #0f172a;
-  --muted: #475569;
-  --card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 248, 255, 0.94) 100%);
-  --card-border: rgba(25, 37, 110, 0.14);
-  --card-border-hover: rgba(234, 88, 12, 0.48);
-  --line-hairline: rgba(15, 23, 42, 0.08);
+  --muted: #334155;
+  --card-bg: linear-gradient(165deg, rgba(248, 251, 255, 0.88) 0%, rgba(235, 241, 252, 0.82) 100%);
+  --card-border: rgba(25, 37, 110, 0.22);
+  --card-border-hover: rgba(234, 88, 12, 0.58);
+  --line-hairline: rgba(15, 23, 42, 0.1);
 }
 
 html.light-mode .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(25, 37, 110, 0.16) 1.4px, transparent 1.4px),
-    linear-gradient(rgba(25, 37, 110, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(25, 37, 110, 0.05) 1px, transparent 1px);
+    radial-gradient(rgba(25, 37, 110, 0.34) 1.6px, transparent 1.6px),
+    linear-gradient(rgba(25, 37, 110, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(25, 37, 110, 0.11) 1px, transparent 1px);
 }
 
 /* Navbar & Mobil Menü */
 html.light-mode .nav {
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(226, 234, 246, 0.88);
   border-bottom-color: var(--card-border);
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
 }
 html.light-mode .mode-toggle {
   background: rgba(15, 23, 42, 0.04);
@@ -1643,76 +1643,86 @@ html.light-mode .hub-tags li {
    13. TÜM DÖNEMSEL & MİLLİ GÜN TEMALARININ AÇIK MOD PALETLERİ
    ========================================================================== */
 
-/* 1) Kış / Yılbaşı (Açık: Buz Mavisi Kış Sabahı) */
+/* 1) Kış / Yılbaşı (Açık: Yumuşak Buzul Mavisi — Göz Yormayan Kış Atmosferi) */
 html.light-mode body.theme-winter {
-  --bg: #eef6ff;
-  --bg-subtle: #e0effe;
-  --teal: #0284c7;
-  --orange: #d97706;
-  --card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 246, 255, 0.94) 100%);
-  --card-border: rgba(2, 132, 199, 0.2);
+  --bg: #cfe2f4;
+  --bg-subtle: #bed7ee;
+  --teal: #0369a1;
+  --orange: #c2410c;
+  --text: #0b192c;
+  --muted: #2c4360;
+  --card-bg: linear-gradient(165deg, rgba(240, 248, 255, 0.86) 0%, rgba(217, 235, 250, 0.84) 100%);
+  --card-border: rgba(3, 105, 161, 0.28);
+  --card-border-hover: rgba(194, 65, 12, 0.55);
 }
-html.light-mode body.theme-winter .nav { background: rgba(238, 246, 255, 0.88); }
+html.light-mode body.theme-winter .nav { background: rgba(207, 226, 244, 0.88); }
 html.light-mode body.theme-winter::before {
-  background: radial-gradient(ellipse 72% 55% at 50% -10%, rgba(56, 189, 248, 0.22), rgba(14, 165, 233, 0.06) 55%, transparent 80%);
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(2, 132, 199, 0.24), rgba(56, 189, 248, 0.12) 55%, transparent 82%);
 }
 html.light-mode body.theme-winter .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(2, 132, 199, 0.22) 1.4px, transparent 1.4px),
-    linear-gradient(rgba(2, 132, 199, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
+    radial-gradient(rgba(3, 105, 161, 0.42) 1.6px, transparent 1.6px),
+    linear-gradient(rgba(3, 105, 161, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(3, 105, 161, 0.13) 1px, transparent 1px);
 }
 html.light-mode body.theme-winter .spotlight-card,
 html.light-mode body.theme-winter .panel-box {
-  border-color: rgba(2, 132, 199, 0.26);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.9), 0 10px 28px rgba(2, 132, 199, 0.09);
+  border-color: rgba(3, 105, 161, 0.32);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 0 10px 28px rgba(12, 74, 110, 0.12);
 }
+html.light-mode body.theme-winter .countdown-card {
+  background: rgba(236, 246, 255, 0.9);
+  border-color: rgba(3, 105, 161, 0.34);
+}
+html.light-mode body.theme-winter .cd-box { background: rgba(186, 222, 248, 0.55); border-color: rgba(3, 105, 161, 0.28); }
 html.light-mode body.theme-winter .season-badge {
   color: #0c4a6e;
-  background: linear-gradient(135deg, rgba(186, 230, 253, 0.55), rgba(255, 255, 255, 0.9));
-  border-color: rgba(2, 132, 199, 0.35);
+  background: linear-gradient(135deg, rgba(165, 216, 252, 0.72), rgba(240, 249, 255, 0.85));
+  border-color: rgba(3, 105, 161, 0.42);
 }
-html.light-mode body.theme-winter .season-badge .season-accent { color: #b45309; }
-html.light-mode body.theme-winter footer { background: #dcebfa; }
+html.light-mode body.theme-winter .season-badge .season-accent { color: #c2410c; }
+html.light-mode body.theme-winter footer { background: #b8d3eb; }
 
-/* 2) Milli Bayramlar (Açık: Asil Al-Beyaz Bayram Teması) */
+/* 2) Milli Bayramlar (Açık: Tok Gül-Krem Zemin & Asil Al-Beyaz Bayram Teması) */
 html.light-mode body.theme-national {
-  --bg: #fff6f6;
-  --bg-subtle: #feecec;
+  --bg: #f1d8d8;
+  --bg-subtle: #e7c5c5;
   --navy: #7f1d1d;
-  --teal: #dc2626;
+  --teal: #b91c1c;
   --orange: #E30A17;
-  --card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 242, 242, 0.94) 100%);
-  --card-border: rgba(227, 10, 23, 0.2);
-  --card-border-hover: rgba(227, 10, 23, 0.58);
+  --text: #1c0c0e;
+  --muted: #572b2f;
+  --card-bg: linear-gradient(165deg, rgba(254, 247, 247, 0.88) 0%, rgba(247, 229, 229, 0.86) 100%);
+  --card-border: rgba(227, 10, 23, 0.28);
+  --card-border-hover: rgba(227, 10, 23, 0.65);
 }
-html.light-mode body.theme-national .nav { background: rgba(255, 246, 246, 0.9); }
+html.light-mode body.theme-national .nav { background: rgba(241, 216, 216, 0.9); }
 html.light-mode body.theme-national::before {
-  background: radial-gradient(ellipse 72% 55% at 50% -10%, rgba(227, 10, 23, 0.14), rgba(254, 202, 202, 0.12) 55%, transparent 80%);
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(227, 10, 23, 0.22), rgba(220, 38, 38, 0.08) 55%, transparent 82%);
 }
 html.light-mode body.theme-national .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(227, 10, 23, 0.2) 1.4px, transparent 1.4px),
-    linear-gradient(rgba(227, 10, 23, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(227, 10, 23, 0.055) 1px, transparent 1px);
+    radial-gradient(rgba(185, 28, 28, 0.42) 1.6px, transparent 1.6px),
+    linear-gradient(rgba(185, 28, 28, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(185, 28, 28, 0.13) 1px, transparent 1px);
 }
 html.light-mode body.theme-national .btn-3d.secondary {
-  --btn-color: #ffffff;
-  --btn-shadow: #fecaca;
-  --btn-border: #E30A17;
-  --btn-text: #991b1b;
-  box-shadow: 0 4px 14px rgba(227, 10, 23, 0.1);
+  --btn-color: #fef5f5;
+  --btn-shadow: #e5a5a5;
+  --btn-border: #c8101c;
+  --btn-text: #880b13;
+  box-shadow: 0 4px 14px rgba(185, 28, 28, 0.14);
 }
 html.light-mode body.theme-national .btn-3d.secondary:hover .btn-top {
-  background: #fef2f2;
-  border-color: #b91c1c;
+  background: #fde8e8;
+  border-color: #991b1b;
   color: #7f1d1d;
 }
 html.light-mode body.theme-national .nav nav .nav-pass,
 html.light-mode body.theme-national .footer-pass-link {
-  color: #b91c1c;
-  border-color: rgba(227, 10, 23, 0.34);
-  background: rgba(227, 10, 23, 0.07);
+  color: #991b1b;
+  border-color: rgba(185, 28, 28, 0.4);
+  background: rgba(227, 10, 23, 0.1);
 }
 html.light-mode body.theme-national .nav nav .nav-pass:hover,
 html.light-mode body.theme-national .footer-pass-link:hover {
@@ -1722,326 +1732,369 @@ html.light-mode body.theme-national .footer-pass-link:hover {
 }
 html.light-mode body.theme-national .spotlight-card,
 html.light-mode body.theme-national .panel-box {
-  border-color: rgba(227, 10, 23, 0.25);
-  box-shadow: 0 10px 28px rgba(227, 10, 23, 0.08);
+  border-color: rgba(227, 10, 23, 0.32);
+  box-shadow: 0 10px 28px rgba(153, 27, 27, 0.12);
 }
 html.light-mode body.theme-national .season-badge {
-  color: #991b1b;
-  background: linear-gradient(135deg, rgba(227, 10, 23, 0.12), rgba(255, 255, 255, 0.94));
-  border-color: rgba(227, 10, 23, 0.4);
+  color: #7f1d1d;
+  background: linear-gradient(135deg, rgba(227, 10, 23, 0.18), rgba(255, 245, 245, 0.88));
+  border-color: rgba(227, 10, 23, 0.48);
 }
-html.light-mode body.theme-national .season-badge .season-accent { color: #dc2626; }
+html.light-mode body.theme-national .season-badge .season-accent { color: #b91c1c; }
 html.light-mode body.theme-national .tile {
-  background: rgba(227, 10, 23, 0.1);
-  border-color: rgba(227, 10, 23, 0.25);
+  background: rgba(227, 10, 23, 0.13);
+  border-color: rgba(227, 10, 23, 0.3);
 }
-html.light-mode body.theme-national .tile .icon { color: #dc2626; }
-html.light-mode body.theme-national footer { background: #fbe7e7; }
+html.light-mode body.theme-national .tile .icon { color: #b91c1c; }
+html.light-mode body.theme-national footer { background: #e3c2c2; }
 html.light-mode body.pass-page.theme-national .topbar-tag {
-  color: #b91c1c;
-  background: rgba(227, 10, 23, 0.1);
-  border-color: rgba(227, 10, 23, 0.32);
+  color: #991b1b;
+  background: rgba(227, 10, 23, 0.14);
+  border-color: rgba(227, 10, 23, 0.38);
 }
-html.light-mode body.pass-page.theme-national .lookup-input { background: #ffffff; border-color: rgba(227, 10, 23, 0.28); }
-html.light-mode body.pass-page.theme-national .btn-ghost { background: #ffffff; color: #0f172a; border-color: rgba(227, 10, 23, 0.25); }
-html.light-mode body.pass-page.theme-national .join-promo a { color: #dc2626; }
+html.light-mode body.pass-page.theme-national .lookup-input { background: #fff9f9; border-color: rgba(227, 10, 23, 0.34); }
+html.light-mode body.pass-page.theme-national .btn-ghost { background: #fff7f7; color: #1c0c0e; border-color: rgba(227, 10, 23, 0.3); }
+html.light-mode body.pass-page.theme-national .join-promo a { color: #b91c1c; }
 
-/* 3) 10 Kasım (Açık: Asil Monokrom Gümüş) */
-html.light-mode body.theme-nov10 {
-  --bg: #f3f4f6;
-  --bg-subtle: #e5e7eb;
-}
-html.light-mode body.theme-nov10 .season-badge {
-  color: #111827;
-  background: rgba(17, 24, 39, 0.06);
-  border-color: rgba(17, 24, 39, 0.26);
-}
-html.light-mode body.theme-nov10 .season-badge .season-accent { color: #4b5563; }
-
-/* 4) Yeşil Bahar / Kampüste Bahar (Açık: Güneşli Eskişehir Bahar Sabahı) */
+/* 3) Yeşil Bahar / Kampüste Bahar (Açık: Zengin Adaçayı & Taze Bahar Yeşili) */
 html.light-mode body.theme-spring {
-  --bg: #f1fbf4;
-  --bg-subtle: #e2f6e9;
-  --navy: #166534;
+  --bg: #cde8d5;
+  --bg-subtle: #badcc4;
+  --navy: #14532d;
   --teal: #15803d;
-  --orange: #ca8a04;
-  --card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 252, 242, 0.94) 100%);
-  --card-border: rgba(21, 128, 61, 0.2);
-  --card-border-hover: rgba(202, 138, 4, 0.55);
+  --orange: #b45309;
+  --text: #0b2015;
+  --muted: #29523b;
+  --card-bg: linear-gradient(165deg, rgba(242, 252, 245, 0.88) 0%, rgba(220, 242, 226, 0.85) 100%);
+  --card-border: rgba(21, 128, 61, 0.3);
+  --card-border-hover: rgba(180, 83, 9, 0.58);
 }
-html.light-mode body.theme-spring .nav { background: rgba(241, 251, 244, 0.88); }
+html.light-mode body.theme-spring .nav { background: rgba(205, 232, 213, 0.88); }
 html.light-mode body.theme-spring::before {
-  background: radial-gradient(ellipse 72% 55% at 50% -10%, rgba(74, 222, 128, 0.22), rgba(250, 204, 21, 0.1) 55%, transparent 80%);
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(22, 163, 74, 0.24), rgba(234, 179, 8, 0.12) 55%, transparent 82%);
 }
 html.light-mode body.theme-spring .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(21, 128, 61, 0.22) 1.4px, transparent 1.4px),
-    linear-gradient(rgba(21, 128, 61, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(21, 128, 61, 0.06) 1px, transparent 1px);
+    radial-gradient(rgba(21, 128, 61, 0.44) 1.6px, transparent 1.6px),
+    linear-gradient(rgba(21, 128, 61, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 128, 61, 0.14) 1px, transparent 1px);
 }
 html.light-mode body.theme-spring .btn-3d.primary {
-  --btn-color: #16a34a;
-  --btn-shadow: #14532d;
-  --btn-border: #15803d;
+  --btn-color: #15803d;
+  --btn-shadow: #0f3f22;
+  --btn-border: #166534;
   --btn-text: #ffffff;
 }
-html.light-mode body.theme-spring .btn-3d.primary:hover .btn-top { background: #22c55e; }
+html.light-mode body.theme-spring .btn-3d.primary:hover .btn-top { background: #16a34a; }
 html.light-mode body.theme-spring .btn-3d.secondary {
-  --btn-color: #ffffff;
-  --btn-shadow: #bbf7d0;
+  --btn-color: #effbf2;
+  --btn-shadow: #98cfa9;
   --btn-border: #15803d;
-  --btn-text: #166534;
-  box-shadow: 0 4px 14px rgba(21, 128, 61, 0.1);
+  --btn-text: #14532d;
+  box-shadow: 0 4px 14px rgba(21, 128, 61, 0.14);
 }
 html.light-mode body.theme-spring .btn-3d.secondary:hover .btn-top {
-  background: #f0fdf4;
-  border-color: #ca8a04;
-  color: #a16207;
+  background: #dcf5e3;
+  border-color: #b45309;
+  color: #92400e;
 }
 html.light-mode body.theme-spring .spotlight-card,
 html.light-mode body.theme-spring .panel-box {
-  border-color: rgba(21, 128, 61, 0.24);
-  box-shadow: 0 10px 28px rgba(21, 128, 61, 0.08);
+  border-color: rgba(21, 128, 61, 0.32);
+  box-shadow: 0 10px 28px rgba(20, 83, 45, 0.12);
 }
 html.light-mode body.theme-spring .season-badge {
   color: #14532d;
-  background: linear-gradient(135deg, rgba(187, 247, 208, 0.6), rgba(254, 249, 195, 0.72));
-  border-color: rgba(22, 163, 74, 0.38);
+  background: linear-gradient(135deg, rgba(134, 239, 172, 0.55), rgba(254, 240, 138, 0.65));
+  border-color: rgba(21, 128, 61, 0.44);
 }
-html.light-mode body.theme-spring .season-badge .season-accent { color: #a16207; }
-html.light-mode body.theme-spring footer { background: #dff4e6; }
-html.light-mode body.pass-page.theme-spring .topbar-tag { color: #15803d; background: rgba(22, 163, 74, 0.12); border-color: rgba(22, 163, 74, 0.34); }
+html.light-mode body.theme-spring .season-badge .season-accent { color: #92400e; }
+html.light-mode body.theme-spring footer { background: #b5d8c0; }
+html.light-mode body.pass-page.theme-spring .topbar-tag { color: #14532d; background: rgba(21, 128, 61, 0.16); border-color: rgba(21, 128, 61, 0.4); }
 html.light-mode body.pass-page.theme-spring .btn-primary {
   color: #ffffff;
-  background: linear-gradient(135deg, #22c55e 0%, #16a34a 60%, #15803d 100%);
-  box-shadow: 0 5px 0 #14532d, 0 10px 22px rgba(22, 163, 74, 0.24);
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 60%, #166534 100%);
+  box-shadow: 0 5px 0 #0f3f22, 0 10px 22px rgba(21, 128, 61, 0.26);
 }
-html.light-mode body.pass-page.theme-spring .lookup-input { background: #ffffff; border-color: rgba(22, 163, 74, 0.3); }
-html.light-mode body.pass-page.theme-spring .btn-ghost { background: #ffffff; color: #0f172a; border-color: rgba(22, 163, 74, 0.25); }
+html.light-mode body.pass-page.theme-spring .lookup-input { background: #f6fdf8; border-color: rgba(21, 128, 61, 0.34); }
+html.light-mode body.pass-page.theme-spring .btn-ghost { background: #f2fbf5; color: #0b2015; border-color: rgba(21, 128, 61, 0.3); }
 html.light-mode body.theme-spring .hub-btn--primary {
-  background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+  background: linear-gradient(135deg, #16a34a 0%, #14532d 100%);
   color: #ffffff;
 }
 
-/* 5) Sakura / Kiraz Çiçeği (Açık: Yumuşak Kiraz Çiçeği Pembesi) */
+/* 4) Sakura / Kiraz Çiçeği (Açık: Tok Kiraz Çiçeği & Gül Kurusu) */
 html.light-mode body.theme-sakura {
-  --bg: #fdf4f8;
-  --bg-subtle: #fce7f3;
+  --bg: #f1d4e3;
+  --bg-subtle: #e7c0d5;
   --navy: #831843;
-  --teal: #db2777;
+  --teal: #be185d;
   --orange: #e11d48;
-  --card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(253, 242, 248, 0.94) 100%);
-  --card-border: rgba(219, 39, 119, 0.2);
-  --card-border-hover: rgba(225, 29, 72, 0.5);
+  --text: #240c19;
+  --muted: #632f4b;
+  --card-bg: linear-gradient(165deg, rgba(253, 244, 249, 0.88) 0%, rgba(246, 224, 236, 0.85) 100%);
+  --card-border: rgba(190, 24, 93, 0.28);
+  --card-border-hover: rgba(225, 29, 72, 0.58);
 }
-html.light-mode body.theme-sakura .nav { background: rgba(253, 244, 248, 0.88); }
+html.light-mode body.theme-sakura .nav { background: rgba(241, 212, 227, 0.88); }
 html.light-mode body.theme-sakura::before {
-  background: radial-gradient(ellipse 72% 55% at 50% -10%, rgba(244, 114, 182, 0.2), rgba(251, 207, 232, 0.14) 55%, transparent 80%);
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(219, 39, 119, 0.22), rgba(244, 114, 182, 0.14) 55%, transparent 82%);
 }
 html.light-mode body.theme-sakura .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(219, 39, 119, 0.22) 1.4px, transparent 1.4px),
-    linear-gradient(rgba(219, 39, 119, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(219, 39, 119, 0.055) 1px, transparent 1px);
+    radial-gradient(rgba(190, 24, 93, 0.42) 1.6px, transparent 1.6px),
+    linear-gradient(rgba(190, 24, 93, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(190, 24, 93, 0.13) 1px, transparent 1px);
 }
 html.light-mode body.theme-sakura .btn-3d.primary {
-  --btn-color: #db2777;
-  --btn-shadow: #831843;
-  --btn-border: #be185d;
+  --btn-color: #be185d;
+  --btn-shadow: #6b1137;
+  --btn-border: #9d174d;
   --btn-text: #ffffff;
 }
 html.light-mode body.theme-sakura .btn-3d.secondary {
-  --btn-color: #ffffff;
-  --btn-shadow: #fbcfe8;
-  --btn-border: #db2777;
-  --btn-text: #9d174d;
-  box-shadow: 0 4px 14px rgba(219, 39, 119, 0.1);
+  --btn-color: #fdf2f8;
+  --btn-shadow: #dfa4c2;
+  --btn-border: #be185d;
+  --btn-text: #831843;
+  box-shadow: 0 4px 14px rgba(190, 24, 93, 0.14);
 }
 html.light-mode body.theme-sakura .spotlight-card,
 html.light-mode body.theme-sakura .panel-box {
-  border-color: rgba(219, 39, 119, 0.24);
-  box-shadow: 0 10px 28px rgba(219, 39, 119, 0.08);
+  border-color: rgba(190, 24, 93, 0.3);
+  box-shadow: 0 10px 28px rgba(131, 24, 67, 0.12);
 }
 html.light-mode body.theme-sakura .season-badge {
   color: #831843;
-  background: linear-gradient(135deg, rgba(251, 207, 232, 0.65), rgba(255, 255, 255, 0.9));
-  border-color: rgba(219, 39, 119, 0.35);
+  background: linear-gradient(135deg, rgba(249, 168, 212, 0.62), rgba(253, 242, 248, 0.88));
+  border-color: rgba(190, 24, 93, 0.42);
 }
 html.light-mode body.theme-sakura .season-badge .season-accent { color: #be185d; }
-html.light-mode body.theme-sakura footer { background: #f9e3ee; }
+html.light-mode body.theme-sakura footer { background: #e3bad0; }
 html.light-mode body.pass-page.theme-sakura .btn-primary {
   color: #ffffff;
-  background: linear-gradient(135deg, #ec4899 0%, #db2777 60%, #be185d 100%);
+  background: linear-gradient(135deg, #db2777 0%, #be185d 60%, #9d174d 100%);
 }
 html.light-mode body.pass-page.theme-sakura .lookup-input,
-html.light-mode body.pass-page.theme-sakura .btn-ghost { background: #ffffff; color: #0f172a; }
-html.light-mode body.theme-sakura .hub-btn--primary { background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); color: #ffffff; }
+html.light-mode body.pass-page.theme-sakura .btn-ghost { background: #fef6fa; color: #240c19; }
+html.light-mode body.theme-sakura .hub-btn--primary { background: linear-gradient(135deg, #db2777 0%, #9d174d 100%); color: #ffffff; }
 
-/* 6) Sonbahar (Açık: Sıcak Krem & Kehribar/Bakır Güz) */
+/* 5) Sonbahar (Açık: Sıcak Kehribar-Parşömen & Bakır Güz) */
 html.light-mode body.theme-autumn {
-  --bg: #fdf8f2;
-  --bg-subtle: #f7ede0;
+  --bg: #eed8c0;
+  --bg-subtle: #e3c6a7;
   --navy: #7c2d12;
   --teal: #b45309;
   --orange: #c2410c;
-  --card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(254, 245, 235, 0.94) 100%);
-  --card-border: rgba(194, 65, 12, 0.2);
-  --card-border-hover: rgba(217, 119, 6, 0.55);
+  --text: #221208;
+  --muted: #5c3a21;
+  --card-bg: linear-gradient(165deg, rgba(252, 245, 236, 0.88) 0%, rgba(243, 226, 206, 0.86) 100%);
+  --card-border: rgba(180, 83, 9, 0.3);
+  --card-border-hover: rgba(194, 65, 12, 0.62);
 }
-html.light-mode body.theme-autumn .nav { background: rgba(253, 248, 242, 0.9); }
+html.light-mode body.theme-autumn .nav { background: rgba(238, 216, 192, 0.9); }
 html.light-mode body.theme-autumn::before {
-  background: radial-gradient(ellipse 72% 55% at 50% -10%, rgba(234, 88, 12, 0.16), rgba(245, 158, 11, 0.08) 55%, transparent 80%);
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(217, 119, 6, 0.24), rgba(194, 65, 12, 0.12) 55%, transparent 82%);
 }
 html.light-mode body.theme-autumn .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(194, 65, 12, 0.22) 1.4px, transparent 1.4px),
-    linear-gradient(rgba(194, 65, 12, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(194, 65, 12, 0.055) 1px, transparent 1px);
+    radial-gradient(rgba(154, 52, 18, 0.42) 1.6px, transparent 1.6px),
+    linear-gradient(rgba(154, 52, 18, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(154, 52, 18, 0.13) 1px, transparent 1px);
 }
 html.light-mode body.theme-autumn .btn-3d.primary {
   --btn-color: #c2410c;
-  --btn-shadow: #7c2d12;
+  --btn-shadow: #6e230a;
   --btn-border: #9a3412;
   --btn-text: #ffffff;
 }
 html.light-mode body.theme-autumn .btn-3d.secondary {
-  --btn-color: #ffffff;
-  --btn-shadow: #fed7aa;
+  --btn-color: #fbf3e8;
+  --btn-shadow: #d9b28a;
   --btn-border: #b45309;
   --btn-text: #7c2d12;
-  box-shadow: 0 4px 14px rgba(194, 65, 12, 0.1);
+  box-shadow: 0 4px 14px rgba(154, 52, 18, 0.14);
 }
 html.light-mode body.theme-autumn .spotlight-card,
 html.light-mode body.theme-autumn .panel-box {
-  border-color: rgba(194, 65, 12, 0.24);
-  box-shadow: 0 10px 28px rgba(194, 65, 12, 0.08);
+  border-color: rgba(180, 83, 9, 0.32);
+  box-shadow: 0 10px 28px rgba(124, 45, 18, 0.12);
 }
 html.light-mode body.theme-autumn .season-badge {
   color: #7c2d12;
-  background: linear-gradient(135deg, rgba(254, 215, 170, 0.62), rgba(254, 243, 199, 0.72));
-  border-color: rgba(217, 119, 6, 0.4);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.45), rgba(254, 215, 170, 0.72));
+  border-color: rgba(180, 83, 9, 0.46);
 }
-html.light-mode body.theme-autumn .season-badge .season-accent { color: #c2410c; }
-html.light-mode body.theme-autumn footer { background: #f4e6d5; }
+html.light-mode body.theme-autumn .season-badge .season-accent { color: #9a3412; }
+html.light-mode body.theme-autumn footer { background: #dec0a0; }
 html.light-mode body.pass-page.theme-autumn .btn-primary {
   color: #ffffff;
   background: linear-gradient(135deg, #ea580c 0%, #c2410c 60%, #9a3412 100%);
 }
 html.light-mode body.pass-page.theme-autumn .lookup-input,
-html.light-mode body.pass-page.theme-autumn .btn-ghost { background: #ffffff; color: #0f172a; }
+html.light-mode body.pass-page.theme-autumn .btn-ghost { background: #fcf6ee; color: #221208; }
 
-/* 7) Cadılar Bayramı (Açık: Sisli Lavanta & Balkabağı) */
+/* 6) Cadılar Bayramı (Açık: Dumanlı Lavanta-Eflatun & Balkabağı) */
 html.light-mode body.theme-halloween {
-  --bg: #f5f2fc;
-  --bg-subtle: #ebe5f9;
+  --bg: #dcd1f4;
+  --bg-subtle: #cbbdec;
   --navy: #4c1d95;
   --teal: #6d28d9;
-  --orange: #ea580c;
-  --card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 240, 255, 0.94) 100%);
-  --card-border: rgba(109, 40, 217, 0.22);
-  --card-border-hover: rgba(234, 88, 12, 0.55);
+  --orange: #d95506;
+  --text: #180c2e;
+  --muted: #462f6e;
+  --card-bg: linear-gradient(165deg, rgba(248, 244, 255, 0.88) 0%, rgba(231, 223, 250, 0.86) 100%);
+  --card-border: rgba(109, 40, 217, 0.3);
+  --card-border-hover: rgba(217, 85, 6, 0.6);
 }
-html.light-mode body.theme-halloween .nav { background: rgba(245, 242, 252, 0.9); }
+html.light-mode body.theme-halloween .nav { background: rgba(220, 209, 244, 0.9); }
 html.light-mode body.theme-halloween::before {
-  background: radial-gradient(ellipse 72% 55% at 50% -10%, rgba(139, 92, 246, 0.18), rgba(249, 115, 22, 0.08) 55%, transparent 80%);
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(124, 58, 237, 0.24), rgba(234, 88, 12, 0.12) 55%, transparent 82%);
 }
 html.light-mode body.theme-halloween .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(109, 40, 217, 0.22) 1.4px, transparent 1.4px),
-    linear-gradient(rgba(109, 40, 217, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(109, 40, 217, 0.06) 1px, transparent 1px);
+    radial-gradient(rgba(109, 40, 217, 0.44) 1.6px, transparent 1.6px),
+    linear-gradient(rgba(109, 40, 217, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(109, 40, 217, 0.13) 1px, transparent 1px);
 }
 html.light-mode body.theme-halloween .btn-3d.primary {
   --btn-color: #ea580c;
-  --btn-shadow: #9a3412;
+  --btn-shadow: #7c2d12;
   --btn-border: #c2410c;
   --btn-text: #ffffff;
 }
 html.light-mode body.theme-halloween .btn-3d.secondary {
-  --btn-color: #ffffff;
-  --btn-shadow: #ddd6fe;
+  --btn-color: #f4f0ff;
+  --btn-shadow: #baa7e8;
   --btn-border: #6d28d9;
   --btn-text: #4c1d95;
-  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.1);
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.14);
 }
 html.light-mode body.theme-halloween .spotlight-card,
 html.light-mode body.theme-halloween .panel-box {
-  border-color: rgba(109, 40, 217, 0.24);
-  box-shadow: 0 10px 28px rgba(109, 40, 217, 0.09);
+  border-color: rgba(109, 40, 217, 0.32);
+  box-shadow: 0 10px 28px rgba(76, 29, 149, 0.13);
 }
 html.light-mode body.theme-halloween .season-badge {
-  color: #4c1d95;
-  background: linear-gradient(135deg, rgba(221, 214, 254, 0.65), rgba(254, 215, 170, 0.6));
-  border-color: rgba(109, 40, 217, 0.36);
+  color: #3b0764;
+  background: linear-gradient(135deg, rgba(196, 181, 253, 0.65), rgba(254, 215, 170, 0.65));
+  border-color: rgba(109, 40, 217, 0.44);
 }
 html.light-mode body.theme-halloween .season-badge .season-accent { color: #c2410c; }
-html.light-mode body.theme-halloween footer { background: #e8e0f7; }
+html.light-mode body.theme-halloween footer { background: #c8b8eb; }
 html.light-mode body.pass-page.theme-halloween .btn-primary {
   color: #ffffff;
   background: linear-gradient(135deg, #f97316 0%, #ea580c 60%, #c2410c 100%);
 }
 html.light-mode body.pass-page.theme-halloween .lookup-input,
-html.light-mode body.pass-page.theme-halloween .btn-ghost { background: #ffffff; color: #0f172a; }
+html.light-mode body.pass-page.theme-halloween .btn-ghost { background: #f8f5ff; color: #180c2e; }
 
-/* 8) Hoş Geldin Kampüs, Final Haftası & Büyük Turnuva (Açık Mod) */
+/* 7) Hoş Geldin Kampüs (Açık: Canlı Nane-Turkuaz & Enerjik Turuncu) */
 html.light-mode body.theme-campus {
-  --bg: #f0fdfa;
-  --teal: #0d9488;
+  --bg: #cceae6;
+  --bg-subtle: #b8ded9;
+  --teal: #0f766e;
   --orange: #ea580c;
+  --text: #09201e;
+  --muted: #26514d;
+  --card-bg: linear-gradient(165deg, rgba(242, 252, 250, 0.88) 0%, rgba(220, 244, 240, 0.86) 100%);
+  --card-border: rgba(15, 118, 110, 0.28);
 }
-html.light-mode body.theme-campus .nav { background: rgba(240, 253, 250, 0.88); }
+html.light-mode body.theme-campus .nav { background: rgba(204, 234, 230, 0.88); }
+html.light-mode body.theme-campus::before {
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(13, 148, 136, 0.24), rgba(234, 88, 12, 0.1) 55%, transparent 82%);
+}
+html.light-mode body.theme-campus .bg-grid-parallax {
+  background-image:
+    radial-gradient(rgba(15, 118, 110, 0.42) 1.6px, transparent 1.6px),
+    linear-gradient(rgba(15, 118, 110, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 118, 110, 0.13) 1px, transparent 1px);
+}
 html.light-mode body.theme-campus .season-badge {
   color: #134e4a;
-  background: linear-gradient(135deg, rgba(204, 251, 241, 0.72), rgba(254, 215, 170, 0.55));
-  border-color: rgba(13, 148, 136, 0.36);
+  background: linear-gradient(135deg, rgba(153, 246, 228, 0.65), rgba(254, 215, 170, 0.62));
+  border-color: rgba(15, 118, 110, 0.42);
 }
 html.light-mode body.theme-campus .season-badge .season-accent { color: #c2410c; }
+html.light-mode body.theme-campus footer { background: #b4dbd6; }
 
+/* 8) Final Haftası (Açık: Gözü Hiç Yormayan Sıcak Kitap Kâğıdı / Bej Modu) */
 html.light-mode body.theme-finals {
-  --bg: #faf8f3;
+  --bg: #e7dfd0;
+  --bg-subtle: #dad0be;
   --teal: #0f766e;
-  --orange: #b45309;
-  --card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 246, 238, 0.95) 100%);
+  --orange: #9a3412;
+  --text: #1c1914;
+  --muted: #4f463a;
+  --card-bg: linear-gradient(165deg, rgba(250, 246, 238, 0.9) 0%, rgba(239, 232, 218, 0.88) 100%);
+  --card-border: rgba(120, 96, 68, 0.28);
 }
-html.light-mode body.theme-finals .nav { background: rgba(250, 248, 243, 0.9); }
+html.light-mode body.theme-finals .nav { background: rgba(231, 223, 208, 0.9); }
+html.light-mode body.theme-finals::before {
+  background: radial-gradient(ellipse 75% 55% at 50% -10%, rgba(180, 128, 68, 0.18), transparent 80%);
+}
+html.light-mode body.theme-finals .bg-grid-parallax {
+  background-image:
+    radial-gradient(rgba(120, 96, 68, 0.4) 1.5px, transparent 1.5px),
+    linear-gradient(rgba(120, 96, 68, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 96, 68, 0.12) 1px, transparent 1px);
+}
 html.light-mode body.theme-finals .season-badge {
-  color: #78350f;
-  background: rgba(254, 243, 199, 0.7);
-  border-color: rgba(180, 83, 9, 0.32);
+  color: #5c3a1a;
+  background: rgba(253, 230, 180, 0.65);
+  border-color: rgba(146, 64, 14, 0.36);
 }
-html.light-mode body.theme-finals footer { background: #f0ece2; }
+html.light-mode body.theme-finals footer { background: #d6cbb8; }
 
+/* 9) Büyük Turnuva (Açık: Zengin Şampanya-Altın & Obsidyen Kontrast) */
 html.light-mode body.theme-tournament {
-  --bg: #fefce8;
-  --bg-subtle: #fef9c3;
-  --teal: #b45309;
-  --orange: #d97706;
-  --card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.97) 0%, rgba(254, 251, 232, 0.94) 100%);
-  --card-border: rgba(180, 83, 9, 0.24);
+  --bg: #efe3be;
+  --bg-subtle: #e4d4a4;
+  --teal: #92400e;
+  --orange: #b45309;
+  --text: #1c1607;
+  --muted: #57461d;
+  --card-bg: linear-gradient(165deg, rgba(253, 249, 236, 0.9) 0%, rgba(244, 234, 202, 0.88) 100%);
+  --card-border: rgba(161, 98, 7, 0.34);
+  --card-border-hover: rgba(180, 83, 9, 0.68);
 }
-html.light-mode body.theme-tournament .nav { background: rgba(254, 252, 232, 0.9); }
+html.light-mode body.theme-tournament .nav { background: rgba(239, 227, 190, 0.9); }
+html.light-mode body.theme-tournament::before {
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(217, 119, 6, 0.25), rgba(245, 158, 11, 0.12) 55%, transparent 82%);
+}
+html.light-mode body.theme-tournament .bg-grid-parallax {
+  background-image:
+    radial-gradient(rgba(146, 64, 14, 0.42) 1.6px, transparent 1.6px),
+    linear-gradient(rgba(146, 64, 14, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(146, 64, 14, 0.13) 1px, transparent 1px);
+}
 html.light-mode body.theme-tournament .btn-3d.primary {
-  --btn-color: #d97706;
-  --btn-shadow: #78350f;
+  --btn-color: #b45309;
+  --btn-shadow: #632b06;
   --btn-border: #92400e;
   --btn-text: #ffffff;
 }
 html.light-mode body.theme-tournament .btn-3d.secondary {
-  --btn-color: #ffffff;
-  --btn-shadow: #fde68a;
-  --btn-border: #b45309;
+  --btn-color: #fbf6e6;
+  --btn-shadow: #d4bc7b;
+  --btn-border: #92400e;
   --btn-text: #78350f;
+}
+html.light-mode body.theme-tournament .spotlight-card,
+html.light-mode body.theme-tournament .panel-box {
+  border-color: rgba(161, 98, 7, 0.36);
+  box-shadow: 0 10px 28px rgba(120, 53, 15, 0.13);
 }
 html.light-mode body.theme-tournament .season-badge {
   color: #78350f;
-  background: linear-gradient(135deg, rgba(254, 240, 138, 0.72), rgba(255, 255, 255, 0.9));
-  border-color: rgba(217, 119, 6, 0.44);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.55), rgba(254, 249, 195, 0.8));
+  border-color: rgba(161, 98, 7, 0.48);
 }
-html.light-mode body.theme-tournament .season-badge .season-accent { color: #b45309; }
-html.light-mode body.theme-tournament footer { background: #f6f1d4; }
+html.light-mode body.theme-tournament .season-badge .season-accent { color: #92400e; }
+html.light-mode body.theme-tournament footer { background: #e0cf9b; }
 html.light-mode body.pass-page.theme-tournament .btn-primary {
   color: #ffffff;
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 60%, #b45309 100%);
+  background: linear-gradient(135deg, #d97706 0%, #b45309 60%, #92400e 100%);
 }
 html.light-mode body.pass-page.theme-tournament .lookup-input,
-html.light-mode body.pass-page.theme-tournament .btn-ghost { background: #ffffff; color: #0f172a; }
+html.light-mode body.pass-page.theme-tournament .btn-ghost { background: #fdf9ec; color: #1c1607; }

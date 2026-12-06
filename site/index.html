@@ -33,8 +33,8 @@
   <link rel="preload" href="fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=21">
-  <link rel="stylesheet" href="themes.css?v=4">
-  <script>document.documentElement.classList.add('js');(function(){try{var m=new URLSearchParams(location.search).get('mode')||localStorage.getItem('esogu_color_mode');if(m==='light')document.documentElement.classList.add('light-mode');}catch(e){}})();</script>
+  <link rel="stylesheet" href="themes.css?v=5">
+  <script>document.documentElement.classList.add('js');(function(){try{var p=new URLSearchParams(location.search);var t=p.get('theme');var d=new Date();var isNov10=(t==='nov10')||(!t&&d.getMonth()===10&&d.getDate()===10);var m=p.get('mode')||localStorage.getItem('esogu_color_mode');if(!isNov10&&m==='light')document.documentElement.classList.add('light-mode');}catch(e){}})();</script>
 
   <script type="application/ld+json">
   {
@@ -727,7 +727,7 @@
 
   <script src="data.js?v=12"></script>
   <script src="script.js?v=13"></script>
-  <script src="themes.js?v=4"></script>
+  <script src="themes.js?v=5"></script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
