@@ -33,7 +33,7 @@
   <link rel="preload" href="fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=21">
-  <link rel="stylesheet" href="themes.css?v=8">
+  <link rel="stylesheet" href="themes.css?v=9">
   <script>document.documentElement.classList.add('js');(function(){try{var p=new URLSearchParams(location.search);var t=p.get('theme');var d=new Date();var isNov10=(t==='nov10')||(!t&&d.getMonth()===10&&d.getDate()===10);var m=p.get('mode')||localStorage.getItem('esogu_color_mode');if(!isNov10&&m==='light')document.documentElement.classList.add('light-mode');}catch(e){}})();</script>
 
   <script type="application/ld+json">
@@ -231,7 +231,6 @@
     </div>
     <div class="scroll-progress-bar" aria-hidden="true"></div>
     <div class="season-lights" id="season-lights" aria-hidden="true" hidden></div>
-    <div class="tournament-ticker" id="tournament-ticker" aria-hidden="true" hidden></div>
   </header>
 
   <main id="top">
@@ -259,7 +258,8 @@
         <div class="countdown-card" id="winter-countdown" hidden></div>
         <div class="season-widget" id="season-widget" hidden></div>
       </div>
-      <div class="hero-logo-wrap tilt-element">
+      <div class="hero-visual">
+        <div class="hero-logo-wrap tilt-element">
         <!-- Cadılar Bayramı: Hero Arkası Dolunay -->
         <svg class="halloween-moon" viewBox="0 0 160 160" aria-hidden="true">
           <defs>
@@ -478,6 +478,9 @@
 
         <img class="hero-logo" src="img/logo-400.webp" width="400" height="400"
           alt="ESOGÜ E-Spor Kulübü logosu" fetchpriority="high">
+        </div>
+        <!-- Göz Hizasında Temaya Özgü Etkileşimli Araç (Final: Pomodoro, Halloween: Fener Modu) -->
+        <div class="hero-stage-tool" id="hero-stage-tool" hidden></div>
       </div>
     </section>
 
@@ -793,6 +796,7 @@
         <path class="meadow-front" d="M0 56 C160 36, 310 60, 480 44 C660 28, 860 56, 1060 40 C1220 26, 1350 48, 1440 42 L1440 78 L0 78 Z" />
       </svg>
       <div class="meadow-flowers" id="meadow-flowers"></div>
+      <button type="button" class="meadow-plant-btn" id="meadow-plant-btn">🌼 Çiçek Ek (<span id="sw-bloom-cnt">10</span>)</button>
     </div>
     <!-- Sonbahar (autumn): Dökülmüş Yaprak Tepesi -->
     <svg class="footer-autumn-bank" viewBox="0 0 1440 52" preserveAspectRatio="none" aria-hidden="true">
@@ -816,9 +820,6 @@
     </div>
   </footer>
 
-  <!-- Temaya Özgü Kompakt Yüzer Kontrol (Final: Pomodoro, Halloween: Fener, Bahar: Çiçek) -->
-  <div class="theme-dock" id="theme-dock" hidden></div>
-
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Yukarı çık">
     <svg class="icon" aria-hidden="true">
       <use href="#i-arrow-up" />
@@ -829,7 +830,7 @@
 
   <script src="data.js?v=12"></script>
   <script src="script.js?v=13"></script>
-  <script src="themes.js?v=8"></script>
+  <script src="themes.js?v=9"></script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>

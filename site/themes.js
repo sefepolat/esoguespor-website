@@ -47,7 +47,7 @@
     spring: '#cbe7f4',
     autumn: '#eed8c0',
     halloween: '#bfb3d9',
-    tournament: '#efe3be',
+    tournament: '#e1e7f2',
     finals: '#e6ecec',
     campus: '#cceae6'
   };
@@ -208,35 +208,25 @@
   if (isNational) document.body.classList.add('theme-national');
   syncMetaThemeColor();
 
-  // A) Dönem / Bayram Rozeti (Ana Sayfa & Player Pass)
+  // A) Sadece Kutlama / Özel Günler İçin Üst Başlık (Diğer temalarda gereksiz bar gösterilmez)
   const badgeEl = document.getElementById('season-badge');
   const badgeMap = {
-    nov10:      ['🖤', '10 KASIM', '// 1881 – 193∞ SAYGI VE ÖZLEMLE ANIYORUZ'],
-    oct29:      ['🇹🇷', '29 EKİM', '// CUMHURİYET BAYRAMIMIZ KUTLU OLSUN'],
-    may19:      ['🇹🇷', '19 MAYIS', '// ATATÜRK\'Ü ANMA, GENÇLİK VE SPOR BAYRAMI'],
-    apr23:      ['🇹🇷', '23 NİSAN', '// ULUSAL EGEMENLİK VE ÇOCUK BAYRAMI'],
-    aug30:      ['🇹🇷', '30 AĞUSTOS', '// ZAFER BAYRAMIMIZ KUTLU OLSUN'],
-    winter:     ['❄', 'KIŞ SEZONU', `// HOŞ GELDİN ${targetYear}`],
-    sakura:     ['🌸', 'BAHAR SEZONU', '// KİRAZ ÇİÇEĞİ • 🌬 RÜZGÂR'],
-    spring:     ['🌼', 'BAHAR SEZONU', '// KAMPÜSTE BAHAR'],
-    campus:     ['⚡', 'YENİ DÖNEM', '// HOŞ GELDİN KAMPÜS'],
-    autumn:     ['🍁', 'SONBAHAR SEZONU', '// ESKİŞEHİR\'DE GÜZ • 🌬 RÜZGÂR'],
-    halloween:  ['🎃', 'CADILAR BAYRAMI', '// EKİM SEZONU'],
-    finals:     ['☕', 'FİNAL HAFTASI', '// TÜM ESOGÜ ÖĞRENCİLERİNE BAŞARILAR'],
-    tournament: ['🏆', 'CHAMPIONSHIP STAGE', '// WORLDS & CHAMPIONS MODU']
+    nov10:  ['', '10 KASIM', '• 1881 – 193∞ • SAYGI VE ÖZLEMLE ANIYORUZ'],
+    oct29:  ['🇹🇷', '29 EKİM', '// CUMHURİYET BAYRAMIMIZ KUTLU OLSUN'],
+    may19:  ['🇹🇷', '19 MAYIS', '// ATATÜRK\'Ü ANMA, GENÇLİK VE SPOR BAYRAMI'],
+    apr23:  ['🇹🇷', '23 NİSAN', '// ULUSAL EGEMENLİK VE ÇOCUK BAYRAMI'],
+    aug30:  ['🇹🇷', '30 AĞUSTOS', '// ZAFER BAYRAMIMIZ KUTLU OLSUN'],
+    winter: ['❄', 'MUTLU YILLAR', `// HOŞ GELDİN ${targetYear}`],
+    finals: ['☕', 'FİNAL HAFTASI', '// TÜM ESOGÜ ÖĞRENCİLERİNE BAŞARILAR']
   };
   if (badgeEl && badgeMap[activeTheme]) {
     const [ico, mainTxt, accentTxt] = badgeMap[activeTheme];
     badgeEl.innerHTML = '';
-    badgeEl.appendChild(el('span', { text: ico }));
+    if (ico) badgeEl.appendChild(el('span', { text: ico }));
     badgeEl.appendChild(el('span', { text: mainTxt }));
     badgeEl.appendChild(el('span', { class: 'season-accent', text: accentTxt }));
     if (activeTheme === 'winter') badgeEl.title = 'Sürpriz için tıkla ❄';
     else if (isNational) badgeEl.title = 'Bayram kutlaması için tıkla 🇹🇷';
-    else if (activeTheme === 'sakura') badgeEl.title = 'Bahar sürprizi için tıkla 🌸';
-    else if (activeTheme === 'spring') badgeEl.title = 'Bahar sürprizi için tıkla 🌼';
-    else if (activeTheme === 'autumn') badgeEl.title = 'Sonbahar sürprizi için tıkla 🍁';
-    else if (activeTheme === 'halloween') badgeEl.title = 'Cadılar Bayramı sürprizi için tıkla 🎃';
     badgeEl.hidden = false;
   }
 
@@ -414,24 +404,6 @@
       }
     }
     lightsEl.hidden = false;
-  }
-
-  // C2) Turnuva Modu: Worlds / Champions Canlı Yayın Bandı (Navbar Altı)
-  const tickerEl = document.getElementById('tournament-ticker');
-  if (tickerEl && activeTheme === 'tournament') {
-    const items = [
-      'CHAMPIONSHIP STAGE',
-      'WORLDS & CHAMPIONS SEZONU',
-      'WATCHPARTY & CANLI YAYIN HEYECANI',
-      'BÜYÜK TURNUVA ATMOSFERİ',
-      'ESOGÜ E-SPOR TOPLULUĞU',
-      'GL HF'
-    ];
-    const spans = items.concat(items).map(txt => `<span>${txt}</span>`).join('');
-    tickerEl.innerHTML = `
-      <div class="ticker-live"><span class="ticker-live-dot"></span>ON AIR</div>
-      <div class="ticker-track">${spans}</div>`;
-    tickerEl.hidden = false;
   }
 
   // D) Zengin Tematik Canvas Atmosferi
@@ -1031,9 +1003,12 @@
           p.x += Math.sin(p.phase) * p.drift;
           if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
           const a = light ? Math.min(0.72, p.alpha + 0.16) : p.alpha;
+          const sparkTint = (light && activeTheme === 'tournament')
+            ? (p.tint === '251, 191, 36' ? '37, 99, 235' : '202, 138, 4')
+            : p.tint;
           const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.4);
-          glow.addColorStop(0, `rgba(${p.tint}, ${a.toFixed(2)})`);
-          glow.addColorStop(1, `rgba(${p.tint}, 0)`);
+          glow.addColorStop(0, `rgba(${sparkTint}, ${a.toFixed(2)})`);
+          glow.addColorStop(1, `rgba(${sparkTint}, 0)`);
           ctx.fillStyle = glow;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r * 2.4, 0, Math.PI * 2);
@@ -1175,7 +1150,7 @@
 
   // F) Kutusuz, Her Temaya Özgü Yerleşimli İnteraktif Özellikler (Ana Sayfa)
   const widgetEl = document.getElementById('season-widget');
-  const dockEl = document.getElementById('theme-dock');
+  const stageToolEl = document.getElementById('hero-stage-tool');
 
   const launchFireworks = () => {
     if (!spawnThemeBurst) return;
@@ -1228,20 +1203,20 @@
     widgetEl.hidden = false;
   }
 
-  // Sol-alt Kompakt Yüzer Kontroller (Hero'da kutu karmaşası oluşturmadan)
-  if (dockEl && activeTheme === 'finals') {
+  // Göz Hizasında Etkileşimli Araçlar (Hero Logosu Altında — Anında Fark Edilir)
+  if (stageToolEl && activeTheme === 'finals') {
     let isBreak = false;
     let secsLeft = 25 * 60;
     let pomoTimer = null;
     const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 
-    dockEl.innerHTML = `
-      <span class="dock-label" id="pomo-mode-lbl">☕ ODAK</span>
+    stageToolEl.innerHTML = `
+      <span class="dock-label" id="pomo-mode-lbl">⏱ ODAK</span>
       <span class="dock-time" id="pomo-time">25:00</span>
-      <button type="button" class="dock-btn" id="pomo-toggle" aria-label="Pomodoro başlat veya duraklat">▶</button>
-      <button type="button" class="dock-btn" id="pomo-switch">5dk</button>
+      <button type="button" class="dock-btn" id="pomo-toggle">▶ Başlat</button>
+      <button type="button" class="dock-btn" id="pomo-switch">5 dk Mola</button>
       <button type="button" class="dock-btn" id="pomo-reset" aria-label="Sıfırla">↺</button>`;
-    dockEl.hidden = false;
+    stageToolEl.hidden = false;
 
     const timeEl = document.getElementById('pomo-time');
     const modeLbl = document.getElementById('pomo-mode-lbl');
@@ -1249,14 +1224,20 @@
     const switchBtn = document.getElementById('pomo-switch');
     const resetBtn = document.getElementById('pomo-reset');
 
+    const syncPomoFloat = () => {
+      stageToolEl.classList.toggle('is-floating', Boolean(pomoTimer) && window.scrollY > 360);
+    };
+    window.addEventListener('scroll', syncPomoFloat, { passive: true });
+
     const renderPomo = () => {
       if (timeEl) timeEl.textContent = fmt(secsLeft);
-      if (modeLbl) modeLbl.textContent = isBreak ? '☕ MOLA' : '☕ ODAK';
-      if (switchBtn) switchBtn.textContent = isBreak ? '25dk' : '5dk';
+      if (modeLbl) modeLbl.textContent = isBreak ? '☕ MOLA' : '⏱ ODAK';
+      if (switchBtn) switchBtn.textContent = isBreak ? '25 dk Ders' : '5 dk Mola';
       if (toggleBtn) {
-        toggleBtn.textContent = pomoTimer ? '⏸' : '▶';
+        toggleBtn.textContent = pomoTimer ? '⏸ Duraklat' : '▶ Başlat';
         toggleBtn.classList.toggle('is-active', Boolean(pomoTimer));
       }
+      syncPomoFloat();
     };
     const stopPomo = () => {
       if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; }
@@ -1289,13 +1270,13 @@
       secsLeft = isBreak ? 5 * 60 : 25 * 60;
       renderPomo();
     });
-  } else if (dockEl && activeTheme === 'halloween') {
+  } else if (stageToolEl && activeTheme === 'halloween') {
     const overlay = document.getElementById('flashlight-overlay');
     const canFlashlight = window.matchMedia('(hover: hover) and (pointer: fine)').matches && overlay;
-    dockEl.innerHTML = canFlashlight
-      ? '<button type="button" class="dock-btn" id="sw-flash-btn">🔦 Fener Modu</button>'
-      : '<button type="button" class="dock-btn" id="sw-spook-btn">🎃 Ürküt</button>';
-    dockEl.hidden = false;
+    stageToolEl.innerHTML = canFlashlight
+      ? '<button type="button" class="dock-btn" id="sw-flash-btn">🔦 Fener Modunu Aç</button>'
+      : '<button type="button" class="dock-btn" id="sw-spook-btn">🎃 Cadılar Bayramı Sürprizi</button>';
+    stageToolEl.hidden = false;
 
     if (canFlashlight) {
       let flashOn = false;
@@ -1307,8 +1288,9 @@
       const setFlash = on => {
         flashOn = on;
         overlay.hidden = !on;
+        stageToolEl.classList.toggle('is-floating', on);
         flashBtn.classList.toggle('is-active', on);
-        flashBtn.textContent = on ? '💡 Işıkları Yak (ESC)' : '🔦 Fener Modu';
+        flashBtn.textContent = on ? '💡 Işıkları Yak (ESC)' : '🔦 Fener Modunu Aç';
         if (on) window.addEventListener('mousemove', moveFlash, { passive: true });
         else window.removeEventListener('mousemove', moveFlash);
       };
@@ -1331,6 +1313,7 @@
   } else if (activeTheme === 'spring') {
     const meadowWrap = document.getElementById('footer-meadow');
     const meadow = document.getElementById('meadow-flowers');
+    const plantBtn = document.getElementById('meadow-plant-btn');
     const bloomIcons = ['🌼', '🌷', '🌻', '🍀', '🌺', '🪻'];
     let bloomCount = 10;
     const addBloom = (leftPct, iconChar) => {
@@ -1345,7 +1328,6 @@
       sp.style.setProperty('--sway-delay', `${(Math.random() * 1.5).toFixed(2)}s`);
       meadow.appendChild(sp);
     };
-    // Başlangıçta 3 katmanlı bahar çayırında 10 canlı kır çiçeği
     [5, 14, 24, 35, 46, 56, 66, 76, 85, 93].forEach((pos, idx) => addBloom(pos, bloomIcons[idx % bloomIcons.length]));
 
     const updateBloomCount = () => {
@@ -1364,19 +1346,14 @@
       });
     }
 
-    if (dockEl) {
-      dockEl.innerHTML = `<button type="button" class="dock-btn" id="sw-bloom-btn">🌼 Çiçek Ek (<span id="sw-bloom-cnt">${bloomCount}</span>)</button>`;
-      dockEl.hidden = false;
-      const bloomBtn = document.getElementById('sw-bloom-btn');
-      if (bloomBtn) {
-        bloomBtn.addEventListener('click', e => {
-          bloomCount++;
-          addBloom(4 + Math.random() * 92);
-          updateBloomCount();
-          if (spawnThemeBurst) spawnThemeBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight - 60);
-          showThemeToast(`Sayfa sonundaki bahar çayırında yeni bir çiçek açtı! (${bloomCount}) 🌼`);
-        });
-      }
+    if (plantBtn) {
+      plantBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        bloomCount++;
+        addBloom(4 + Math.random() * 92);
+        updateBloomCount();
+        if (spawnThemeBurst) spawnThemeBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight - 60);
+      });
     }
   }
 })();
