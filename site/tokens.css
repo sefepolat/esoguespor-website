@@ -116,3 +116,17 @@ textarea:focus-visible,
   overflow: hidden;
   pointer-events: none;
 }
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--orange);
+  color: #090c19;
+  padding: 8px 16px;
+  border-radius: 6px;
+  z-index: 50;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip:focus { left: 8px; }

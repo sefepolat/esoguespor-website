@@ -340,6 +340,16 @@ body.theme-national .hub-btn--primary .hub-btn__arrow { color: #ffffff; }
   flex: none;
 }
 
+.hub-disclaimer {
+  margin-top: 12px;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: var(--muted);
+  opacity: 0.72;
+  max-width: 440px;
+  margin-inline: auto;
+}
+
 @media (max-width: 420px) {
   .links-main { padding: 22px 14px 34px; }
   .hub-title { font-size: 1.48rem; }

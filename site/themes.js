@@ -189,7 +189,7 @@
   const carryTheme = urlThemeParam && VALID_THEMES.includes(urlThemeParam);
   const carryMode = urlModeParam === 'light' || urlModeParam === 'dark';
   if (carryTheme || carryMode) {
-    document.querySelectorAll('a[href="/pass"], a[href="/"], a[href="/#katil"], a[href="/linkler"], a[href="/#etkinlikler"]').forEach(link => {
+    document.querySelectorAll('a[href="/pass"], a[href="/"], a[href="/#katil"], a[href="/linkler"], a[href="/kvkk"], a[href="/#etkinlikler"]').forEach(link => {
       try {
         const u = new URL(link.getAttribute('href'), window.location.origin);
         if (carryTheme) u.searchParams.set('theme', urlThemeParam);
