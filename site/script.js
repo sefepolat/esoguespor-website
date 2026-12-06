@@ -681,4 +681,81 @@
     }
   }, { passive: true });
   updateOnScroll();
+
+  // 7. Zengin Google Sonuçları: Dinamik FAQPage & Event JSON-LD (data.js ile otomatik senkron)
+  function injectJsonLd(data) {
+    try {
+      const s = document.createElement('script');
+      s.type = 'application/ld+json';
+      s.textContent = JSON.stringify(data);
+      document.head.appendChild(s);
+    } catch (_) {}
+  }
+
+  if (typeof FAQS !== 'undefined' && Array.isArray(FAQS) && FAQS.length) {
+    injectJsonLd({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: FAQS.filter(f => f && f.q && f.a).map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    });
+  }
+
+  if (typeof EVENTS !== 'undefined' && Array.isArray(EVENTS) && EVENTS.length) {
+    const nowMs = Date.now() - 86400000;
+    const validEvents = EVENTS.filter(ev => {
+      if (!ev || !ev.date || !ev.title) return false;
+      const t = new Date(ev.date).getTime();
+      return !Number.isNaN(t) && t >= nowMs;
+    });
+    if (validEvents.length) {
+      const eventNodes = validEvents.map(ev => {
+        const startIso = ev.date.includes('T')
+          ? (ev.date.length === 16 ? `${ev.date}:00+03:00` : ev.date)
+          : `${ev.date}T12:00:00+03:00`;
+        const isOnline = /online|çevrimiçi|sesli/i.test(ev.place || '');
+        const node = {
+          '@type': 'Event',
+          name: ev.title,
+          startDate: startIso,
+          eventStatus: 'https://schema.org/EventScheduled',
+          eventAttendanceMode: isOnline
+            ? 'https://schema.org/OnlineEventAttendanceMode'
+            : 'https://schema.org/OfflineEventAttendanceMode',
+          location: isOnline
+            ? { '@type': 'VirtualLocation', url: ev.link || 'https://esoguespor.org/#etkinlikler' }
+            : {
+              '@type': 'Place',
+              name: ev.place || 'Eskişehir',
+              address: { '@type': 'PostalAddress', addressLocality: 'Eskişehir', addressCountry: 'TR' }
+            },
+          image: 'https://esoguespor.org/img/og-image.jpg',
+          description: [ev.game, ev.prize].filter(Boolean).join(' — ') || 'ESOGÜ E-Spor Kulübü turnuva ve topluluk etkinliği.',
+          organizer: {
+            '@type': 'Organization',
+            name: 'ESOGÜ E-Spor Kulübü',
+            url: 'https://esoguespor.org/'
+          }
+        };
+        if (ev.link) {
+          node.url = ev.link;
+          node.offers = {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'TRY',
+            availability: 'https://schema.org/InStock',
+            url: ev.link
+          };
+        }
+        return node;
+      });
+      injectJsonLd({
+        '@context': 'https://schema.org',
+        '@graph': eventNodes
+      });
+    }
+  }
 })();

@@ -199,6 +199,15 @@
 
   if (!activeTheme || activeTheme === 'none') return;
 
+  // Dönemsel tema CSS dosyasını yalnızca aktif bir tema varsa yükle (normal günlerde 88 KB tasarruf)
+  if (!document.getElementById('seasonal-theme-css')) {
+    const seasonalLink = document.createElement('link');
+    seasonalLink.id = 'seasonal-theme-css';
+    seasonalLink.rel = 'stylesheet';
+    seasonalLink.href = '/themes.css?v=13';
+    document.head.appendChild(seasonalLink);
+  }
+
   const nowInit = new Date();
   const targetYear = nowInit.getMonth() === 11 ? nowInit.getFullYear() + 1 : nowInit.getFullYear();
   const isNational = ['oct29', 'may19', 'apr23', 'aug30'].includes(activeTheme);

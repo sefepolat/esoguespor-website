@@ -29,8 +29,8 @@
   <link rel="preload" href="/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/linkler.css?v=1">
-  <link rel="stylesheet" href="/themes.css?v=12">
-  <script>(function(){try{var p=new URLSearchParams(location.search);var t=p.get('theme');var d=new Date();var isNov10=(t==='nov10')||(!t&&d.getMonth()===10&&d.getDate()===10);var m=p.get('mode')||localStorage.getItem('esogu_color_mode');if(!isNov10&&m==='light')document.documentElement.classList.add('light-mode');}catch(e){}})();</script>
+  <link rel="stylesheet" href="/theme-core.css?v=1">
+  <script>(function(){try{var p=new URLSearchParams(location.search);var t=p.get('theme');var d=new Date(),m=d.getMonth(),g=d.getDate();var isNov10=(t==='nov10')||(!t&&m===10&&g===10);var cm=p.get('mode')||localStorage.getItem('esogu_color_mode');if(!isNov10&&cm==='light')document.documentElement.classList.add('light-mode');var hasCal=(m===10&&g===10)||(m===9&&g>=28&&g<=30)||(m===4&&g>=18&&g<=20)||(m===3&&g>=22&&g<=24)||(m===7&&g>=29&&g<=31)||m===11||(m===0&&g<=7)||(m===2&&g>=21)||(m===3&&g<=15)||(m===8&&g>=15)||m===9||m===10;if((t&&t!=='none')||(!t&&hasCal)){var l=document.createElement('link');l.id='seasonal-theme-css';l.rel='stylesheet';l.href='/themes.css?v=13';document.head.appendChild(l);}}catch(e){}})();</script>
 </head>
 
 <body class="pass-page">
@@ -143,15 +143,15 @@
     </div>
 
     <footer class="hub-footer">
-      <p>© <span id="year"></span> <a href="/">ESOGÜ E-Spor Kulübü</a></p>
+      <p>© <span id="year"></span> <a href="/">ESOGÜ E-Spor Kulübü</a> · <a href="/kvkk">KVKK Aydınlatma Metni</a></p>
     </footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-  <script src="/data.js?v=13"></script>
-  <script src="/themes.js?v=12"></script>
+  <script src="/data.js?v=13" defer></script>
+  <script src="/themes.js?v=13" defer></script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
