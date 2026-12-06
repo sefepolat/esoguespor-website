@@ -138,7 +138,7 @@ body.theme-winter footer {
    3. Dinamik Renk Paletleri (Ana Site + Player Pass Ortak)
    -------------------------------------------------------------------------- */
 
-/* 1) Kış / Yılbaşı: Buz Gecesi Laciverti + Sıcak Altın */
+/* 1) Kış / Yılbaşı: Buz Gecesi Laciverti + Sıcak Altın (Buz Kristali Kafes Deseni) */
 body.theme-winter {
   --bg: #070d1c;
   --bg-subtle: #0b1429;
@@ -150,15 +150,16 @@ body.theme-winter {
 body.theme-winter .nav { background: rgba(7, 13, 28, 0.88); }
 body.theme-winter .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(147, 210, 255, 0.4) 1.5px, transparent 1.5px),
-    linear-gradient(rgba(147, 210, 255, 0.085) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(147, 210, 255, 0.085) 1px, transparent 1px);
+    radial-gradient(rgba(186, 230, 253, 0.42) 1.4px, transparent 1.4px),
+    repeating-linear-gradient(60deg, rgba(147, 210, 255, 0.065) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(-60deg, rgba(147, 210, 255, 0.065) 0 1px, transparent 1px 44px);
+  background-size: 44px 76px, auto, auto;
 }
 body.theme-winter .spotlight-card::before {
   background: radial-gradient(420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(125, 211, 252, 0.18), transparent 55%);
 }
 
-/* 2) Milli Bayramlar: Asil Al-Beyaz Gece Teması */
+/* 2) Milli Bayramlar: Asil Al-Beyaz Gece Teması (Anıtsal Sütun & Çift Çerçeve) */
 body.theme-national {
   --bg: #12070b;
   --bg-subtle: #1c0b11;
@@ -176,9 +177,9 @@ body.theme-national .scroll-progress-bar {
 }
 body.theme-national .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(255, 90, 102, 0.34) 1.5px, transparent 1.5px),
-    linear-gradient(rgba(227, 10, 23, 0.085) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(227, 10, 23, 0.085) 1px, transparent 1px);
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 96px),
+    linear-gradient(180deg, rgba(227, 10, 23, 0.09) 0%, transparent 45%);
+  background-size: auto, 100% 100%;
 }
 body.theme-national .spotlight-card::before {
   background: radial-gradient(420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(227, 10, 23, 0.2), transparent 55%);
@@ -253,9 +254,9 @@ body.theme-sakura .scroll-progress-bar {
 }
 body.theme-sakura .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(249, 168, 212, 0.38) 1.5px, transparent 1.5px),
-    linear-gradient(rgba(249, 168, 212, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(249, 168, 212, 0.08) 1px, transparent 1px);
+    radial-gradient(circle at 50% 100%, transparent 18px, rgba(249, 168, 212, 0.11) 18.5px, rgba(249, 168, 212, 0.11) 20px, transparent 20.5px),
+    radial-gradient(circle at 50% 100%, transparent 30px, rgba(249, 168, 212, 0.075) 30.5px, rgba(249, 168, 212, 0.075) 32px, transparent 32.5px);
+  background-size: 64px 36px;
 }
 body.theme-sakura .spotlight-card::before {
   background: radial-gradient(420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(244, 114, 182, 0.18), transparent 55%);
@@ -288,27 +289,28 @@ body.theme-sakura .tile {
 }
 body.theme-sakura footer { background: #0a050e; }
 
-/* 3b) Bahar (Eskişehir / Kampüste Bahar): Derin Orman Gecesi + Taze Bahar Yeşili & Papatya Sarısı */
+/* 3b) Bahar (Eskişehir / Kampüste Bahar): Güneşli Bahar Akşamüstü + Organik Botanik Doku */
 body.theme-spring {
-  --bg: #07120e;
-  --bg-subtle: #0c1d16;
-  --navy: #14382b;
+  --bg: #071610;
+  --bg-subtle: #0d2219;
+  --navy: #143d2c;
   --teal: #4ade80;
   --orange: #facc15;
-  --card-bg: linear-gradient(165deg, rgba(22, 92, 62, 0.38) 0%, rgba(8, 18, 14, 0.96) 100%);
-  --card-border: rgba(74, 222, 128, 0.24);
-  --card-border-hover: rgba(250, 204, 21, 0.56);
+  --card-bg: linear-gradient(155deg, rgba(28, 108, 70, 0.36) 0%, rgba(10, 25, 18, 0.94) 100%);
+  --card-border: rgba(110, 231, 183, 0.26);
+  --card-border-hover: rgba(250, 204, 21, 0.62);
 }
-body.theme-spring .nav { background: rgba(7, 18, 14, 0.9); }
+body.theme-spring .nav { background: rgba(7, 22, 16, 0.88); }
 body.theme-spring .scroll-progress-bar {
-  background: linear-gradient(90deg, #4ade80, #facc15);
-  box-shadow: 0 0 10px rgba(74, 222, 128, 0.55);
+  background: linear-gradient(90deg, #4ade80, #fde047, #38bdf8);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.55);
 }
 body.theme-spring .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(74, 222, 128, 0.34) 1.5px, transparent 1.5px),
-    linear-gradient(rgba(74, 222, 128, 0.075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(74, 222, 128, 0.075) 1px, transparent 1px);
+    radial-gradient(circle, rgba(134, 239, 172, 0.24) 1.6px, transparent 1.6px),
+    radial-gradient(circle, rgba(253, 224, 71, 0.18) 1.3px, transparent 1.3px);
+  background-size: 56px 56px;
+  background-position: 0 0, 28px 28px;
 }
 body.theme-spring .spotlight-card::before {
   background: radial-gradient(420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(74, 222, 128, 0.16), transparent 55%);
@@ -362,9 +364,9 @@ body.theme-halloween .scroll-progress-bar {
 }
 body.theme-halloween .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(167, 139, 250, 0.38) 1.5px, transparent 1.5px),
-    linear-gradient(rgba(167, 139, 250, 0.085) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(167, 139, 250, 0.085) 1px, transparent 1px);
+    repeating-linear-gradient(45deg, rgba(167, 139, 250, 0.075) 0 1px, transparent 1px 38px),
+    repeating-linear-gradient(-45deg, rgba(255, 122, 24, 0.055) 0 1px, transparent 1px 38px);
+  background-size: auto;
 }
 body.theme-halloween .spotlight-card::before {
   background: radial-gradient(420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(167, 139, 250, 0.2), transparent 55%);
@@ -411,9 +413,10 @@ body.theme-autumn .scroll-progress-bar {
 }
 body.theme-autumn .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(245, 158, 11, 0.36) 1.5px, transparent 1.5px),
-    linear-gradient(rgba(224, 109, 44, 0.085) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(224, 109, 44, 0.085) 1px, transparent 1px);
+    repeating-linear-gradient(45deg, rgba(245, 158, 11, 0.065) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(-45deg, rgba(224, 109, 44, 0.065) 0 1px, transparent 1px 28px),
+    radial-gradient(rgba(251, 191, 36, 0.22) 1.2px, transparent 1.2px);
+  background-size: auto, auto, 40px 40px;
 }
 body.theme-autumn .spotlight-card::before {
   background: radial-gradient(420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(245, 158, 11, 0.18), transparent 55%);
@@ -459,9 +462,9 @@ body.theme-tournament {
 body.theme-tournament .nav { background: rgba(12, 10, 7, 0.9); }
 body.theme-tournament .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(251, 191, 36, 0.35) 1.5px, transparent 1.5px),
-    linear-gradient(rgba(251, 191, 36, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(251, 191, 36, 0.08) 1px, transparent 1px);
+    repeating-linear-gradient(135deg, transparent 0 34px, rgba(251, 191, 36, 0.06) 34px 36px, transparent 36px 70px),
+    repeating-linear-gradient(0deg, transparent 0 5px, rgba(255, 255, 255, 0.014) 5px 6px);
+  background-size: auto;
 }
 body.theme-tournament .spotlight-card::before {
   background: radial-gradient(420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(251, 191, 36, 0.18), transparent 55%);
@@ -486,15 +489,35 @@ body.theme-tournament .footer-pass-link {
 }
 body.theme-tournament footer { background: #070604; }
 
-/* 7) Hoş Geldin Kampüs & Final Haftası İnce Ton Ayarları */
+/* 7) Hoş Geldin Kampüs & Final Haftası İnce Ton & Desen Ayarları */
 body.theme-campus {
   --teal: #5eead4;
   --orange: #fb923c;
 }
+body.theme-campus .bg-grid-parallax {
+  background-image:
+    repeating-linear-gradient(-45deg, transparent 0 42px, rgba(94, 234, 212, 0.05) 42px 44px, transparent 44px 86px),
+    repeating-linear-gradient(-45deg, transparent 0 84px, rgba(251, 146, 60, 0.04) 84px 86px, transparent 86px 128px);
+  background-size: auto;
+}
 body.theme-finals {
-  --bg: #0b0d17;
-  --teal: #8ec5c8;
-  --orange: #e6a96b;
+  --bg: #0c1118;
+  --bg-subtle: #121a24;
+  --teal: #7ec4be;
+  --orange: #e2a467;
+  --card-bg: linear-gradient(165deg, rgba(21, 32, 46, 0.72) 0%, rgba(13, 19, 28, 0.96) 100%);
+  --card-border: rgba(126, 196, 190, 0.2);
+}
+body.theme-finals .nav { background: rgba(12, 17, 24, 0.92); }
+body.theme-finals .bg-grid-parallax {
+  background-image:
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(142, 197, 200, 0.085) 31px 32px);
+  background-size: 100% 32px;
+}
+body.theme-nov10 .bg-grid-parallax {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 79px, rgba(255, 255, 255, 0.03) 79px 80px);
+  background-size: auto;
 }
 
 /* Mobil menü arka planı aktif tema ile uyumlu */
@@ -550,7 +573,10 @@ body.theme-sakura::before {
   background: radial-gradient(ellipse 70% 55% at 50% -10%, rgba(249, 168, 212, 0.14), rgba(104, 182, 186, 0.05) 55%, transparent 80%);
 }
 body.theme-spring::before {
-  background: radial-gradient(ellipse 70% 55% at 50% -10%, rgba(74, 222, 128, 0.15), rgba(250, 204, 21, 0.05) 55%, transparent 80%);
+  height: 520px;
+  background:
+    radial-gradient(ellipse 65% 58% at 88% -8%, rgba(253, 224, 71, 0.22), rgba(74, 222, 128, 0.12) 48%, transparent 78%),
+    radial-gradient(ellipse 60% 45% at 22% 0%, rgba(56, 189, 248, 0.1), transparent 72%);
 }
 body.theme-autumn::before {
   background: radial-gradient(ellipse 70% 55% at 50% -10%, rgba(234, 88, 12, 0.17), rgba(245, 158, 11, 0.06) 55%, transparent 80%);
@@ -562,7 +588,7 @@ body.theme-halloween::before {
   background: radial-gradient(ellipse 70% 55% at 50% -10%, rgba(244, 162, 97, 0.14), rgba(167, 139, 250, 0.07) 55%, transparent 80%);
 }
 body.theme-finals::before {
-  background: radial-gradient(ellipse 68% 50% at 50% -10%, rgba(217, 165, 102, 0.1), transparent 78%);
+  background: radial-gradient(ellipse 56% 52% at 50% -8%, rgba(226, 164, 103, 0.15), rgba(126, 196, 190, 0.05) 55%, transparent 80%);
 }
 body.theme-tournament::before {
   background: radial-gradient(ellipse 72% 58% at 50% -10%, rgba(251, 191, 36, 0.16), rgba(244, 162, 97, 0.06) 55%, transparent 80%);
@@ -620,8 +646,11 @@ body.theme-winter .spotlight-card:hover {
 }
 body.theme-national .spotlight-card,
 body.theme-national .panel-box {
+  border-radius: 10px;
   border-color: rgba(227, 10, 23, 0.42);
   box-shadow:
+    inset 0 0 0 4px transparent,
+    inset 0 0 0 5px rgba(255, 255, 255, 0.08),
     inset 0 2px 0 0 rgba(255, 255, 255, 0.35),
     inset 0 22px 34px -18px rgba(227, 10, 23, 0.45);
 }
@@ -632,6 +661,7 @@ body.theme-national .panel-box::after {
 }
 body.theme-sakura .spotlight-card,
 body.theme-sakura .panel-box {
+  border-radius: 22px;
   border-color: rgba(249, 168, 212, 0.36);
   box-shadow:
     inset 0 2px 0 0 rgba(255, 228, 242, 0.5),
@@ -644,18 +674,20 @@ body.theme-sakura .panel-box::after {
 }
 body.theme-spring .spotlight-card,
 body.theme-spring .panel-box {
-  border-color: rgba(74, 222, 128, 0.36);
+  border-radius: 22px;
+  border-color: rgba(110, 231, 183, 0.36);
   box-shadow:
-    inset 0 2px 0 0 rgba(220, 252, 231, 0.46),
-    inset 0 22px 34px -18px rgba(34, 197, 94, 0.36);
+    inset 0 2px 0 0 rgba(254, 249, 195, 0.45),
+    inset 0 24px 36px -18px rgba(34, 197, 94, 0.34);
 }
 body.theme-spring .spotlight-card::after,
 body.theme-spring .panel-box::after {
-  background: linear-gradient(90deg, transparent 4%, rgba(74, 222, 128, 0.8) 24%, rgba(254, 249, 195, 0.95) 50%, rgba(74, 222, 128, 0.8) 76%, transparent 96%);
-  box-shadow: 0 0 12px rgba(74, 222, 128, 0.5);
+  background: linear-gradient(90deg, transparent 4%, rgba(74, 222, 128, 0.85) 24%, rgba(254, 240, 138, 0.96) 50%, rgba(74, 222, 128, 0.85) 76%, transparent 96%);
+  box-shadow: 0 0 14px rgba(74, 222, 128, 0.5);
 }
 body.theme-autumn .spotlight-card,
 body.theme-autumn .panel-box {
+  border-radius: 14px;
   border-color: rgba(245, 158, 11, 0.38);
   box-shadow:
     inset 0 2px 0 0 rgba(254, 243, 199, 0.45),
@@ -668,6 +700,7 @@ body.theme-autumn .panel-box::after {
 }
 body.theme-halloween .spotlight-card,
 body.theme-halloween .panel-box {
+  border-radius: 6px 22px 6px 22px;
   border-color: rgba(167, 139, 250, 0.38);
   box-shadow:
     inset 0 2px 0 0 rgba(244, 162, 97, 0.45),
@@ -678,15 +711,30 @@ body.theme-halloween .panel-box::after {
   background: linear-gradient(90deg, transparent 4%, rgba(244, 162, 97, 0.85) 26%, rgba(167, 139, 250, 0.95) 50%, rgba(244, 162, 97, 0.85) 74%, transparent 96%);
   box-shadow: 0 0 14px rgba(167, 139, 250, 0.55);
 }
+/* Turnuva Modu: Worlds / Champions Keskin Espor Yayın HUD Çerçevesi */
 body.theme-tournament .spotlight-card,
 body.theme-tournament .panel-box {
-  border-color: rgba(251, 191, 36, 0.36);
-  box-shadow: inset 0 18px 28px -20px rgba(251, 191, 36, 0.28);
+  border-radius: 4px;
+  border-color: rgba(251, 191, 36, 0.38);
+  box-shadow:
+    inset 3px 0 0 0 rgba(251, 191, 36, 0.72),
+    inset 0 18px 28px -20px rgba(251, 191, 36, 0.28);
 }
 body.theme-tournament .spotlight-card::after,
 body.theme-tournament .panel-box::after {
-  background: linear-gradient(90deg, transparent 4%, rgba(251, 191, 36, 0.75) 25%, rgba(254, 243, 199, 0.96) 50%, rgba(251, 191, 36, 0.75) 75%, transparent 96%);
-  box-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
+  height: 100%;
+  background:
+    linear-gradient(#fbbf24, #fbbf24) top right / 18px 2px no-repeat,
+    linear-gradient(#fbbf24, #fbbf24) top right / 2px 18px no-repeat,
+    linear-gradient(#fbbf24, #fbbf24) bottom right / 18px 2px no-repeat,
+    linear-gradient(#fbbf24, #fbbf24) bottom right / 2px 18px no-repeat;
+  box-shadow: none;
+}
+/* Final Haftası: Sakin Çalışma / İndeks Kartı Çerçevesi */
+body.theme-finals .spotlight-card,
+body.theme-finals .panel-box {
+  border-radius: 10px;
+  border-left: 3px solid var(--teal);
 }
 
 /* --------------------------------------------------------------------------
@@ -1670,9 +1718,10 @@ html.light-mode body.theme-winter::before {
 }
 html.light-mode body.theme-winter .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(3, 105, 161, 0.46) 1.6px, transparent 1.6px),
-    linear-gradient(rgba(3, 105, 161, 0.14) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(3, 105, 161, 0.14) 1px, transparent 1px);
+    radial-gradient(rgba(3, 105, 161, 0.36) 1.5px, transparent 1.5px),
+    repeating-linear-gradient(60deg, rgba(3, 105, 161, 0.1) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(-60deg, rgba(3, 105, 161, 0.1) 0 1px, transparent 1px 44px);
+  background-size: 44px 76px, auto, auto;
 }
 html.light-mode body.theme-winter .spotlight-card,
 html.light-mode body.theme-winter .panel-box {
@@ -1729,9 +1778,9 @@ html.light-mode body.theme-national::before {
 }
 html.light-mode body.theme-national .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(185, 28, 28, 0.42) 1.6px, transparent 1.6px),
-    linear-gradient(rgba(185, 28, 28, 0.13) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(185, 28, 28, 0.13) 1px, transparent 1px);
+    repeating-linear-gradient(90deg, rgba(185, 28, 28, 0.1) 0 1px, transparent 1px 96px),
+    linear-gradient(180deg, rgba(227, 10, 23, 0.08) 0%, transparent 45%);
+  background-size: auto, 100% 100%;
 }
 html.light-mode body.theme-national .btn-3d.secondary {
   --btn-color: #fef5f5;
@@ -1783,28 +1832,34 @@ html.light-mode body.pass-page.theme-national .lookup-input { background: #fff9f
 html.light-mode body.pass-page.theme-national .btn-ghost { background: #fff7f7; color: #1c0c0e; border-color: rgba(227, 10, 23, 0.3); }
 html.light-mode body.pass-page.theme-national .join-promo a { color: #b91c1c; }
 
-/* 3) Yeşil Bahar / Kampüste Bahar (Açık: Zengin Adaçayı & Taze Bahar Yeşili) */
+/* 3) Yeşil Bahar / Kampüste Bahar (Açık: Güneşli Bahar Gökyüzü → Çayır Yeşili) */
 html.light-mode body.theme-spring {
-  --bg: #cde8d5;
-  --bg-subtle: #badcc4;
+  --bg: #d1ebdc;
+  --bg-subtle: #bfe0cd;
   --navy: #14532d;
   --teal: #15803d;
   --orange: #b45309;
-  --text: #0b2015;
-  --muted: #29523b;
-  --card-bg: linear-gradient(165deg, rgba(242, 252, 245, 0.88) 0%, rgba(220, 242, 226, 0.85) 100%);
-  --card-border: rgba(21, 128, 61, 0.3);
-  --card-border-hover: rgba(180, 83, 9, 0.58);
+  --text: #0a2014;
+  --muted: #264f38;
+  --card-bg: linear-gradient(160deg, rgba(246, 253, 248, 0.9) 0%, rgba(226, 245, 233, 0.86) 100%);
+  --card-border: rgba(21, 128, 61, 0.28);
+  --card-border-hover: rgba(180, 83, 9, 0.56);
+  background: linear-gradient(180deg, #cbe7f4 0%, #d5eee2 36%, #c7e6d1 100%);
+  background-attachment: fixed;
 }
-html.light-mode body.theme-spring .nav { background: rgba(205, 232, 213, 0.88); }
+html.light-mode body.theme-spring .nav { background: rgba(208, 234, 240, 0.88); }
 html.light-mode body.theme-spring::before {
-  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(22, 163, 74, 0.24), rgba(234, 179, 8, 0.12) 55%, transparent 82%);
+  height: 520px;
+  background:
+    radial-gradient(ellipse 68% 60% at 88% -8%, rgba(250, 204, 21, 0.34), rgba(254, 240, 138, 0.16) 44%, transparent 78%),
+    radial-gradient(ellipse 65% 45% at 18% 0%, rgba(56, 189, 248, 0.2), transparent 72%);
 }
 html.light-mode body.theme-spring .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(21, 128, 61, 0.44) 1.6px, transparent 1.6px),
-    linear-gradient(rgba(21, 128, 61, 0.14) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(21, 128, 61, 0.14) 1px, transparent 1px);
+    radial-gradient(circle, rgba(21, 128, 61, 0.26) 1.6px, transparent 1.6px),
+    radial-gradient(circle, rgba(202, 138, 4, 0.24) 1.3px, transparent 1.3px);
+  background-size: 56px 56px;
+  background-position: 0 0, 28px 28px;
 }
 html.light-mode body.theme-spring .btn-3d.primary {
   --btn-color: #15803d;
@@ -1869,9 +1924,9 @@ html.light-mode body.theme-sakura::before {
 }
 html.light-mode body.theme-sakura .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(190, 24, 93, 0.42) 1.6px, transparent 1.6px),
-    linear-gradient(rgba(190, 24, 93, 0.13) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(190, 24, 93, 0.13) 1px, transparent 1px);
+    radial-gradient(circle at 50% 100%, transparent 18px, rgba(190, 24, 93, 0.14) 18.5px, rgba(190, 24, 93, 0.14) 20px, transparent 20.5px),
+    radial-gradient(circle at 50% 100%, transparent 30px, rgba(190, 24, 93, 0.1) 30.5px, rgba(190, 24, 93, 0.1) 32px, transparent 32.5px);
+  background-size: 64px 36px;
 }
 html.light-mode body.theme-sakura .btn-3d.primary {
   --btn-color: #be185d;
@@ -1925,9 +1980,10 @@ html.light-mode body.theme-autumn::before {
 }
 html.light-mode body.theme-autumn .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(154, 52, 18, 0.42) 1.6px, transparent 1.6px),
-    linear-gradient(rgba(154, 52, 18, 0.13) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(154, 52, 18, 0.13) 1px, transparent 1px);
+    repeating-linear-gradient(45deg, rgba(154, 52, 18, 0.09) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(-45deg, rgba(180, 83, 9, 0.09) 0 1px, transparent 1px 28px),
+    radial-gradient(rgba(154, 52, 18, 0.28) 1.2px, transparent 1.2px);
+  background-size: auto, auto, 40px 40px;
 }
 html.light-mode body.theme-autumn .btn-3d.primary {
   --btn-color: #c2410c;
@@ -1980,9 +2036,9 @@ html.light-mode body.theme-halloween::before {
 }
 html.light-mode body.theme-halloween .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(76, 29, 149, 0.5) 1.6px, transparent 1.6px),
-    linear-gradient(rgba(76, 29, 149, 0.16) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(76, 29, 149, 0.16) 1px, transparent 1px);
+    repeating-linear-gradient(45deg, rgba(76, 29, 149, 0.13) 0 1px, transparent 1px 38px),
+    repeating-linear-gradient(-45deg, rgba(201, 74, 6, 0.09) 0 1px, transparent 1px 38px);
+  background-size: auto;
 }
 html.light-mode body.theme-halloween .btn-3d.primary {
   --btn-color: #d95506;
@@ -2033,9 +2089,9 @@ html.light-mode body.theme-campus::before {
 }
 html.light-mode body.theme-campus .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(15, 118, 110, 0.42) 1.6px, transparent 1.6px),
-    linear-gradient(rgba(15, 118, 110, 0.13) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 118, 110, 0.13) 1px, transparent 1px);
+    repeating-linear-gradient(-45deg, transparent 0 42px, rgba(15, 118, 110, 0.1) 42px 44px, transparent 44px 86px),
+    repeating-linear-gradient(-45deg, transparent 0 84px, rgba(234, 88, 12, 0.08) 84px 86px, transparent 86px 128px);
+  background-size: auto;
 }
 html.light-mode body.theme-campus .season-badge {
   color: #134e4a;
@@ -2045,35 +2101,63 @@ html.light-mode body.theme-campus .season-badge {
 html.light-mode body.theme-campus .season-badge .season-accent { color: #c2410c; }
 html.light-mode body.theme-campus footer { background: #b4dbd6; }
 
-/* 8) Final Haftası (Açık: Gözü Hiç Yormayan Sıcak Kitap Kâğıdı / Bej Modu) */
+/* 8) Final Haftası (Açık: Gözü Dinlendiren İskandinav Adaçayı-Sis Çizgili Defter) */
 html.light-mode body.theme-finals {
-  --bg: #e7dfd0;
-  --bg-subtle: #dad0be;
-  --teal: #0f766e;
-  --orange: #9a3412;
-  --text: #1c1914;
-  --muted: #4f463a;
-  --card-bg: linear-gradient(165deg, rgba(250, 246, 238, 0.9) 0%, rgba(239, 232, 218, 0.88) 100%);
-  --card-border: rgba(120, 96, 68, 0.28);
+  --bg: #e6ecec;
+  --bg-subtle: #dae3e3;
+  --navy: #204b4a;
+  --teal: #2a6f6b;
+  --orange: #b8683a;
+  --text: #1c262b;
+  --muted: #4b5d66;
+  --card-bg: linear-gradient(165deg, rgba(246, 249, 249, 0.94) 0%, rgba(235, 241, 241, 0.9) 100%);
+  --card-border: rgba(42, 111, 107, 0.22);
+  --card-border-hover: rgba(184, 104, 58, 0.5);
 }
-html.light-mode body.theme-finals .nav { background: rgba(231, 223, 208, 0.9); }
+html.light-mode body.theme-finals .nav { background: rgba(230, 236, 236, 0.92); }
 html.light-mode body.theme-finals::before {
-  background: radial-gradient(ellipse 75% 55% at 50% -10%, rgba(180, 128, 68, 0.18), transparent 80%);
+  background: radial-gradient(ellipse 72% 52% at 50% -10%, rgba(42, 111, 107, 0.12), transparent 78%);
 }
 html.light-mode body.theme-finals .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(120, 96, 68, 0.4) 1.5px, transparent 1.5px),
-    linear-gradient(rgba(120, 96, 68, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120, 96, 68, 0.12) 1px, transparent 1px);
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(42, 111, 107, 0.11) 31px 32px);
+  background-size: 100% 32px;
+}
+html.light-mode body.theme-finals .btn-3d.primary {
+  --btn-color: #2a6f6b;
+  --btn-shadow: #174441;
+  --btn-border: #1e5754;
+  --btn-text: #ffffff;
+}
+html.light-mode body.theme-finals .btn-3d.primary:hover .btn-top { background: #33817c; }
+html.light-mode body.theme-finals .btn-3d.secondary {
+  --btn-color: #f4f7f7;
+  --btn-shadow: #c2d0d0;
+  --btn-border: #2a6f6b;
+  --btn-text: #1c4c4a;
+}
+html.light-mode body.theme-finals .spotlight-card,
+html.light-mode body.theme-finals .panel-box {
+  border-color: rgba(42, 111, 107, 0.2);
+  border-left: 3px solid #2a6f6b;
+  box-shadow: 0 6px 20px rgba(28, 38, 43, 0.06);
 }
 html.light-mode body.theme-finals .season-badge {
-  color: #5c3a1a;
-  background: rgba(253, 230, 180, 0.65);
-  border-color: rgba(146, 64, 14, 0.36);
+  color: #1f4e4b;
+  background: rgba(42, 111, 107, 0.12);
+  border-color: rgba(42, 111, 107, 0.34);
 }
-html.light-mode body.theme-finals footer { background: #d6cbb8; }
+html.light-mode body.theme-finals .season-badge .season-accent { color: #9c5229; }
+html.light-mode body.theme-finals footer { background: #d6e0e0; }
+html.light-mode body.pass-page.theme-finals .btn-primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #33817c 0%, #2a6f6b 60%, #1e5754 100%);
+  box-shadow: 0 5px 0 #174441, 0 10px 20px rgba(42, 111, 107, 0.22);
+}
+html.light-mode body.pass-page.theme-finals .lookup-input,
+html.light-mode body.pass-page.theme-finals .btn-ghost { background: #f6f9f9; color: #1c262b; }
 
-/* 9) Büyük Turnuva (Açık: Zengin Şampanya-Altın & Obsidyen Kontrast) */
+/* 9) Büyük Turnuva (Açık: Worlds / Champions Şampanya-Altın & Keskin HUD) */
 html.light-mode body.theme-tournament {
   --bg: #efe3be;
   --bg-subtle: #e4d4a4;
@@ -2091,9 +2175,17 @@ html.light-mode body.theme-tournament::before {
 }
 html.light-mode body.theme-tournament .bg-grid-parallax {
   background-image:
-    radial-gradient(rgba(146, 64, 14, 0.42) 1.6px, transparent 1.6px),
-    linear-gradient(rgba(146, 64, 14, 0.13) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(146, 64, 14, 0.13) 1px, transparent 1px);
+    repeating-linear-gradient(135deg, transparent 0 34px, rgba(146, 64, 14, 0.11) 34px 36px, transparent 36px 70px),
+    repeating-linear-gradient(0deg, transparent 0 5px, rgba(146, 64, 14, 0.03) 5px 6px);
+  background-size: auto;
+}
+html.light-mode body.theme-tournament .spotlight-card::after,
+html.light-mode body.theme-tournament .panel-box::after {
+  background:
+    linear-gradient(#b45309, #b45309) top right / 18px 2px no-repeat,
+    linear-gradient(#b45309, #b45309) top right / 2px 18px no-repeat,
+    linear-gradient(#b45309, #b45309) bottom right / 18px 2px no-repeat,
+    linear-gradient(#b45309, #b45309) bottom right / 2px 18px no-repeat;
 }
 html.light-mode body.theme-tournament .btn-3d.primary {
   --btn-color: #b45309;
@@ -2226,41 +2318,307 @@ html.light-mode body.theme-tournament .arena-beam {
   animation: pennant-sway var(--bulb-dur, 4.2s) ease-in-out var(--bulb-delay, 0s) infinite alternate;
 }
 
-/* Bahar (spring): Footer Üstü Yeşil Çimen Tepesi & İnteraktif Çiçekler */
+/* Bahar (spring): Sıcak Güneş & Diagonal Işık Hüzmeleri */
+.spring-sunbeams {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+body.theme-spring .spring-sunbeams { display: block; }
+.sun-orb {
+  position: absolute;
+  top: -70px;
+  right: -50px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.36) 0%, rgba(250, 204, 21, 0.14) 42%, transparent 72%);
+  filter: blur(10px);
+  animation: sun-pulse 6.5s ease-in-out infinite alternate;
+}
+html.light-mode body.theme-spring .sun-orb {
+  background: radial-gradient(circle, rgba(254, 249, 195, 0.92) 0%, rgba(250, 204, 21, 0.42) 38%, transparent 72%);
+}
+.sun-ray {
+  position: absolute;
+  top: -18%;
+  right: -6%;
+  width: 18vw;
+  min-width: 140px;
+  height: 125vh;
+  background: linear-gradient(180deg, rgba(254, 240, 138, 0.14) 0%, rgba(134, 239, 172, 0.05) 55%, transparent 88%);
+  clip-path: polygon(38% 0%, 62% 0%, 100% 100%, 0% 100%);
+  transform-origin: top right;
+  filter: blur(12px);
+}
+html.light-mode body.theme-spring .sun-ray {
+  background: linear-gradient(180deg, rgba(255, 251, 224, 0.48) 0%, rgba(254, 240, 138, 0.16) 52%, transparent 86%);
+}
+.sun-ray.ray-1 { transform: rotate(20deg); animation: sun-ray-sway 9s ease-in-out infinite alternate; }
+.sun-ray.ray-2 { transform: rotate(38deg); width: 22vw; opacity: 0.72; animation: sun-ray-sway 11s ease-in-out 1.4s infinite alternate; }
+.sun-ray.ray-3 { transform: rotate(54deg); width: 14vw; opacity: 0.55; animation: sun-ray-sway 8.5s ease-in-out 0.7s infinite alternate; }
+@keyframes sun-pulse {
+  0% { transform: scale(0.96); opacity: 0.85; }
+  100% { transform: scale(1.08); opacity: 1; }
+}
+@keyframes sun-ray-sway {
+  0% { opacity: 0.45; }
+  100% { opacity: 0.95; }
+}
+
+/* Bahar (spring): 3 Katmanlı Canlı Kır Çayırı & Tıklayarak Çiçek Ekme Alanı */
 .footer-meadow {
   display: none;
   position: absolute;
   left: 0;
   right: 0;
   bottom: calc(100% - 1px);
-  height: 46px;
-  pointer-events: none;
-  z-index: 2;
+  height: 72px;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 4;
 }
 body.theme-spring .footer-meadow { display: block; }
 body.theme-spring footer { border-top-color: transparent; }
-.footer-meadow-svg { width: 100%; height: 100%; display: block; }
-.meadow-back { fill: #14532d; opacity: 0.72; }
-.meadow-front { fill: #040b08; stroke: #22c55e; stroke-width: 2; }
-html.light-mode .meadow-back { fill: #4ade80; opacity: 0.6; }
+.footer-meadow-svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+.meadow-far { fill: #166534; opacity: 0.52; }
+.meadow-back { fill: #15803d; opacity: 0.74; }
+.meadow-front { fill: #040b08; stroke: #4ade80; stroke-width: 2; }
+html.light-mode .meadow-far { fill: #86efac; opacity: 0.65; }
+html.light-mode .meadow-back { fill: #4ade80; opacity: 0.72; }
 html.light-mode .meadow-front { fill: #b5d8c0; stroke: #15803d; stroke-width: 2.2; }
 .meadow-flowers {
   position: absolute;
   inset: 0;
   overflow: visible;
+  pointer-events: none;
 }
 .meadow-bloom {
   position: absolute;
-  bottom: 10px;
-  font-size: 16px;
+  bottom: 12px;
+  font-size: var(--bloom-sz, 17px);
   line-height: 1;
   transform-origin: bottom center;
-  animation: bloom-pop 0.45s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+  animation:
+    bloom-pop 0.45s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)),
+    flower-sway var(--sway-dur, 4.2s) ease-in-out var(--sway-delay, 0s) infinite alternate;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.24));
 }
 @keyframes bloom-pop {
-  0% { transform: scale(0) translateY(8px); opacity: 0; }
+  0% { transform: scale(0) translateY(10px); opacity: 0; }
   100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+@keyframes flower-sway {
+  0% { transform: rotate(-6deg); }
+  100% { transform: rotate(6deg); }
+}
+
+/* Cadılar Bayramı: Hero Arkası Parlayan Dolunay & Alt Katman Sürüklenen Sis */
+.halloween-moon {
+  display: none;
+  position: absolute;
+  top: -32px;
+  left: -26px;
+  width: 48%;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 36px rgba(251, 191, 36, 0.48));
+  animation: moon-glow 5.5s ease-in-out infinite alternate;
+}
+body.theme-halloween .halloween-moon { display: block; }
+html.light-mode body.theme-halloween .halloween-moon {
+  opacity: 0.78;
+  filter: drop-shadow(0 0 28px rgba(217, 119, 6, 0.4));
+}
+@keyframes moon-glow {
+  0% { transform: scale(0.98); filter: drop-shadow(0 0 28px rgba(251, 191, 36, 0.42)); }
+  100% { transform: scale(1.03); filter: drop-shadow(0 0 44px rgba(255, 122, 24, 0.6)); }
+}
+
+.halloween-fog {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+body.theme-halloween .halloween-fog { display: block; }
+.fog-band {
+  position: absolute;
+  left: -30%;
+  width: 160%;
+  bottom: -24px;
+  height: 130px;
+  border-radius: 50%;
+  filter: blur(26px);
+}
+.fog-band-1 {
+  background: radial-gradient(ellipse 46% 65% at 30% 80%, rgba(139, 92, 246, 0.24), transparent 72%),
+              radial-gradient(ellipse 44% 62% at 75% 85%, rgba(255, 122, 24, 0.14), transparent 72%);
+  animation: fog-drift 18s ease-in-out infinite alternate;
+}
+.fog-band-2 {
+  background: radial-gradient(ellipse 48% 60% at 62% 85%, rgba(167, 139, 250, 0.2), transparent 72%);
+  animation: fog-drift 24s ease-in-out -6s infinite alternate-reverse;
+}
+html.light-mode body.theme-halloween .fog-band-1 {
+  background: radial-gradient(ellipse 46% 65% at 30% 80%, rgba(76, 29, 149, 0.24), transparent 72%),
+              radial-gradient(ellipse 44% 62% at 75% 85%, rgba(201, 74, 6, 0.14), transparent 72%);
+}
+@keyframes fog-drift {
+  0% { transform: translateX(-6%); }
+  100% { transform: translateX(6%); }
+}
+
+/* Turnuva Modu: Worlds / Champions Canlı Yayın Bandı & Şampiyonluk Sahne Halkası */
+.tournament-ticker {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 28px;
+  background: linear-gradient(90deg, #161108 0%, #261c0b 50%, #161108 100%);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.42);
+  overflow: hidden;
+  z-index: 23;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fde68a;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+body.theme-tournament .tournament-ticker:not([hidden]) { display: flex; }
+html.light-mode body.theme-tournament .tournament-ticker {
+  background: linear-gradient(90deg, #2b1d08 0%, #3d2a0d 50%, #2b1d08 100%);
+  color: #fef3c7;
+  border-bottom-color: #d97706;
+}
+.ticker-live {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  height: 100%;
+  background: #b91c1c;
+  color: #ffffff;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  z-index: 2;
+}
+.ticker-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: live-blink 1.2s ease-in-out infinite;
+}
+@keyframes live-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+.ticker-track {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  white-space: nowrap;
+  padding-left: 24px;
+  animation: ticker-scroll 26s linear infinite;
+}
+.ticker-track span::after {
+  content: "◆";
+  margin-left: 34px;
+  color: #f59e0b;
+  opacity: 0.75;
+}
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+body.theme-tournament main { padding-top: 28px; }
+
+.tournament-stage-ring {
+  display: none;
+  position: absolute;
+  inset: -16%;
+  width: 132%;
+  height: 132%;
+  z-index: 0;
+  color: #fbbf24;
+  pointer-events: none;
+  animation: stage-ring-spin 34s linear infinite;
+}
+body.theme-tournament .tournament-stage-ring { display: block; }
+html.light-mode body.theme-tournament .tournament-stage-ring { color: #b45309; }
+@keyframes stage-ring-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Milli Bayramlar: Anıtsal Ay-Yıldız Filigranı */
+.national-aura {
+  display: none;
+  position: fixed;
+  top: 76px;
+  right: -40px;
+  width: clamp(280px, 38vw, 480px);
+  height: auto;
+  color: #E30A17;
+  opacity: 0.065;
+  pointer-events: none;
+  z-index: 0;
+}
+body.theme-national .national-aura { display: block; }
+html.light-mode body.theme-national .national-aura { opacity: 0.08; }
+
+/* 10 Kasım: Sessiz 09:05 Filigranı */
+.nov10-watermark {
+  display: none;
+  position: fixed;
+  top: 90px;
+  right: clamp(16px, 5vw, 64px);
+  font-family: var(--font-mono);
+  font-size: clamp(5rem, 15vw, 12rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: #ffffff;
+  opacity: 0.038;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+body.theme-nov10 .nov10-watermark { display: block; }
+
+/* Final Haftası: Defter Sol Kenar Çizgisi (Masaüstü) */
+.finals-margin-line {
+  display: none;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: clamp(28px, 4.5vw, 68px);
+  width: 1px;
+  background: rgba(226, 164, 103, 0.14);
+  pointer-events: none;
+  z-index: 1;
+}
+body.theme-finals .finals-margin-line { display: block; }
+html.light-mode body.theme-finals .finals-margin-line { background: rgba(184, 104, 58, 0.24); }
+@media (max-width: 980px) {
+  body.theme-finals .finals-margin-line { display: none; }
 }
 
 /* Sonbahar (autumn): Footer Üstü Dökülmüş Yaprak Tepesi */
@@ -2271,7 +2629,7 @@ html.light-mode .meadow-front { fill: #b5d8c0; stroke: #15803d; stroke-width: 2.
   right: 0;
   bottom: calc(100% - 1px);
   width: 100%;
-  height: 44px;
+  height: 48px;
   pointer-events: none;
   z-index: 2;
 }
@@ -2283,24 +2641,34 @@ html.light-mode .autumn-back { fill: #d97706; opacity: 0.5; }
 html.light-mode .autumn-front { fill: #dec0a0; stroke: #c2410c; stroke-width: 2.2; }
 
 /* --------------------------------------------------------------------------
-   Hero Altı Temaya Özgü İnteraktif Widget Kartı (.season-widget)
+   Kutusuz, Temaya Özgü Yerleşimler: Anıtsal Alıntı, Satır İçi Adımlar & Yüzer Dock
    -------------------------------------------------------------------------- */
 .season-widget {
-  margin-top: 24px;
-  max-width: 540px;
-  padding: 16px 18px;
-  border-radius: 14px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+  margin-top: 22px;
+  max-width: 560px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   text-align: left;
 }
-html.light-mode .season-widget {
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1);
+/* Milli Bayramlar & 10 Kasım: Kutusuz Anıtsal Sol-Çizgili Alıntı */
+.season-widget.sw-monumental {
+  padding: 4px 0 4px 16px;
+  border-left: 3px solid var(--orange);
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.theme-nov10 .season-widget.sw-monumental {
+  border-left-color: rgba(255, 255, 255, 0.45);
+}
+/* Hoş Geldin Kampüs: Kutusuz Satır İçi Hızlı Başlangıç Şeridi */
+.season-widget.sw-inline {
+  margin-top: 16px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 .sw-head {
   display: flex;
@@ -2311,17 +2679,24 @@ html.light-mode .season-widget {
 }
 .sw-kicker {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--teal);
 }
 .sw-quote {
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   line-height: 1.55;
   color: var(--text);
   font-style: italic;
+}
+.sw-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 .sw-author {
   font-family: var(--font-mono);
@@ -2330,48 +2705,29 @@ html.light-mode .season-widget {
   color: var(--orange);
   letter-spacing: 0.04em;
 }
-.sw-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.sw-text {
-  font-size: 0.88rem;
-  color: var(--muted);
-  line-height: 1.5;
-  flex: 1;
-  min-width: 180px;
-}
 .sw-btn {
   appearance: none;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border-radius: 9px;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 99px;
   border: 1px solid var(--card-border-hover, var(--orange));
   background: rgba(255, 255, 255, 0.06);
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.73rem;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
   transition: transform 0.16s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)), background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
-.sw-btn:hover {
-  transform: translateY(-2px);
-  background: var(--orange);
-  border-color: var(--orange);
-  color: #ffffff;
-}
+.sw-btn:hover,
 .sw-btn.is-active {
+  transform: translateY(-1px);
   background: var(--orange);
   border-color: var(--orange);
   color: #ffffff;
-  box-shadow: 0 0 18px rgba(234, 88, 12, 0.45);
 }
 html.light-mode .sw-btn {
   background: rgba(255, 255, 255, 0.72);
@@ -2383,31 +2739,76 @@ html.light-mode .sw-btn.is-active {
   color: #ffffff;
 }
 
-/* Final Haftası: Gerçek Pomodoro Odak Sayacı */
-.pomo-wrap {
-  display: flex;
+/* Yüzer Sol-Alt Kompakt Kontrol Çubuğu (Final: Pomodoro, Halloween: Fener, Bahar: Çiçek) */
+.theme-dock {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 36;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
+  max-width: calc(100vw - 88px);
 }
-.pomo-time {
+.theme-dock[hidden] { display: none; }
+html.light-mode .theme-dock {
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+}
+.dock-label {
   font-family: var(--font-mono);
-  font-size: 1.85rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  line-height: 1;
+  color: var(--teal);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.dock-time {
+  font-family: var(--font-mono);
+  font-size: 0.98rem;
+  font-weight: 700;
   color: var(--text);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
+  padding: 0 4px;
 }
-.pomo-controls {
-  display: flex;
+.dock-btn {
+  appearance: none;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
+}
+.dock-btn:hover,
+.dock-btn.is-active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #ffffff;
+}
+html.light-mode .dock-btn {
+  background: rgba(255, 255, 255, 0.72);
+}
+html.light-mode .dock-btn:hover,
+html.light-mode .dock-btn.is-active {
+  background: var(--orange);
+  color: #ffffff;
 }
 
-/* Hoş Geldin Kampüs: 3 Adımlı Hızlı Başlangıç */
+/* Hoş Geldin Kampüs: 3 Adımlı Satır İçi Hızlı Başlangıç */
 .campus-steps {
   display: flex;
   flex-wrap: wrap;
@@ -2417,18 +2818,18 @@ html.light-mode .sw-btn.is-active {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 11px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.06);
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--card-border);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 700;
   color: var(--text);
   text-decoration: none;
   transition: transform 0.16s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)), border-color 0.2s ease, color 0.2s ease;
 }
-html.light-mode .campus-step { background: rgba(255, 255, 255, 0.68); }
+html.light-mode .campus-step { background: rgba(255, 255, 255, 0.74); }
 .campus-step:hover {
   transform: translateY(-2px);
   border-color: var(--orange);
@@ -2439,7 +2840,7 @@ html.light-mode .campus-step { background: rgba(255, 255, 255, 0.68); }
 /* 10 Kasım Anma Saati Vurgusu */
 .nov10-clock {
   font-family: var(--font-mono);
-  font-size: 1.35rem;
+  font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #f4f4f5;
@@ -2447,7 +2848,28 @@ html.light-mode .campus-step { background: rgba(255, 255, 255, 0.68); }
 
 @media (max-width: 900px) {
   .season-widget { margin-inline: auto; }
+  .halloween-moon { top: -18px; left: -12px; }
+}
+@media (max-width: 540px) {
+  .theme-dock {
+    left: 12px;
+    bottom: 14px;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .dock-label { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .arena-beam, .season-lantern { animation: none; }
+  .arena-beam,
+  .season-lantern,
+  .sun-orb,
+  .sun-ray,
+  .meadow-bloom,
+  .halloween-moon,
+  .fog-band,
+  .ticker-track,
+  .ticker-live-dot,
+  .tournament-stage-ring {
+    animation: none;
+  }
 }

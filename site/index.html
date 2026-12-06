@@ -33,7 +33,7 @@
   <link rel="preload" href="fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=21">
-  <link rel="stylesheet" href="themes.css?v=7">
+  <link rel="stylesheet" href="themes.css?v=8">
   <script>document.documentElement.classList.add('js');(function(){try{var p=new URLSearchParams(location.search);var t=p.get('theme');var d=new Date();var isNov10=(t==='nov10')||(!t&&d.getMonth()===10&&d.getDate()===10);var m=p.get('mode')||localStorage.getItem('esogu_color_mode');if(!isNov10&&m==='light')document.documentElement.classList.add('light-mode');}catch(e){}})();</script>
 
   <script type="application/ld+json">
@@ -86,6 +86,35 @@
     <div class="arena-beam beam-left"></div>
     <div class="arena-beam beam-right"></div>
   </div>
+  <!-- Bahar (spring): Sıcak Güneş Hüzmeleri -->
+  <div class="spring-sunbeams" aria-hidden="true">
+    <div class="sun-orb"></div>
+    <div class="sun-ray ray-1"></div>
+    <div class="sun-ray ray-2"></div>
+    <div class="sun-ray ray-3"></div>
+  </div>
+  <!-- Cadılar Bayramı: Alt Katman Sürüklenen Sis -->
+  <div class="halloween-fog" aria-hidden="true">
+    <div class="fog-band fog-band-1"></div>
+    <div class="fog-band fog-band-2"></div>
+  </div>
+  <!-- Milli Bayramlar: Anıtsal Ay-Yıldız Filigranı -->
+  <div class="national-aura" aria-hidden="true">
+    <svg viewBox="0 0 220 220">
+      <defs>
+        <mask id="trCrescentMask">
+          <rect width="220" height="220" fill="#ffffff" />
+          <circle cx="114" cy="110" r="51" fill="#000000" />
+        </mask>
+      </defs>
+      <circle cx="96" cy="110" r="64" fill="currentColor" mask="url(#trCrescentMask)" />
+      <polygon fill="currentColor" points="164,84 171,103 191,103 175,115 181,134 164,122 147,134 153,115 137,103 157,103" />
+    </svg>
+  </div>
+  <!-- 10 Kasım: Sessiz 09:05 Anma Filigranı -->
+  <div class="nov10-watermark" aria-hidden="true">09:05</div>
+  <!-- Final Haftası: Defter Kenar Çizgisi -->
+  <div class="finals-margin-line" aria-hidden="true"></div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
@@ -202,6 +231,7 @@
     </div>
     <div class="scroll-progress-bar" aria-hidden="true"></div>
     <div class="season-lights" id="season-lights" aria-hidden="true" hidden></div>
+    <div class="tournament-ticker" id="tournament-ticker" aria-hidden="true" hidden></div>
   </header>
 
   <main id="top">
@@ -230,6 +260,28 @@
         <div class="season-widget" id="season-widget" hidden></div>
       </div>
       <div class="hero-logo-wrap tilt-element">
+        <!-- Cadılar Bayramı: Hero Arkası Dolunay -->
+        <svg class="halloween-moon" viewBox="0 0 160 160" aria-hidden="true">
+          <defs>
+            <radialGradient id="spookyMoon" cx="38%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fef3c7" />
+              <stop offset="58%" stop-color="#fde68a" />
+              <stop offset="100%" stop-color="#d97706" />
+            </radialGradient>
+          </defs>
+          <circle cx="80" cy="80" r="64" fill="url(#spookyMoon)" />
+          <circle cx="58" cy="60" r="11" fill="rgba(120, 53, 15, 0.16)" />
+          <circle cx="102" cy="72" r="15" fill="rgba(120, 53, 15, 0.13)" />
+          <circle cx="76" cy="108" r="9" fill="rgba(120, 53, 15, 0.15)" />
+          <circle cx="106" cy="106" r="6" fill="rgba(120, 53, 15, 0.12)" />
+        </svg>
+        <!-- Turnuva Modu: Şampiyonluk Sahne Halkası -->
+        <svg class="tournament-stage-ring" viewBox="0 0 240 240" aria-hidden="true">
+          <circle cx="120" cy="120" r="108" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="18 10 4 10" opacity="0.48" />
+          <circle cx="120" cy="120" r="94" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="60 20" opacity="0.3" />
+          <polygon points="120,6 125,16 115,16" fill="currentColor" opacity="0.7" />
+          <polygon points="120,234 125,224 115,224" fill="currentColor" opacity="0.7" />
+        </svg>
         <svg class="santa-hat" viewBox="0 0 140 112" aria-hidden="true">
           <defs>
             <linearGradient id="hatRed" x1="0" y1="0" x2="1" y2="1">
@@ -733,11 +785,12 @@
       <path fill="url(#snowRidgeFront)" d="M0 34 C130 22, 240 40, 390 28 C540 16, 680 38, 860 24 C1040 10, 1190 36, 1330 24 C1385 19, 1415 24, 1440 28 L1440 56 L0 56 Z" />
       <path class="footer-snow-ridge" fill="none" stroke="rgba(240, 249, 255, 0.85)" stroke-width="2" d="M0 34 C130 22, 240 40, 390 28 C540 16, 680 38, 860 24 C1040 10, 1190 36, 1330 24 C1385 19, 1415 24, 1440 28" />
     </svg>
-    <!-- Bahar (spring): Papatyalı Yeşil Çimen Tepesi -->
-    <div class="footer-meadow" id="footer-meadow" aria-hidden="true">
-      <svg class="footer-meadow-svg" viewBox="0 0 1440 56" preserveAspectRatio="none">
-        <path class="meadow-back" d="M0 34 C190 12, 360 36, 560 22 C760 8, 960 34, 1180 18 C1310 10, 1390 24, 1440 20 L1440 56 L0 56 Z" />
-        <path class="meadow-front" d="M0 38 C160 22, 310 42, 480 28 C660 14, 860 38, 1060 24 C1220 12, 1350 32, 1440 26 L1440 56 L0 56 Z" />
+    <!-- Bahar (spring): 3 Katmanlı Canlı Kır Çayırı & Tıklayarak Çiçek Ekme Alanı -->
+    <div class="footer-meadow" id="footer-meadow" title="Çiçek açtırmak için çimenliğe tıkla 🌼">
+      <svg class="footer-meadow-svg" viewBox="0 0 1440 78" preserveAspectRatio="none" aria-hidden="true">
+        <path class="meadow-far" d="M0 44 C220 14, 420 46, 650 26 C880 6, 1110 42, 1320 22 C1380 16, 1415 24, 1440 26 L1440 78 L0 78 Z" />
+        <path class="meadow-back" d="M0 50 C190 22, 360 52, 560 34 C760 16, 960 48, 1180 30 C1310 18, 1390 36, 1440 32 L1440 78 L0 78 Z" />
+        <path class="meadow-front" d="M0 56 C160 36, 310 60, 480 44 C660 28, 860 56, 1060 40 C1220 26, 1350 48, 1440 42 L1440 78 L0 78 Z" />
       </svg>
       <div class="meadow-flowers" id="meadow-flowers"></div>
     </div>
@@ -763,6 +816,9 @@
     </div>
   </footer>
 
+  <!-- Temaya Özgü Kompakt Yüzer Kontrol (Final: Pomodoro, Halloween: Fener, Bahar: Çiçek) -->
+  <div class="theme-dock" id="theme-dock" hidden></div>
+
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Yukarı çık">
     <svg class="icon" aria-hidden="true">
       <use href="#i-arrow-up" />
@@ -773,7 +829,7 @@
 
   <script src="data.js?v=12"></script>
   <script src="script.js?v=13"></script>
-  <script src="themes.js?v=7"></script>
+  <script src="themes.js?v=8"></script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
