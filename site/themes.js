@@ -46,7 +46,7 @@
     sakura: '#f1d4e3',
     spring: '#cbe7f4',
     autumn: '#eed8c0',
-    halloween: '#e5e2eb',
+    halloween: '#e6dac6',
     tournament: '#dcdbd6',
     finals: '#e6ecec',
     campus: '#cceae6'
