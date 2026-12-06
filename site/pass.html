@@ -21,7 +21,8 @@
   <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/pass.css?v=3">
-  <link rel="stylesheet" href="/themes.css?v=3">
+  <link rel="stylesheet" href="/themes.css?v=4">
+  <script>(function(){try{var m=new URLSearchParams(location.search).get('mode')||localStorage.getItem('esogu_color_mode');if(m==='light')document.documentElement.classList.add('light-mode');}catch(e){}})();</script>
 </head>
 
 <body class="pass-page">
@@ -33,7 +34,13 @@
       <img src="/img/logo-400.webp" alt="ESOGÜ E-Spor Logosu" width="34" height="34">
       <span>ESOGÜ E-SPOR</span>
     </a>
-    <span class="topbar-tag">PLAYER PASS</span>
+    <div class="topbar-right">
+      <span class="topbar-tag">PLAYER PASS</span>
+      <button type="button" class="mode-toggle" id="mode-toggle" aria-label="Açık / koyu tema değiştir" title="Açık / Koyu Tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
     <div class="season-lights" id="season-lights" aria-hidden="true" hidden></div>
   </header>
 
@@ -232,7 +239,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="/data.js?v=12"></script>
-  <script src="/themes.js?v=3"></script></script>
+  <script src="/themes.js?v=4"></script></script>
   <script src="/qr.js?v=2"></script>
   <script src="/pass.js?v=2"></script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>

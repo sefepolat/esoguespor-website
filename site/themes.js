@@ -35,6 +35,28 @@
     campus: '#090c19'
   };
 
+  const THEME_META_COLORS_LIGHT = {
+    none: '#f4f7fc',
+    winter: '#eef6ff',
+    oct29: '#fff6f6',
+    may19: '#fff6f6',
+    apr23: '#fff6f6',
+    aug30: '#fff6f6',
+    nov10: '#f3f4f6',
+    sakura: '#fdf4f8',
+    spring: '#f1fbf4',
+    autumn: '#fdf8f2',
+    halloween: '#f5f2fc',
+    tournament: '#fefce8',
+    finals: '#faf8f3',
+    campus: '#f0fdfa'
+  };
+
+  const COLOR_MODE_KEY = 'esogu_color_mode';
+  function isLightMode() {
+    return document.documentElement.classList.contains('light-mode');
+  }
+
   function el(tag, props, children) {
     const n = document.createElement(tag);
     Object.entries(props || {}).forEach(([k, v]) => {
@@ -96,7 +118,9 @@
     return 'none';
   }
 
-  const urlThemeParam = new URLSearchParams(window.location.search).get('theme');
+  const searchParams = new URLSearchParams(window.location.search);
+  const urlThemeParam = searchParams.get('theme');
+  const urlModeParam = searchParams.get('mode');
 
   function resolveSeasonalTheme() {
     if (urlThemeParam && VALID_THEMES.includes(urlThemeParam)) return urlThemeParam;
@@ -113,18 +137,59 @@
     return getSeasonalDateTheme(now);
   }
 
-  // ?theme=... ile önizleme yapılırken ana sayfa <-> Player Pass geçişlerinde önizleme parametresini koru
-  if (urlThemeParam && VALID_THEMES.includes(urlThemeParam)) {
-    document.querySelectorAll('a[href="/pass"], a[href="/"], a[href="/#katil"]').forEach(link => {
+  const activeTheme = resolveSeasonalTheme();
+
+  // Açık / Koyu Tema Kontrolü (Temasız günlerde de tüm sayfalarda çalışır)
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  function syncMetaThemeColor() {
+    if (!metaTheme) return;
+    const key = activeTheme && activeTheme !== 'none' ? activeTheme : 'none';
+    const color = isLightMode()
+      ? (THEME_META_COLORS_LIGHT[key] || '#f4f7fc')
+      : (THEME_META_COLORS[key] || '#090c19');
+    metaTheme.setAttribute('content', color);
+  }
+
+  if (urlModeParam === 'light') document.documentElement.classList.add('light-mode');
+  else if (urlModeParam === 'dark') document.documentElement.classList.remove('light-mode');
+
+  const modeToggleBtn = document.getElementById('mode-toggle');
+  function syncModeToggleLabel() {
+    if (!modeToggleBtn) return;
+    const light = isLightMode();
+    modeToggleBtn.setAttribute('aria-pressed', String(light));
+    modeToggleBtn.title = light ? 'Koyu temaya geç' : 'Açık temaya geç';
+    modeToggleBtn.setAttribute('aria-label', light ? 'Koyu temaya geç' : 'Açık temaya geç');
+  }
+  syncModeToggleLabel();
+  syncMetaThemeColor();
+
+  if (modeToggleBtn) {
+    modeToggleBtn.addEventListener('click', () => {
+      const nextLight = !document.documentElement.classList.contains('light-mode');
+      document.documentElement.classList.toggle('light-mode', nextLight);
+      try {
+        localStorage.setItem(COLOR_MODE_KEY, nextLight ? 'light' : 'dark');
+      } catch (_) {}
+      syncModeToggleLabel();
+      syncMetaThemeColor();
+    });
+  }
+
+  // ?theme=... veya ?mode=... ile önizleme yapılırken sayfa geçişlerinde parametreleri koru
+  const carryTheme = urlThemeParam && VALID_THEMES.includes(urlThemeParam);
+  const carryMode = urlModeParam === 'light' || urlModeParam === 'dark';
+  if (carryTheme || carryMode) {
+    document.querySelectorAll('a[href="/pass"], a[href="/"], a[href="/#katil"], a[href="/linkler"], a[href="/#etkinlikler"]').forEach(link => {
       try {
         const u = new URL(link.getAttribute('href'), window.location.origin);
-        u.searchParams.set('theme', urlThemeParam);
+        if (carryTheme) u.searchParams.set('theme', urlThemeParam);
+        if (carryMode) u.searchParams.set('mode', urlModeParam);
         link.setAttribute('href', u.pathname + u.search + u.hash);
       } catch (_) {}
     });
   }
 
-  const activeTheme = resolveSeasonalTheme();
   if (!activeTheme || activeTheme === 'none') return;
 
   const nowInit = new Date();
@@ -134,12 +199,7 @@
 
   document.body.classList.add('has-season', `theme-${activeTheme}`);
   if (isNational) document.body.classList.add('theme-national');
-
-  // Mobil tarayıcı / PWA durum çubuğu rengini aktif tema ile eşitle
-  const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme && THEME_META_COLORS[activeTheme]) {
-    metaTheme.setAttribute('content', THEME_META_COLORS[activeTheme]);
-  }
+  syncMetaThemeColor();
 
   // A) Dönem / Bayram Rozeti (Ana Sayfa & Player Pass)
   const badgeEl = document.getElementById('season-badge');
@@ -401,27 +461,32 @@
       ctx.fill();
     }
 
-    function drawDaisy(sz, alpha, petalTint) {
-      ctx.fillStyle = `rgba(${petalTint}, ${alpha.toFixed(2)})`;
+    function drawDaisy(sz, alpha, petalTint, light) {
+      const a = light ? Math.min(0.95, alpha + 0.25) : alpha;
+      ctx.fillStyle = `rgba(${petalTint}, ${a.toFixed(2)})`;
+      ctx.strokeStyle = light ? `rgba(15, 23, 42, ${(a * 0.22).toFixed(2)})` : 'transparent';
+      ctx.lineWidth = light ? 0.7 : 0;
       for (let i = 0; i < 6; i++) {
         ctx.save();
         ctx.rotate((i * Math.PI) / 3);
         ctx.beginPath();
         ctx.ellipse(0, -sz * 0.55, sz * 0.24, sz * 0.48, 0, 0, Math.PI * 2);
         ctx.fill();
+        if (light) ctx.stroke();
         ctx.restore();
       }
-      ctx.fillStyle = `rgba(250, 204, 21, ${Math.min(1, alpha + 0.15).toFixed(2)})`;
+      ctx.fillStyle = `rgba(234, 179, 8, ${Math.min(1, a + 0.12).toFixed(2)})`;
       ctx.beginPath();
       ctx.arc(0, 0, sz * 0.28, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    function drawBee(sz, dir, wingPhase, alpha) {
+    function drawBee(sz, dir, wingPhase, alpha, light) {
+      const a = light ? Math.min(0.92, alpha + 0.22) : alpha;
       ctx.save();
       if (dir < 0) ctx.scale(-1, 1);
       const wingTilt = Math.sin(wingPhase) * 0.45;
-      ctx.fillStyle = `rgba(220, 252, 231, ${(alpha * 0.75).toFixed(2)})`;
+      ctx.fillStyle = light ? `rgba(148, 163, 184, ${(a * 0.48).toFixed(2)})` : `rgba(220, 252, 231, ${(a * 0.75).toFixed(2)})`;
       ctx.save();
       ctx.translate(-sz * 0.08, -sz * 0.28);
       ctx.rotate(-0.4 + wingTilt);
@@ -436,11 +501,11 @@
       ctx.ellipse(0, -sz * 0.28, sz * 0.18, sz * 0.34, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
-      ctx.fillStyle = `rgba(250, 204, 21, ${alpha.toFixed(2)})`;
+      ctx.fillStyle = `rgba(${light ? '234, 179, 8' : '250, 204, 21'}, ${a.toFixed(2)})`;
       ctx.beginPath();
       ctx.ellipse(0, 0, sz * 0.58, sz * 0.34, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = `rgba(12, 16, 14, ${(alpha * 0.92).toFixed(2)})`;
+      ctx.fillStyle = `rgba(12, 16, 14, ${(a * 0.92).toFixed(2)})`;
       ctx.fillRect(-sz * 0.28, -sz * 0.29, sz * 0.15, sz * 0.58);
       ctx.fillRect(sz * 0.02, -sz * 0.31, sz * 0.15, sz * 0.62);
       ctx.beginPath();
@@ -705,9 +770,12 @@
     function drawSeasonCanvas() {
       tick += 0.008;
       ctx.clearRect(0, 0, width, height);
+      const light = isLightMode();
 
       if (activeTheme === 'winter') {
         const wind = Math.sin(tick) * 0.28;
+        const flakeRgb = light ? '37, 134, 206' : '226, 242, 255';
+        const flakeSoftRgb = light ? '14, 116, 144' : '235, 247, 255';
         for (const f of particles) {
           f.y += f.speedY;
           f.phase += 0.014;
@@ -716,10 +784,11 @@
           if (f.x > width + 8) f.x = -8;
           if (f.x < -8) f.x = width + 8;
 
+          const a = light ? Math.min(0.68, f.alpha + 0.14) : f.alpha;
           if (f.layer === 2) {
             const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
-            grad.addColorStop(0, `rgba(235, 247, 255, ${f.alpha.toFixed(2)})`);
-            grad.addColorStop(1, 'rgba(235, 247, 255, 0)');
+            grad.addColorStop(0, `rgba(${flakeSoftRgb}, ${a.toFixed(2)})`);
+            grad.addColorStop(1, `rgba(${flakeSoftRgb}, 0)`);
             ctx.fillStyle = grad;
             ctx.beginPath();
             ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
@@ -727,7 +796,7 @@
           } else {
             ctx.beginPath();
             ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(226, 242, 255, ${f.alpha.toFixed(2)})`;
+            ctx.fillStyle = `rgba(${flakeRgb}, ${a.toFixed(2)})`;
             ctx.fill();
           }
         }
@@ -741,7 +810,9 @@
           if (p.x > width + 14) p.x = -14;
           if (p.x < -14) p.x = width + 14;
 
-          ctx.fillStyle = `rgba(${p.tint}, ${p.alpha.toFixed(2)})`;
+          const tint = (light && p.tint === '255, 255, 255') ? '153, 27, 27' : p.tint;
+          const a = light ? Math.min(0.75, p.alpha + 0.12) : p.alpha;
+          ctx.fillStyle = `rgba(${tint}, ${a.toFixed(2)})`;
           if (p.kind === 'star5') {
             drawFivePointStar(p.x, p.y, p.size, p.size * 0.42, p.rot);
           } else {
@@ -768,10 +839,12 @@
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
           if (p.kind === 'daisy') {
-            drawDaisy(p.size, p.alpha, p.tint);
+            drawDaisy(p.size, p.alpha, p.tint, light);
           } else {
             ctx.scale(1, Math.max(0.32, Math.abs(Math.cos(p.flip))));
-            ctx.fillStyle = `rgba(${p.tint}, ${p.alpha.toFixed(2)})`;
+            const leafTint = light ? '21, 128, 61' : p.tint;
+            const a = light ? Math.min(0.76, p.alpha + 0.16) : p.alpha;
+            ctx.fillStyle = `rgba(${leafTint}, ${a.toFixed(2)})`;
             drawSpringLeaf(p.size);
           }
           ctx.restore();
@@ -785,7 +858,7 @@
           if (bee.vx < 0 && bee.x < -24) { bee.x = width + 24; bee.y = 90 + Math.random() * (height * 0.55); }
           ctx.save();
           ctx.translate(bee.x, bee.y);
-          drawBee(bee.size, bee.vx >= 0 ? 1 : -1, bee.wing, bee.alpha);
+          drawBee(bee.size, bee.vx >= 0 ? 1 : -1, bee.wing, bee.alpha, light);
           ctx.restore();
         }
       } else if (activeTheme === 'sakura' || activeTheme === 'autumn') {
@@ -804,7 +877,11 @@
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
           ctx.scale(1, Math.max(0.28, Math.abs(Math.cos(p.flip))));
-          ctx.fillStyle = `rgba(${p.tint}, ${p.alpha.toFixed(2)})`;
+          const tint = light
+            ? (activeTheme === 'sakura' ? '219, 39, 119' : p.tint)
+            : p.tint;
+          const a = light ? Math.min(0.76, p.alpha + 0.14) : p.alpha;
+          ctx.fillStyle = `rgba(${tint}, ${a.toFixed(2)})`;
           if (activeTheme === 'sakura') drawSakuraPetal(p.size);
           else drawMapleLeaf(p.size);
           ctx.restore();
@@ -815,8 +892,9 @@
           p.phase += 0.02;
           p.x += Math.sin(p.phase) * p.drift;
           if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+          const a = light ? Math.min(0.72, p.alpha + 0.16) : p.alpha;
           const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.4);
-          glow.addColorStop(0, `rgba(${p.tint}, ${p.alpha.toFixed(2)})`);
+          glow.addColorStop(0, `rgba(${p.tint}, ${a.toFixed(2)})`);
           glow.addColorStop(1, `rgba(${p.tint}, 0)`);
           ctx.fillStyle = glow;
           ctx.beginPath();
@@ -833,7 +911,9 @@
 
           ctx.save();
           ctx.translate(bat.x, bat.y);
-          ctx.fillStyle = `rgba(196, 181, 253, ${bat.alpha.toFixed(2)})`;
+          const batColor = light ? '59, 7, 100' : '196, 181, 253';
+          const batAlpha = light ? Math.min(0.68, bat.alpha + 0.25) : bat.alpha;
+          ctx.fillStyle = `rgba(${batColor}, ${batAlpha.toFixed(2)})`;
           drawBat(bat.size, bat.flap);
           ctx.restore();
         }
@@ -845,7 +925,10 @@
         if (s.life <= 0) { sparkles.splice(i, 1); continue; }
         const a = (s.life * 0.78).toFixed(2);
         const sz = s.size * (0.6 + s.life * 0.4);
-        ctx.strokeStyle = `rgba(${s.tint}, ${a})`;
+        const st = (light && (s.tint === '255, 255, 255' || s.tint === '255, 241, 248' || s.tint === '210, 240, 255'))
+          ? '14, 116, 144'
+          : s.tint;
+        ctx.strokeStyle = `rgba(${st}, ${a})`;
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.moveTo(s.x - sz, s.y); ctx.lineTo(s.x + sz, s.y);
