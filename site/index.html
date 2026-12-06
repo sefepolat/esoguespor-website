@@ -33,7 +33,7 @@
   <link rel="preload" href="fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=21">
-  <link rel="stylesheet" href="themes.css?v=5">
+  <link rel="stylesheet" href="themes.css?v=6">
   <script>document.documentElement.classList.add('js');(function(){try{var p=new URLSearchParams(location.search);var t=p.get('theme');var d=new Date();var isNov10=(t==='nov10')||(!t&&d.getMonth()===10&&d.getDate()===10);var m=p.get('mode')||localStorage.getItem('esogu_color_mode');if(!isNov10&&m==='light')document.documentElement.classList.add('light-mode');}catch(e){}})();</script>
 
   <script type="application/ld+json">
@@ -686,19 +686,19 @@
     <svg class="footer-snow" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="snowRidgeFront" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#e8f5ff" stop-opacity="0.88" />
-          <stop offset="32%" stop-color="#9cc6e8" stop-opacity="0.34" />
-          <stop offset="100%" stop-color="#060812" stop-opacity="1" />
+          <stop offset="0%" style="stop-color:var(--snow-front-top, #e8f5ff);stop-opacity:var(--snow-front-top-op, 0.88)" />
+          <stop offset="38%" style="stop-color:var(--snow-front-mid, #9cc6e8);stop-opacity:var(--snow-front-mid-op, 0.34)" />
+          <stop offset="100%" style="stop-color:var(--snow-front-bot, #060812);stop-opacity:1" />
         </linearGradient>
         <linearGradient id="snowRidgeBack" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#cfe8ff" stop-opacity="0.45" />
-          <stop offset="55%" stop-color="#0d1733" stop-opacity="0.2" />
-          <stop offset="100%" stop-color="#060812" stop-opacity="0" />
+          <stop offset="0%" style="stop-color:var(--snow-back-top, #cfe8ff);stop-opacity:var(--snow-back-top-op, 0.45)" />
+          <stop offset="58%" style="stop-color:var(--snow-back-mid, #0d1733);stop-opacity:var(--snow-back-mid-op, 0.2)" />
+          <stop offset="100%" style="stop-color:var(--snow-front-bot, #060812);stop-opacity:0" />
         </linearGradient>
       </defs>
       <path fill="url(#snowRidgeBack)" d="M0 30 C160 10, 310 38, 490 22 C670 6, 840 36, 1040 18 C1220 4, 1340 28, 1440 20 L1440 56 L0 56 Z" />
       <path fill="url(#snowRidgeFront)" d="M0 34 C130 22, 240 40, 390 28 C540 16, 680 38, 860 24 C1040 10, 1190 36, 1330 24 C1385 19, 1415 24, 1440 28 L1440 56 L0 56 Z" />
-      <path fill="none" stroke="rgba(240, 249, 255, 0.85)" stroke-width="2" d="M0 34 C130 22, 240 40, 390 28 C540 16, 680 38, 860 24 C1040 10, 1190 36, 1330 24 C1385 19, 1415 24, 1440 28" />
+      <path class="footer-snow-ridge" fill="none" stroke="rgba(240, 249, 255, 0.85)" stroke-width="2" d="M0 34 C130 22, 240 40, 390 28 C540 16, 680 38, 860 24 C1040 10, 1190 36, 1330 24 C1385 19, 1415 24, 1440 28" />
     </svg>
     <div class="footer-grid">
       <div class="footer-brand">
@@ -727,7 +727,7 @@
 
   <script src="data.js?v=12"></script>
   <script src="script.js?v=13"></script>
-  <script src="themes.js?v=5"></script>
+  <script src="themes.js?v=6"></script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>

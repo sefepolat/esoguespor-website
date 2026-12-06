@@ -37,7 +37,7 @@
 
   const THEME_META_COLORS_LIGHT = {
     none: '#dce4f0',
-    winter: '#cfe2f4',
+    winter: '#bed5ea',
     oct29: '#f1d8d8',
     may19: '#f1d8d8',
     apr23: '#f1d8d8',
@@ -46,7 +46,7 @@
     sakura: '#f1d4e3',
     spring: '#cde8d5',
     autumn: '#eed8c0',
-    halloween: '#dcd1f4',
+    halloween: '#bfb3d9',
     tournament: '#efe3be',
     finals: '#e7dfd0',
     campus: '#cceae6'
@@ -781,8 +781,6 @@
 
       if (activeTheme === 'winter') {
         const wind = Math.sin(tick) * 0.28;
-        const flakeRgb = light ? '37, 134, 206' : '226, 242, 255';
-        const flakeSoftRgb = light ? '14, 116, 144' : '235, 247, 255';
         for (const f of particles) {
           f.y += f.speedY;
           f.phase += 0.014;
@@ -791,11 +789,20 @@
           if (f.x > width + 8) f.x = -8;
           if (f.x < -8) f.x = width + 8;
 
-          const a = light ? Math.min(0.68, f.alpha + 0.14) : f.alpha;
-          if (f.layer === 2) {
+          if (light) {
+            // Açık kış gökyüzünde bembeyaz kar çekirdeği + ince buz-mavi kenar (gerçek kar hissi)
+            const a = Math.min(0.95, f.alpha + 0.34);
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r + 0.4, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${a.toFixed(2)})`;
+            ctx.fill();
+            ctx.strokeStyle = `rgba(3, 105, 161, ${(a * 0.26).toFixed(2)})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          } else if (f.layer === 2) {
             const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
-            grad.addColorStop(0, `rgba(${flakeSoftRgb}, ${a.toFixed(2)})`);
-            grad.addColorStop(1, `rgba(${flakeSoftRgb}, 0)`);
+            grad.addColorStop(0, `rgba(235, 247, 255, ${f.alpha.toFixed(2)})`);
+            grad.addColorStop(1, 'rgba(235, 247, 255, 0)');
             ctx.fillStyle = grad;
             ctx.beginPath();
             ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
@@ -803,7 +810,7 @@
           } else {
             ctx.beginPath();
             ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${flakeRgb}, ${a.toFixed(2)})`;
+            ctx.fillStyle = `rgba(226, 242, 255, ${f.alpha.toFixed(2)})`;
             ctx.fill();
           }
         }
@@ -918,8 +925,8 @@
 
           ctx.save();
           ctx.translate(bat.x, bat.y);
-          const batColor = light ? '59, 7, 100' : '196, 181, 253';
-          const batAlpha = light ? Math.min(0.68, bat.alpha + 0.25) : bat.alpha;
+          const batColor = light ? '30, 10, 60' : '196, 181, 253';
+          const batAlpha = light ? Math.min(0.8, bat.alpha + 0.36) : bat.alpha;
           ctx.fillStyle = `rgba(${batColor}, ${batAlpha.toFixed(2)})`;
           drawBat(bat.size, bat.flap);
           ctx.restore();
