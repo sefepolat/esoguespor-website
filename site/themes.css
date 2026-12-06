@@ -2125,3 +2125,329 @@ html.light-mode body.pass-page.theme-tournament .btn-primary {
 }
 html.light-mode body.pass-page.theme-tournament .lookup-input,
 html.light-mode body.pass-page.theme-tournament .btn-ghost { background: #fdf9ec; color: #1c1607; }
+
+
+/* ==========================================================================
+   14. TEMALARA ÖZGÜ EŞSİZ YAPISAL & İNTERAKTİF ÖZELLİKLER
+   ========================================================================== */
+
+/* 10 Kasım: Saygın Siyah Yas Kurdelesi (Hero Logosu) */
+.hero-emblem-nov10 {
+  top: -12px;
+  right: 16px;
+  width: 24%;
+  transform: rotate(10deg);
+}
+body.theme-nov10 .hero-emblem-nov10 { display: block; }
+
+/* Cadılar Bayramı: Köşe Örümcek Ağları & İnteraktif Fener Modu */
+.halloween-webs {
+  display: none;
+  position: fixed;
+  inset: 68px 0 auto 0;
+  pointer-events: none;
+  z-index: 12;
+  color: rgba(196, 181, 253, 0.24);
+}
+body.theme-halloween .halloween-webs { display: block; }
+html.light-mode body.theme-halloween .halloween-webs { color: rgba(59, 7, 100, 0.28); }
+.web-corner {
+  position: absolute;
+  top: 0;
+  width: clamp(110px, 16vw, 190px);
+  height: auto;
+}
+.web-tl { left: 0; }
+.web-tr { right: 0; }
+
+.flashlight-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 195px at var(--fx, 50%) var(--fy, 50%),
+    rgba(255, 168, 76, 0.08) 0%,
+    rgba(255, 130, 35, 0.05) 38%,
+    rgba(6, 3, 14, 0.94) 100%
+  );
+  transition: opacity 0.25s ease;
+}
+
+/* Turnuva Modu: Hareketli Şampiyonluk Arena Spot Işıkları */
+.arena-spotlights {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+body.theme-tournament .arena-spotlights { display: block; }
+.arena-beam {
+  position: absolute;
+  top: -12%;
+  width: 34vw;
+  min-width: 240px;
+  height: 120vh;
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.2) 0%, rgba(251, 191, 36, 0.05) 55%, transparent 88%);
+  clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%);
+  transform-origin: top center;
+  filter: blur(8px);
+}
+html.light-mode body.theme-tournament .arena-beam {
+  background: linear-gradient(180deg, rgba(180, 83, 9, 0.16) 0%, rgba(217, 119, 6, 0.05) 55%, transparent 88%);
+}
+.beam-left {
+  left: -4%;
+  animation: arena-sweep-left 7.5s ease-in-out infinite alternate;
+}
+.beam-right {
+  right: -4%;
+  animation: arena-sweep-right 8.2s ease-in-out infinite alternate;
+}
+@keyframes arena-sweep-left {
+  0% { transform: rotate(-28deg); opacity: 0.55; }
+  100% { transform: rotate(8deg); opacity: 0.9; }
+}
+@keyframes arena-sweep-right {
+  0% { transform: rotate(28deg); opacity: 0.55; }
+  100% { transform: rotate(-8deg); opacity: 0.9; }
+}
+
+/* Sakura: Navbar Altı Salınan Kağıt Fenerler (Chōchin) */
+.season-lantern {
+  position: relative;
+  width: 14px;
+  height: 20px;
+  margin-top: var(--bulb-drop, 6px);
+  transform-origin: top center;
+  filter: drop-shadow(0 3px 8px rgba(244, 114, 182, 0.55));
+  animation: pennant-sway var(--bulb-dur, 4.2s) ease-in-out var(--bulb-delay, 0s) infinite alternate;
+}
+
+/* Bahar (spring): Footer Üstü Yeşil Çimen Tepesi & İnteraktif Çiçekler */
+.footer-meadow {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: 46px;
+  pointer-events: none;
+  z-index: 2;
+}
+body.theme-spring .footer-meadow { display: block; }
+body.theme-spring footer { border-top-color: transparent; }
+.footer-meadow-svg { width: 100%; height: 100%; display: block; }
+.meadow-back { fill: #14532d; opacity: 0.72; }
+.meadow-front { fill: #040b08; stroke: #22c55e; stroke-width: 2; }
+html.light-mode .meadow-back { fill: #4ade80; opacity: 0.6; }
+html.light-mode .meadow-front { fill: #b5d8c0; stroke: #15803d; stroke-width: 2.2; }
+.meadow-flowers {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.meadow-bloom {
+  position: absolute;
+  bottom: 10px;
+  font-size: 16px;
+  line-height: 1;
+  transform-origin: bottom center;
+  animation: bloom-pop 0.45s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+}
+@keyframes bloom-pop {
+  0% { transform: scale(0) translateY(8px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Sonbahar (autumn): Footer Üstü Dökülmüş Yaprak Tepesi */
+.footer-autumn-bank {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: 44px;
+  pointer-events: none;
+  z-index: 2;
+}
+body.theme-autumn .footer-autumn-bank { display: block; }
+body.theme-autumn footer { border-top-color: transparent; }
+.autumn-back { fill: #9a3412; opacity: 0.62; }
+.autumn-front { fill: #0a0705; stroke: #ea580c; stroke-width: 2; }
+html.light-mode .autumn-back { fill: #d97706; opacity: 0.5; }
+html.light-mode .autumn-front { fill: #dec0a0; stroke: #c2410c; stroke-width: 2.2; }
+
+/* --------------------------------------------------------------------------
+   Hero Altı Temaya Özgü İnteraktif Widget Kartı (.season-widget)
+   -------------------------------------------------------------------------- */
+.season-widget {
+  margin-top: 24px;
+  max-width: 540px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+html.light-mode .season-widget {
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1);
+}
+.sw-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sw-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.sw-quote {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--text);
+  font-style: italic;
+}
+.sw-author {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.04em;
+}
+.sw-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sw-text {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+  flex: 1;
+  min-width: 180px;
+}
+.sw-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--card-border-hover, var(--orange));
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.16s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)), background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.sw-btn:hover {
+  transform: translateY(-2px);
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #ffffff;
+}
+.sw-btn.is-active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(234, 88, 12, 0.45);
+}
+html.light-mode .sw-btn {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--text);
+}
+html.light-mode .sw-btn:hover,
+html.light-mode .sw-btn.is-active {
+  background: var(--orange);
+  color: #ffffff;
+}
+
+/* Final Haftası: Gerçek Pomodoro Odak Sayacı */
+.pomo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.pomo-time {
+  font-family: var(--font-mono);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.pomo-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+/* Hoş Geldin Kampüs: 3 Adımlı Hızlı Başlangıç */
+.campus-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.campus-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--card-border);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.16s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)), border-color 0.2s ease, color 0.2s ease;
+}
+html.light-mode .campus-step { background: rgba(255, 255, 255, 0.68); }
+.campus-step:hover {
+  transform: translateY(-2px);
+  border-color: var(--orange);
+  color: var(--orange);
+}
+.campus-step b { color: var(--teal); }
+
+/* 10 Kasım Anma Saati Vurgusu */
+.nov10-clock {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f4f4f5;
+}
+
+@media (max-width: 900px) {
+  .season-widget { margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arena-beam, .season-lantern { animation: none; }
+}

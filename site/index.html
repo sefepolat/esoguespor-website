@@ -33,7 +33,7 @@
   <link rel="preload" href="fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=21">
-  <link rel="stylesheet" href="themes.css?v=6">
+  <link rel="stylesheet" href="themes.css?v=7">
   <script>document.documentElement.classList.add('js');(function(){try{var p=new URLSearchParams(location.search);var t=p.get('theme');var d=new Date();var isNov10=(t==='nov10')||(!t&&d.getMonth()===10&&d.getDate()===10);var m=p.get('mode')||localStorage.getItem('esogu_color_mode');if(!isNov10&&m==='light')document.documentElement.classList.add('light-mode');}catch(e){}})();</script>
 
   <script type="application/ld+json">
@@ -59,6 +59,33 @@
   <div class="bg-grid-parallax" aria-hidden="true"></div>
   <!-- Dönemsel Tema Canvas Katmanı (Sadece aktif temada açılır) -->
   <canvas class="season-canvas" id="season-canvas" aria-hidden="true" hidden></canvas>
+  <!-- Cadılar Bayramı: Köşe Örümcek Ağları & Fener Modu Katmanı -->
+  <div class="halloween-webs" aria-hidden="true">
+    <svg class="web-corner web-tl" viewBox="0 0 180 180">
+      <g fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M0 0 L175 18 M0 0 L150 75 M0 0 L110 125 M0 0 L58 162 M0 0 L14 176" />
+        <path d="M36 4 Q32 22, 18 32 Q12 36, 3 38" />
+        <path d="M74 8 Q66 44, 42 66 Q26 78, 6 82" />
+        <path d="M118 12 Q104 68, 70 100 Q44 122, 10 128" />
+        <path d="M160 16 Q142 90, 96 134 Q60 162, 14 168" />
+      </g>
+    </svg>
+    <svg class="web-corner web-tr" viewBox="0 0 180 180">
+      <g fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M180 0 L5 18 M180 0 L30 75 M180 0 L70 125 M180 0 L122 162 M180 0 L166 176" />
+        <path d="M144 4 Q148 22, 162 32 Q168 36, 177 38" />
+        <path d="M106 8 Q114 44, 138 66 Q154 78, 174 82" />
+        <path d="M62 12 Q76 68, 110 100 Q136 122, 170 128" />
+        <path d="M20 16 Q38 90, 84 134 Q120 162, 166 168" />
+      </g>
+    </svg>
+  </div>
+  <div class="flashlight-overlay" id="flashlight-overlay" aria-hidden="true" hidden></div>
+  <!-- Turnuva Modu: Hareketli Şampiyonluk Arena Spot Işıkları -->
+  <div class="arena-spotlights" aria-hidden="true">
+    <div class="arena-beam beam-left"></div>
+    <div class="arena-beam beam-right"></div>
+  </div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
@@ -200,6 +227,7 @@
           <li>Turnuva & Topluluk</li>
         </ul>
         <div class="countdown-card" id="winter-countdown" hidden></div>
+        <div class="season-widget" id="season-widget" hidden></div>
       </div>
       <div class="hero-logo-wrap tilt-element">
         <svg class="santa-hat" viewBox="0 0 140 112" aria-hidden="true">
@@ -222,6 +250,11 @@
           <ellipse cx="78" cy="77" rx="10" ry="7" fill="#ffffff" opacity="0.7" />
           <circle cx="122" cy="65" r="13" fill="url(#hatFur)" />
           <circle cx="118" cy="61" r="4" fill="#ffffff" opacity="0.85" />
+        </svg>
+
+        <!-- 10 Kasım: Saygın Siyah Yas Kurdelesi -->
+        <svg class="hero-emblem hero-emblem-nov10" viewBox="0 0 80 110" aria-hidden="true">
+          <path d="M40 16 C22 16, 14 34, 24 52 L48 96 L58 88 L36 48 C30 37, 34 26, 40 26 C46 26, 50 37, 44 48 L22 88 L32 96 L56 52 C66 34, 58 16, 40 16 Z" fill="#18181b" stroke="#52525b" stroke-width="2" />
         </svg>
 
         <!-- Milli Bayramlar: Dalgalanan Türk Bayrağı -->
@@ -700,6 +733,19 @@
       <path fill="url(#snowRidgeFront)" d="M0 34 C130 22, 240 40, 390 28 C540 16, 680 38, 860 24 C1040 10, 1190 36, 1330 24 C1385 19, 1415 24, 1440 28 L1440 56 L0 56 Z" />
       <path class="footer-snow-ridge" fill="none" stroke="rgba(240, 249, 255, 0.85)" stroke-width="2" d="M0 34 C130 22, 240 40, 390 28 C540 16, 680 38, 860 24 C1040 10, 1190 36, 1330 24 C1385 19, 1415 24, 1440 28" />
     </svg>
+    <!-- Bahar (spring): Papatyalı Yeşil Çimen Tepesi -->
+    <div class="footer-meadow" id="footer-meadow" aria-hidden="true">
+      <svg class="footer-meadow-svg" viewBox="0 0 1440 56" preserveAspectRatio="none">
+        <path class="meadow-back" d="M0 34 C190 12, 360 36, 560 22 C760 8, 960 34, 1180 18 C1310 10, 1390 24, 1440 20 L1440 56 L0 56 Z" />
+        <path class="meadow-front" d="M0 38 C160 22, 310 42, 480 28 C660 14, 860 38, 1060 24 C1220 12, 1350 32, 1440 26 L1440 56 L0 56 Z" />
+      </svg>
+      <div class="meadow-flowers" id="meadow-flowers"></div>
+    </div>
+    <!-- Sonbahar (autumn): Dökülmüş Yaprak Tepesi -->
+    <svg class="footer-autumn-bank" viewBox="0 0 1440 52" preserveAspectRatio="none" aria-hidden="true">
+      <path class="autumn-back" d="M0 32 C200 10, 380 38, 590 20 C800 4, 1000 34, 1210 18 C1330 10, 1400 26, 1440 22 L1440 52 L0 52 Z" />
+      <path class="autumn-front" d="M0 36 C170 20, 330 40, 520 26 C700 12, 900 38, 1100 22 C1260 12, 1370 30, 1440 26 L1440 52 L0 52 Z" />
+    </svg>
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="img/logo-96.png" width="48" height="46" alt="">
@@ -727,7 +773,7 @@
 
   <script src="data.js?v=12"></script>
   <script src="script.js?v=13"></script>
-  <script src="themes.js?v=6"></script>
+  <script src="themes.js?v=7"></script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
