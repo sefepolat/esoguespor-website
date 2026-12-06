@@ -112,6 +112,11 @@
 
     slider.querySelector('.prev').addEventListener('click', () => { go(index - 1); restart(); });
     slider.querySelector('.next').addEventListener('click', () => { go(index + 1); restart(); });
+    slider.setAttribute('tabindex', '0');
+    slider.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); restart(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); restart(); }
+    });
     slider.addEventListener('mouseenter', () => clearInterval(timer));
     slider.addEventListener('mouseleave', restart);
     slider.addEventListener('focusin', () => clearInterval(timer));

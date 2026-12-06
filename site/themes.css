@@ -141,6 +141,12 @@ body.theme-winter .footer-snow {
 body.theme-winter footer {
   border-top-color: transparent;
 }
+.snow-stop-ft { stop-color: var(--snow-front-top, #e8f5ff); stop-opacity: var(--snow-front-top-op, 0.88); }
+.snow-stop-fm { stop-color: var(--snow-front-mid, #9cc6e8); stop-opacity: var(--snow-front-mid-op, 0.34); }
+.snow-stop-fb { stop-color: var(--snow-front-bot, #060812); stop-opacity: 1; }
+.snow-stop-bt { stop-color: var(--snow-back-top, #cfe8ff); stop-opacity: var(--snow-back-top-op, 0.45); }
+.snow-stop-bm { stop-color: var(--snow-back-mid, #0d1733); stop-opacity: var(--snow-back-mid-op, 0.2); }
+.snow-stop-bb { stop-color: var(--snow-front-bot, #060812); stop-opacity: 0; }
 
 /* --------------------------------------------------------------------------
    3. Dinamik Renk Paletleri (Ana Site + Player Pass Ortak)

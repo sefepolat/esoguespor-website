@@ -9,9 +9,10 @@
   <title>Sayfa Bulunamadı | ESOGÜ E-Spor Kulübü</title>
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/style.css?v=21">
-  <link rel="stylesheet" href="/theme-core.css?v=1">
-  <script>(function(){try{var p=new URLSearchParams(location.search);var t=p.get('theme');var d=new Date(),m=d.getMonth(),g=d.getDate();var isNov10=(t==='nov10')||(!t&&m===10&&g===10);var cm=p.get('mode')||localStorage.getItem('esogu_color_mode');if(!isNov10&&cm==='light')document.documentElement.classList.add('light-mode');var hasCal=(m===10&&g===10)||(m===9&&g>=28&&g<=30)||(m===4&&g>=18&&g<=20)||(m===3&&g>=22&&g<=24)||(m===7&&g>=29&&g<=31)||m===11||(m===0&&g<=7)||(m===2&&g>=21)||(m===3&&g<=15)||(m===8&&g>=15)||m===9||m===10;if((t&&t!=='none')||(!t&&hasCal)){var l=document.createElement('link');l.id='seasonal-theme-css';l.rel='stylesheet';l.href='/themes.css?v=13';document.head.appendChild(l);}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/tokens.css?v=1">
+  <link rel="stylesheet" href="/style.css?v=22">
+  <link rel="stylesheet" href="/theme-core.css?v=2">
+  <script src="/theme-boot.js?v=1"></script>
 </head>
 
 <body>
@@ -20,7 +21,7 @@
 
   <header class="nav">
     <a href="/" class="brand">
-      <img src="/img/logo-96.png" width="44" height="42" alt="">
+      <img src="/img/logo-96.webp" width="44" height="42" alt="">
       <span>ESOGÜ E-Spor</span>
     </a>
     <div class="nav-right-controls">
@@ -31,12 +32,12 @@
     </div>
   </header>
 
-  <main class="hero" style="min-height: 76vh; text-align: center; grid-template-columns: 1fr; justify-items: center;">
-    <div class="hero-copy" style="max-width: 600px; text-align: center;">
-      <img class="hero-logo" src="/img/logo-400.webp" width="210" height="210" alt="ESOGÜ E-Spor Kulübü logosu" style="margin: 0 auto 24px;">
-      <h1 style="font-size: clamp(2.2rem, 6vw, 3.2rem); margin-bottom: 12px;">404 // <span>Kayıp Alan</span></h1>
-      <p class="hero-sub" style="margin: 0 auto 30px;">Aradığın sayfa taşınmış, silinmiş ya da hiç var olmamış olabilir.</p>
-      <div class="actions" style="justify-content: center;">
+  <main class="hero notfound-main">
+    <div class="hero-copy notfound-copy">
+      <img class="hero-logo notfound-logo" src="/img/logo-400.webp" width="210" height="210" alt="ESOGÜ E-Spor Kulübü logosu">
+      <h1 class="notfound-title">404 // <span>Kayıp Alan</span></h1>
+      <p class="hero-sub notfound-sub">Aradığın sayfa taşınmış, silinmiş ya da hiç var olmamış olabilir.</p>
+      <div class="actions notfound-actions">
         <a class="btn-3d primary" href="/">
           <span class="btn-top">Ana Sayfaya Dön</span>
         </a>
@@ -47,8 +48,13 @@
     </div>
   </main>
 
+  <footer class="pass-footer">
+    © <span id="year"></span> <a href="/">ESOGÜ E-Spor Kulübü</a> · <a href="/kvkk">KVKK Aydınlatma Metni</a>
+  </footer>
+
   <script src="/data.js?v=13" defer></script>
-  <script src="/themes.js?v=13" defer></script>
+  <script src="/themes.js?v=14" defer></script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 
 </html>

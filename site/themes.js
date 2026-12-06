@@ -151,6 +151,8 @@
   }
 
   const modeToggleBtn = document.getElementById('mode-toggle');
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   // 10 Kasım anma günü her zaman saygın koyu monokrom modda kalır (açık moda geçilemez)
   if (activeTheme === 'nov10') {
@@ -204,7 +206,7 @@
     const seasonalLink = document.createElement('link');
     seasonalLink.id = 'seasonal-theme-css';
     seasonalLink.rel = 'stylesheet';
-    seasonalLink.href = '/themes.css?v=13';
+    seasonalLink.href = '/themes.css?v=14';
     document.head.appendChild(seasonalLink);
   }
 

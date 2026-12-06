@@ -493,3 +493,155 @@ html.light-mode .hub-tags li {
 @media (max-width: 720px) {
   .footer-links-row { justify-content: flex-start; }
 }
+
+/* Riot Games Resmi Topluluk Feragatnamesi (Footer Altı) */
+.footer-disclaimer {
+  max-width: 1120px;
+  margin: 22px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-hairline, rgba(255, 255, 255, 0.08));
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: var(--muted);
+  opacity: 0.78;
+}
+
+/* Player Pass Satır İçi KVKK Linki & Footer */
+.inline-legal-link {
+  color: var(--teal);
+  margin-left: 5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.inline-legal-link:hover { color: var(--orange); }
+.pass-footer {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 18px 20px 28px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.pass-footer a {
+  color: var(--teal);
+  text-decoration: none;
+}
+.pass-footer a:hover { color: var(--orange); text-decoration: underline; }
+
+/* KVKK Aydınlatma Sayfası (/kvkk) */
+.kvkk-wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 44px 24px 88px;
+  position: relative;
+  z-index: 2;
+}
+.kvkk-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--teal);
+  text-decoration: none;
+  margin-bottom: 24px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.kvkk-back:hover { color: var(--orange); transform: translateX(-3px); }
+.kvkk-card {
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(12px);
+}
+.kvkk-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 10px;
+}
+.kvkk-card h1 {
+  font-family: var(--font-head);
+  font-size: clamp(1.75rem, 3.6vw, 2.45rem);
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.kvkk-updated {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--card-border);
+}
+.kvkk-card h2 {
+  font-family: var(--font-head);
+  font-size: 1.18rem;
+  color: var(--text);
+  margin: 28px 0 10px;
+}
+.kvkk-card p,
+.kvkk-card li {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.kvkk-card strong { color: var(--text); }
+.kvkk-card ul {
+  margin: 8px 0 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.kvkk-card a {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.kvkk-card a:hover { color: var(--orange); }
+.kvkk-contact-p { margin-top: 10px; }
+.kvkk-note {
+  margin-top: 28px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border-left: 3px solid var(--teal);
+  background: rgba(104, 182, 186, 0.08);
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* 404 Sayfası (CSP 'self' uyumlu, sıfır inline style) */
+.notfound-main {
+  min-height: 76vh;
+  text-align: center;
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+.notfound-copy {
+  max-width: 600px;
+  text-align: center;
+}
+.notfound-logo {
+  margin: 0 auto 24px;
+}
+.notfound-title {
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  margin-bottom: 12px;
+}
+.notfound-sub {
+  margin: 0 auto 30px;
+}
+.notfound-actions {
+  justify-content: center;
+}

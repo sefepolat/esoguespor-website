@@ -9,105 +9,31 @@
     content="Eskişehir Osmangazi Üniversitesi E-Spor Kulübü 6698 sayılı KVKK kapsamında kişisel verilerin işlenmesine ilişkin aydınlatma metni.">
   <meta name="theme-color" content="#090c19">
   <link rel="canonical" href="https://esoguespor.org/kvkk">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="ESOGÜ E-Spor Kulübü">
+  <meta property="og:title" content="KVKK Aydınlatma Metni | ESOGÜ E-Spor Kulübü">
+  <meta property="og:description" content="6698 sayılı KVKK kapsamında kişisel verilerin işlenmesine ilişkin aydınlatma metni.">
+  <meta property="og:url" content="https://esoguespor.org/kvkk">
+  <meta property="og:image" content="https://esoguespor.org/img/og-image.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ESOGÜ E-Spor Kulübü">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KVKK Aydınlatma Metni | ESOGÜ E-Spor Kulübü">
+  <meta name="twitter:description" content="6698 sayılı KVKK kapsamında kişisel verilerin işlenmesine ilişkin aydınlatma metni.">
+  <meta name="twitter:image" content="https://esoguespor.org/img/og-image.jpg?v=2">
+
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
   <link rel="preload" href="/fonts/clash-display-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=21">
-  <link rel="stylesheet" href="/theme-core.css?v=1">
-  <script>(function(){try{var p=new URLSearchParams(location.search);var t=p.get('theme');var d=new Date(),m=d.getMonth(),g=d.getDate();var isNov10=(t==='nov10')||(!t&&m===10&&g===10);var cm=p.get('mode')||localStorage.getItem('esogu_color_mode');if(!isNov10&&cm==='light')document.documentElement.classList.add('light-mode');var hasCal=(m===10&&g===10)||(m===9&&g>=28&&g<=30)||(m===4&&g>=18&&g<=20)||(m===3&&g>=22&&g<=24)||(m===7&&g>=29&&g<=31)||m===11||(m===0&&g<=7)||(m===2&&g>=21)||(m===3&&g<=15)||(m===8&&g>=15)||m===9||m===10;if((t&&t!=='none')||(!t&&hasCal)){var l=document.createElement('link');l.id='seasonal-theme-css';l.rel='stylesheet';l.href='/themes.css?v=13';document.head.appendChild(l);}}catch(e){}})();</script>
-  <style>
-    .kvkk-wrap {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 44px 24px 88px;
-      position: relative;
-      z-index: 2;
-    }
-    .kvkk-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--teal);
-      text-decoration: none;
-      margin-bottom: 24px;
-      transition: color 0.2s ease, transform 0.2s ease;
-    }
-    .kvkk-back:hover { color: var(--orange); transform: translateX(-3px); }
-    .kvkk-card {
-      padding: clamp(24px, 4vw, 44px);
-      border-radius: 18px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      backdrop-filter: blur(12px);
-    }
-    .kvkk-kicker {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--orange);
-      margin-bottom: 10px;
-    }
-    .kvkk-card h1 {
-      font-family: var(--font-head);
-      font-size: clamp(1.75rem, 3.6vw, 2.45rem);
-      line-height: 1.15;
-      color: var(--text);
-      margin-bottom: 10px;
-    }
-    .kvkk-updated {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-bottom: 28px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--card-border);
-    }
-    .kvkk-card h2 {
-      font-family: var(--font-head);
-      font-size: 1.18rem;
-      color: var(--text);
-      margin: 28px 0 10px;
-    }
-    .kvkk-card p,
-    .kvkk-card li {
-      font-size: 0.96rem;
-      line-height: 1.7;
-      color: var(--muted);
-    }
-    .kvkk-card strong { color: var(--text); }
-    .kvkk-card ul {
-      margin: 8px 0 14px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .kvkk-card a {
-      color: var(--teal);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .kvkk-card a:hover { color: var(--orange); }
-    .kvkk-note {
-      margin-top: 28px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      border-left: 3px solid var(--teal);
-      background: rgba(104, 182, 186, 0.08);
-      font-size: 0.86rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-  </style>
+  <link rel="stylesheet" href="/tokens.css?v=1">
+  <link rel="stylesheet" href="/style.css?v=22">
+  <link rel="stylesheet" href="/theme-core.css?v=2">
+  <script src="/theme-boot.js?v=1"></script>
 </head>
 
 <body>
@@ -116,7 +42,7 @@
 
   <header class="nav">
     <a href="/" class="brand">
-      <img src="/img/logo-96.png" width="44" height="42" alt="">
+      <img src="/img/logo-96.webp" width="44" height="42" alt="">
       <span>ESOGÜ E-Spor</span>
     </a>
     <div class="nav-right-controls">
@@ -167,10 +93,10 @@
         Vercel, Resend) aracılığıyla işlenebilir.
       </p>
 
-      <h2>4. Veri Güvenliği ve Saklama Süresi</h2>
+      <h2>4. Veri Güvenliği, Çerezler, Trafik Ölçümü ve Saklama Süresi</h2>
       <ul>
         <li>Dijital Player Pass sayfaları arama motorlarının dizinine kapalıdır (<code>noindex</code>) ve kişiye özel erişim anahtarı / PIN koruması ile sunulur.</li>
-        <li>Web sitemizde çerez (cookie) tabanlı reklam takibi yapılmaz; yalnızca tarayıcınızda açık/koyu tema tercihiniz (<code>localStorage</code>) ve isteğe bağlı olarak kendi cihazınızda Player Pass oturumunuz saklanır.</li>
+        <li>Web sitemizde çerez (cookie) tabanlı reklam veya çapraz site takibi yapılmaz. Yalnızca tarayıcınızda açık/koyu tema tercihiniz (<code>localStorage</code>) ile isteğe bağlı olarak kendi cihazınızda Player Pass oturumunuz saklanır; genel site trafiği ise çerez kullanmayan <strong>Vercel Web Analytics</strong> aracılığıyla yalnızca anonim sayfa görüntüleme istatistikleri olarak ölçülür.</li>
         <li>Verileriniz kulüp üyeliğiniz devam ettiği sürece saklanır; üyelikten ayrılmanız, mezun olmanız veya silme talebinde bulunmanız halinde Dijital Player Pass kartınız derhal pasife alınır ve kişisel verileriniz kayıtlarımızdan silinir.</li>
       </ul>
 
@@ -180,13 +106,13 @@
         işlenmişse bilgi talep etme, eksik/yanlış işlenmişse düzeltilmesini isteme, silinmesini veya yok edilmesini talep
         etme haklarına sahipsiniz.
       </p>
-      <p style="margin-top:10px">
+      <p class="kvkk-contact-p">
         Her türlü soru, güncelleme veya veri silme talebiniz için kulübümüze doğrudan
         <a href="mailto:iletisim@esoguespor.org">iletisim@esoguespor.org</a> adresinden ulaşabilirsiniz. Talepleriniz en kısa sürede (en geç 30 gün içinde) sonuçlandırılır.
       </p>
 
       <div class="kvkk-note">
-        <strong>Kayıt Formu Bilgilendirmesi:</strong> Üyelik ve etkinlik formlarımızı doldurarak, paylaştığınız bilgilerin yukarıda açıklanan kulüp faaliyetleri ve Dijital Player Pass süreçleri kapsamında işlenmesini kabul etmiş olursunuz.
+        <strong>Açık Rıza ve Form Onayı:</strong> Üyelik ve etkinlik kayıt formlarımızda kişisel verilerin işlenmesine ilişkin açık rıza, varsayılan olarak işaretsiz sunulan onay kutusunun kullanıcı tarafından bilinçli olarak işaretlenmesiyle alınır.
       </div>
     </article>
   </main>
@@ -194,7 +120,7 @@
   <footer>
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="/img/logo-96.png" width="48" height="46" alt="">
+        <img src="/img/logo-96.webp" width="48" height="46" alt="" loading="lazy" decoding="async">
         <div>
           <strong>ESOGÜ E-Spor Kulübü</strong>
           <p>Eskişehir Osmangazi Üniversitesi</p>
@@ -209,10 +135,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
   <script src="/data.js?v=13" defer></script>
-  <script src="/themes.js?v=13" defer></script>
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script src="/themes.js?v=14" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 
