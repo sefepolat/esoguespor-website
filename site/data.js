@@ -32,6 +32,16 @@
  */
 const SEASONAL_THEME = "auto";
 
+// Turnuva modu ("tournament") aktifken navbar altında akan bant metinleri (İstediğiniz etkinliğe göre düzenleyebilirsiniz)
+const TOURNAMENT_TICKER = [
+  "WORLDS",
+  "VCT CHAMPIONS",
+  "LEAGUE OF LEGENDS",
+  "VALORANT",
+  "TEAMFIGHT TACTICS",
+  "ESOGÜ E-SPOR"
+];
+
 const ANNOUNCEMENTS = [
   {
     tag: "Kayıtlar Açık",

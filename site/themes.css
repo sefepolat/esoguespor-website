@@ -157,8 +157,8 @@ body.theme-winter {
 }
 body.theme-winter .nav { background: rgba(7, 13, 28, 0.88); }
 body.theme-winter .bg-grid-parallax {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 0 L64 32 L32 64 L0 32 Z' fill='none' stroke='rgba(147,210,255,0.13)' stroke-width='0.9'/%3E%3Cpath d='M32 27.5 V36.5 M27.5 32 H36.5' stroke='rgba(186,230,253,0.34)' stroke-width='1' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='1.4' fill='rgba(224,242,254,0.48)'/%3E%3C/svg%3E");
-  background-size: 64px 64px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cpath d='M38 0 L76 38 L38 76 L0 38 Z' fill='none' stroke='rgba(186,230,253,0.055)' stroke-width='0.8'/%3E%3Cpath d='M38 34.5 V41.5 M34.5 38 H41.5' stroke='rgba(186,230,253,0.16)' stroke-width='0.85' stroke-linecap='round'/%3E%3Ccircle cx='38' cy='38' r='1.1' fill='rgba(224,242,254,0.22)'/%3E%3C/svg%3E");
+  background-size: 76px 76px;
 }
 body.theme-winter .spotlight-card::before {
   background: radial-gradient(420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(125, 211, 252, 0.18), transparent 55%);
@@ -368,8 +368,8 @@ body.theme-halloween .scroll-progress-bar {
   box-shadow: 0 0 12px rgba(255, 122, 24, 0.65);
 }
 body.theme-halloween .bg-grid-parallax {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cpath d='M0 76 Q38 18 76 76 M0 38 Q38 -20 76 38' fill='none' stroke='rgba(167,139,250,0.13)' stroke-width='0.95'/%3E%3Ccircle cx='38' cy='54' r='1.3' fill='rgba(255,122,24,0.28)'/%3E%3C/svg%3E");
-  background-size: 76px 76px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cpath d='M42 0 V84 M0 42 H84' fill='none' stroke='rgba(167,139,250,0.055)' stroke-width='0.8'/%3E%3Cpolygon points='42,14 48,24 42,34 36,24' fill='none' stroke='rgba(167,139,250,0.13)' stroke-width='0.9'/%3E%3Cpolygon points='0,56 6,66 0,76 -6,66' fill='none' stroke='rgba(255,122,24,0.11)' stroke-width='0.9'/%3E%3Cpolygon points='84,56 90,66 84,76 78,66' fill='none' stroke='rgba(255,122,24,0.11)' stroke-width='0.9'/%3E%3C/svg%3E");
+  background-size: 84px 84px;
 }
 body.theme-halloween .spotlight-card::before {
   background: radial-gradient(420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(167, 139, 250, 0.2), transparent 55%);
@@ -1724,8 +1724,8 @@ html.light-mode body.theme-winter::before {
   background: radial-gradient(ellipse 82% 60% at 50% -10%, rgba(2, 132, 199, 0.28), rgba(14, 165, 233, 0.12) 55%, transparent 82%);
 }
 html.light-mode body.theme-winter .bg-grid-parallax {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 0 L64 32 L32 64 L0 32 Z' fill='none' stroke='rgba(3,105,161,0.16)' stroke-width='0.95'/%3E%3Cpath d='M32 27.5 V36.5 M27.5 32 H36.5' stroke='rgba(3,105,161,0.34)' stroke-width='1.05' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='1.5' fill='rgba(3,105,161,0.45)'/%3E%3C/svg%3E");
-  background-size: 64px 64px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cpath d='M38 0 L76 38 L38 76 L0 38 Z' fill='none' stroke='rgba(3,105,161,0.075)' stroke-width='0.85'/%3E%3Cpath d='M38 34.5 V41.5 M34.5 38 H41.5' stroke='rgba(3,105,161,0.17)' stroke-width='0.9' stroke-linecap='round'/%3E%3Ccircle cx='38' cy='38' r='1.15' fill='rgba(3,105,161,0.22)'/%3E%3C/svg%3E");
+  background-size: 76px 76px;
 }
 html.light-mode body.theme-winter .spotlight-card,
 html.light-mode body.theme-winter .panel-box {
@@ -2036,8 +2036,8 @@ html.light-mode body.theme-halloween::before {
   background: radial-gradient(ellipse 84% 62% at 50% -10%, rgba(76, 29, 149, 0.34), rgba(234, 88, 12, 0.14) 55%, transparent 82%);
 }
 html.light-mode body.theme-halloween .bg-grid-parallax {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cpath d='M0 76 Q38 18 76 76 M0 38 Q38 -20 76 38' fill='none' stroke='rgba(76,29,149,0.17)' stroke-width='1'/%3E%3Ccircle cx='38' cy='54' r='1.5' fill='rgba(201,74,6,0.34)'/%3E%3C/svg%3E");
-  background-size: 76px 76px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cpath d='M42 0 V84 M0 42 H84' fill='none' stroke='rgba(76,29,149,0.085)' stroke-width='0.85'/%3E%3Cpolygon points='42,14 48,24 42,34 36,24' fill='none' stroke='rgba(76,29,149,0.18)' stroke-width='0.95'/%3E%3Cpolygon points='0,56 6,66 0,76 -6,66' fill='none' stroke='rgba(201,74,6,0.16)' stroke-width='0.95'/%3E%3Cpolygon points='84,56 90,66 84,76 78,66' fill='none' stroke='rgba(201,74,6,0.16)' stroke-width='0.95'/%3E%3C/svg%3E");
+  background-size: 84px 84px;
 }
 html.light-mode body.theme-halloween .btn-3d.primary {
   --btn-color: #d95506;
@@ -2156,71 +2156,98 @@ html.light-mode body.pass-page.theme-finals .btn-primary {
 html.light-mode body.pass-page.theme-finals .lookup-input,
 html.light-mode body.pass-page.theme-finals .btn-ghost { background: #f6f9f9; color: #1c262b; }
 
-/* 9) Büyük Turnuva (Açık: Worlds / Champions Platin Mermer, Kraliyet Mavisi & Şampiyonluk Altını) */
+/* 9) Büyük Turnuva (Açık: Worlds / Champions Mermer Arena, Obsidyen Siyah & Parlak Şampiyonluk Altını) */
 html.light-mode body.theme-tournament {
-  --bg: #e1e7f2;
-  --bg-subtle: #d2dceb;
-  --navy: #142246;
-  --teal: #1d4ed8;
-  --orange: #ca8a04;
-  --text: #0b1326;
-  --muted: #3c4d6b;
-  --card-bg: linear-gradient(165deg, rgba(250, 252, 255, 0.94) 0%, rgba(232, 239, 250, 0.9) 100%);
-  --card-border: rgba(29, 78, 216, 0.24);
-  --card-border-hover: rgba(202, 138, 4, 0.65);
+  --bg: #dcdbd6;
+  --bg-subtle: #cecdc6;
+  --navy: #141311;
+  --teal: #181715;
+  --orange: #c99210;
+  --text: #121110;
+  --muted: #4b4943;
+  --card-bg: linear-gradient(165deg, rgba(252, 251, 248, 0.94) 0%, rgba(238, 236, 230, 0.92) 100%);
+  --card-border: rgba(20, 19, 17, 0.22);
+  --card-border-hover: rgba(201, 146, 16, 0.78);
 }
-html.light-mode body.theme-tournament .nav { background: rgba(225, 231, 242, 0.92); }
+html.light-mode body.theme-tournament .nav { background: rgba(220, 219, 214, 0.92); }
 html.light-mode body.theme-tournament::before {
+  height: 480px;
   background:
-    radial-gradient(ellipse 78% 58% at 50% -10%, rgba(37, 99, 235, 0.18), rgba(202, 138, 4, 0.08) 55%, transparent 82%);
+    linear-gradient(180deg, rgba(18, 17, 15, 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 76% 56% at 50% -10%, rgba(234, 179, 8, 0.26), rgba(255, 251, 235, 0.18) 46%, transparent 80%);
 }
 html.light-mode body.theme-tournament .bg-grid-parallax {
   background-image:
-    repeating-linear-gradient(135deg, transparent 0 36px, rgba(29, 78, 216, 0.08) 36px 38px, transparent 38px 74px),
-    repeating-linear-gradient(0deg, transparent 0 5px, rgba(15, 23, 42, 0.022) 5px 6px);
+    repeating-linear-gradient(135deg, transparent 0 36px, rgba(20, 19, 17, 0.065) 36px 37.5px, transparent 37.5px 74px),
+    repeating-linear-gradient(0deg, transparent 0 5px, rgba(20, 19, 17, 0.018) 5px 6px);
   background-size: auto;
 }
 html.light-mode body.theme-tournament .spotlight-card,
 html.light-mode body.theme-tournament .panel-box {
-  border-color: rgba(29, 78, 216, 0.28);
+  border-color: rgba(20, 19, 17, 0.22);
   box-shadow:
-    inset 3px 0 0 0 #1d4ed8,
-    0 10px 28px rgba(15, 23, 42, 0.09);
+    inset 3px 0 0 0 #181715,
+    0 12px 28px rgba(18, 17, 15, 0.1);
 }
 html.light-mode body.theme-tournament .spotlight-card::after,
 html.light-mode body.theme-tournament .panel-box::after {
   background:
-    linear-gradient(#ca8a04, #ca8a04) top right / 18px 2px no-repeat,
-    linear-gradient(#ca8a04, #ca8a04) top right / 2px 18px no-repeat,
-    linear-gradient(#ca8a04, #ca8a04) bottom right / 18px 2px no-repeat,
-    linear-gradient(#ca8a04, #ca8a04) bottom right / 2px 18px no-repeat;
+    linear-gradient(#c99210, #c99210) top right / 18px 2px no-repeat,
+    linear-gradient(#c99210, #c99210) top right / 2px 18px no-repeat,
+    linear-gradient(#c99210, #c99210) bottom right / 18px 2px no-repeat,
+    linear-gradient(#c99210, #c99210) bottom right / 2px 18px no-repeat;
 }
 html.light-mode body.theme-tournament .btn-3d.primary {
-  --btn-color: #1d4ed8;
-  --btn-shadow: #102a78;
-  --btn-border: #1e40af;
-  --btn-text: #ffffff;
+  --btn-color: #161513;
+  --btn-shadow: #000000;
+  --btn-border: #c99210;
+  --btn-text: #fde047;
 }
-html.light-mode body.theme-tournament .btn-3d.primary:hover .btn-top { background: #2563eb; }
+html.light-mode body.theme-tournament .btn-3d.primary:hover .btn-top {
+  background: #24221e;
+  color: #fef08a;
+}
 html.light-mode body.theme-tournament .btn-3d.secondary {
-  --btn-color: #f4f7fc;
-  --btn-shadow: #b7c6e0;
-  --btn-border: #ca8a04;
-  --btn-text: #142246;
+  --btn-color: #f6f5f1;
+  --btn-shadow: #bcb9ae;
+  --btn-border: #181715;
+  --btn-text: #161513;
 }
 html.light-mode body.theme-tournament .btn-3d.secondary:hover .btn-top {
   background: #ffffff;
-  border-color: #1d4ed8;
-  color: #1d4ed8;
+  border-color: #c99210;
+  color: #8f6506;
 }
-html.light-mode body.theme-tournament footer { background: #cfd9ea; }
+html.light-mode body.theme-tournament .nav nav .nav-pass,
+html.light-mode body.theme-tournament .footer-pass-link {
+  color: #161513;
+  border-color: rgba(20, 19, 17, 0.34);
+  background: rgba(201, 146, 16, 0.14);
+}
+html.light-mode body.theme-tournament .nav nav .nav-pass:hover,
+html.light-mode body.theme-tournament .footer-pass-link:hover {
+  background: #161513;
+  border-color: #c99210;
+  color: #fde047;
+}
+html.light-mode body.theme-tournament .nav nav .nav-cta {
+  color: #8f6506;
+  border-color: rgba(201, 146, 16, 0.55);
+  background: rgba(201, 146, 16, 0.12);
+}
+html.light-mode body.theme-tournament .nav nav .nav-cta:hover {
+  background: #161513;
+  border-color: #161513;
+  color: #fde047;
+}
+html.light-mode body.theme-tournament footer { background: #cac8c0; }
 html.light-mode body.pass-page.theme-tournament .btn-primary {
-  color: #ffffff;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 60%, #1e40af 100%);
-  box-shadow: 0 5px 0 #102a78, 0 10px 22px rgba(29, 78, 216, 0.24);
+  color: #fde047;
+  background: linear-gradient(135deg, #272521 0%, #161513 65%, #0c0b0a 100%);
+  box-shadow: 0 5px 0 #000000, 0 10px 22px rgba(18, 17, 15, 0.28);
 }
 html.light-mode body.pass-page.theme-tournament .lookup-input,
-html.light-mode body.pass-page.theme-tournament .btn-ghost { background: #f8faff; color: #0b1326; }
+html.light-mode body.pass-page.theme-tournament .btn-ghost { background: #faf9f5; color: #121110; }
 
 
 /* ==========================================================================
@@ -2292,7 +2319,8 @@ body.theme-tournament .arena-spotlights { display: block; }
   filter: blur(8px);
 }
 html.light-mode body.theme-tournament .arena-beam {
-  background: linear-gradient(180deg, rgba(37, 99, 235, 0.18) 0%, rgba(202, 138, 4, 0.08) 52%, transparent 86%);
+  background: linear-gradient(180deg, rgba(234, 179, 8, 0.36) 0%, rgba(255, 250, 224, 0.54) 34%, rgba(201, 146, 16, 0.16) 68%, transparent 94%);
+  filter: blur(6px);
 }
 .beam-left {
   left: -4%;
@@ -2483,7 +2511,72 @@ html.light-mode body.theme-halloween .fog-band-1 {
   100% { transform: translateX(6%); }
 }
 
-/* Turnuva Modu: Şampiyonluk Sahne Halkası */
+/* Turnuva Modu: Sade Espor Yayın Bandı (Obsidyen + Altın) & Şampiyonluk Sahne Halkası */
+.tournament-ticker {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 28px;
+  background: linear-gradient(90deg, #11100d 0%, #1e1a12 50%, #11100d 100%);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.48);
+  overflow: hidden;
+  z-index: 23;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f6d56e;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+body.theme-tournament .tournament-ticker:not([hidden]) { display: flex; }
+html.light-mode body.theme-tournament .tournament-ticker {
+  background: linear-gradient(90deg, #151412 0%, #22201b 50%, #151412 100%);
+  color: #f6d56e;
+  border-bottom: 2px solid #c99210;
+}
+.ticker-stage {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13px;
+  height: 100%;
+  background: #c99210;
+  color: #11100d;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  z-index: 2;
+}
+.ticker-stage-dot {
+  width: 6px;
+  height: 6px;
+  background: #11100d;
+  transform: rotate(45deg);
+}
+.ticker-track {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  white-space: nowrap;
+  padding-left: 28px;
+  animation: ticker-scroll 28s linear infinite;
+}
+.ticker-track span::after {
+  content: "◆";
+  margin-left: 36px;
+  color: #c99210;
+  opacity: 0.72;
+}
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+body.theme-tournament main { padding-top: 28px; }
+
 .tournament-stage-ring {
   display: none;
   position: absolute;
@@ -2496,7 +2589,7 @@ html.light-mode body.theme-halloween .fog-band-1 {
   animation: stage-ring-spin 34s linear infinite;
 }
 body.theme-tournament .tournament-stage-ring { display: block; }
-html.light-mode body.theme-tournament .tournament-stage-ring { color: #1d4ed8; }
+html.light-mode body.theme-tournament .tournament-stage-ring { color: #c99210; }
 @keyframes stage-ring-spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
@@ -2893,6 +2986,7 @@ html.light-mode .campus-step { background: rgba(255, 255, 255, 0.74); }
   .meadow-bloom,
   .halloween-moon,
   .fog-band,
+  .ticker-track,
   .tournament-stage-ring,
   body.theme-halloween .hero-stage-tool {
     animation: none;

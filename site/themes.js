@@ -47,7 +47,7 @@
     spring: '#cbe7f4',
     autumn: '#eed8c0',
     halloween: '#bfb3d9',
-    tournament: '#e1e7f2',
+    tournament: '#dcdbd6',
     finals: '#e6ecec',
     campus: '#cceae6'
   };
@@ -404,6 +404,25 @@
       }
     }
     lightsEl.hidden = false;
+  }
+
+  // C2) Turnuva Modu: Sade & Özelleştirilebilir Espor Yayın Bandı (data.js -> TOURNAMENT_TICKER)
+  const tickerEl = document.getElementById('tournament-ticker');
+  if (tickerEl && activeTheme === 'tournament') {
+    const fallbackItems = ['WORLDS', 'VCT CHAMPIONS', 'LEAGUE OF LEGENDS', 'VALORANT', 'TEAMFIGHT TACTICS', 'ESOGÜ E-SPOR'];
+    const items = (typeof TOURNAMENT_TICKER !== 'undefined' && Array.isArray(TOURNAMENT_TICKER) && TOURNAMENT_TICKER.length)
+      ? TOURNAMENT_TICKER
+      : fallbackItems;
+    const repeated = items.concat(items, items, items);
+    tickerEl.innerHTML = '';
+    const tag = el('div', { class: 'ticker-stage' }, [
+      el('span', { class: 'ticker-stage-dot' }),
+      document.createTextNode('STAGE')
+    ]);
+    const track = el('div', { class: 'ticker-track' }, repeated.map(txt => el('span', { text: String(txt) })));
+    tickerEl.appendChild(tag);
+    tickerEl.appendChild(track);
+    tickerEl.hidden = false;
   }
 
   // D) Zengin Tematik Canvas Atmosferi
@@ -1004,7 +1023,7 @@
           if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
           const a = light ? Math.min(0.72, p.alpha + 0.16) : p.alpha;
           const sparkTint = (light && activeTheme === 'tournament')
-            ? (p.tint === '251, 191, 36' ? '37, 99, 235' : '202, 138, 4')
+            ? (p.tint === '251, 191, 36' ? '202, 138, 4' : '24, 23, 21')
             : p.tint;
           const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.4);
           glow.addColorStop(0, `rgba(${sparkTint}, ${a.toFixed(2)})`);
