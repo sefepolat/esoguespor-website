@@ -15,7 +15,7 @@
 
   const VALID_THEMES = [
     'nov10', 'oct29', 'may19', 'apr23', 'aug30',
-    'winter', 'sakura', 'spring', 'campus', 'autumn', 'halloween',
+    'winter', 'sakura', 'spring', 'summer', 'campus', 'autumn', 'halloween',
     'finals', 'tournament', 'none'
   ];
 
@@ -28,6 +28,7 @@
     nov10: '#0a0a0d',
     sakura: '#110917',
     spring: '#071610',
+    summer: '#061824',
     autumn: '#120c08',
     halloween: '#0c0716',
     tournament: '#0c0a07',
@@ -45,6 +46,7 @@
     nov10: '#0a0a0d',
     sakura: '#f1d4e3',
     spring: '#cbe7f4',
+    summer: '#b8e8f5',
     autumn: '#eed8c0',
     halloween: '#e6dac6',
     tournament: '#dcdbd6',
@@ -112,6 +114,7 @@
     const d = now.getDate();
     if (m === 11 || (m === 0 && d <= 7)) return 'winter';          // 1 Aralık – 7 Ocak
     if ((m === 2 && d >= 21) || (m === 3 && d <= 15)) return 'sakura'; // 21 Mart – 15 Nisan
+    if ((m === 5 && d >= 21) || m === 6 || m === 7) return 'summer'; // 21 Haziran – 31 Ağustos (29-31 Ağu: 30 Ağustos ezer)
     if ((m === 8 && d >= 15) || (m === 9 && d <= 10)) return 'campus'; // 15 Eylül – 10 Ekim
     if ((m === 9 && d >= 24) || (m === 10 && d <= 2)) return 'halloween'; // 24 Ekim – 2 Kasım (28-30 Eki: 29 Ekim ezer)
     if ((m === 9 && d >= 11) || m === 10) return 'autumn';         // 11 Ekim – 30 Kasım (Cadılar Bayramı & 10 Kasım hariç)
@@ -176,12 +179,44 @@
   if (modeToggleBtn && activeTheme !== 'nov10') {
     modeToggleBtn.addEventListener('click', () => {
       const nextLight = !document.documentElement.classList.contains('light-mode');
-      document.documentElement.classList.toggle('light-mode', nextLight);
-      try {
-        localStorage.setItem(COLOR_MODE_KEY, nextLight ? 'light' : 'dark');
-      } catch (_) {}
-      syncModeToggleLabel();
-      syncMetaThemeColor();
+      const applyMode = () => {
+        document.documentElement.classList.toggle('light-mode', nextLight);
+        try {
+          localStorage.setItem(COLOR_MODE_KEY, nextLight ? 'light' : 'dark');
+        } catch (_) {}
+        syncModeToggleLabel();
+        syncMetaThemeColor();
+        window.dispatchEvent(new CustomEvent('esogu:colormodechange', { detail: { light: nextLight } }));
+      };
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (typeof document.startViewTransition === 'function' && !reduceMotion) {
+        const rect = modeToggleBtn.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const endRadius = Math.hypot(
+          Math.max(x, window.innerWidth - x),
+          Math.max(y, window.innerHeight - y)
+        );
+        const vt = document.startViewTransition(applyMode);
+        vt.ready.then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`
+              ]
+            },
+            {
+              duration: 540,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              pseudoElement: '::view-transition-new(root)'
+            }
+          );
+        }).catch(() => {});
+      } else {
+        applyMode();
+      }
     });
   }
 
@@ -206,7 +241,7 @@
     const seasonalLink = document.createElement('link');
     seasonalLink.id = 'seasonal-theme-css';
     seasonalLink.rel = 'stylesheet';
-    seasonalLink.href = '/themes.css?v=15';
+    seasonalLink.href = '/themes.css?v=16';
     document.head.appendChild(seasonalLink);
   }
 
@@ -280,7 +315,7 @@
 
   // C) Üst Menü Altı Kavisli Süsleme Şeridi (Ana Sayfa & Player Pass)
   const lightsEl = document.getElementById('season-lights');
-  if (lightsEl && (activeTheme === 'winter' || activeTheme === 'halloween' || isNational || activeTheme === 'sakura' || activeTheme === 'spring' || activeTheme === 'autumn')) {
+  if (lightsEl && (activeTheme === 'winter' || activeTheme === 'halloween' || isNational || activeTheme === 'sakura' || activeTheme === 'spring' || activeTheme === 'summer' || activeTheme === 'autumn')) {
     const swags = isPassPage ? 5 : 8;
     const step = 1200 / swags;
     let dPath = 'M0 1';
@@ -300,8 +335,9 @@
       isNational ? 'rgba(255, 255, 255, 0.32)'
         : activeTheme === 'sakura' ? 'rgba(249, 168, 212, 0.3)'
           : activeTheme === 'spring' ? 'rgba(74, 222, 128, 0.32)'
-            : activeTheme === 'autumn' ? 'rgba(245, 158, 11, 0.32)'
-              : 'rgba(205, 234, 255, 0.24)'
+            : activeTheme === 'summer' ? 'rgba(250, 204, 21, 0.38)'
+              : activeTheme === 'autumn' ? 'rgba(245, 158, 11, 0.32)'
+                : 'rgba(205, 234, 255, 0.24)'
     );
     wirePath.setAttribute('stroke-width', '1.2');
     wireSvg.appendChild(wirePath);
@@ -366,6 +402,32 @@
           elSvg.innerHTML = `<path fill="${col}" d="M12 3 C18 6, 19 14, 12 21 C5 14, 6 6, 12 3 Z"/><path d="M12 5 L12 19" stroke="rgba(220,252,231,0.55)" stroke-width="1.2" stroke-linecap="round"/>`;
         }
         lightsEl.appendChild(elSvg);
+      }
+    } else if (activeTheme === 'summer') {
+      const seaCount = isPassPage ? (isNarrow ? 8 : 13) : (isNarrow ? 10 : 18);
+      for (let i = 0; i < seaCount; i++) {
+        const swagPos = ((i + 0.5) / seaCount) * swags;
+        const frac = swagPos - Math.floor(swagPos);
+        const dropPx = 3 + Math.sin(frac * Math.PI) * 7;
+        const item = document.createElementNS(SVG_NS, 'svg');
+        item.setAttribute('viewBox', '0 0 24 24');
+        item.style.setProperty('--bulb-drop', `${dropPx.toFixed(1)}px`);
+        item.style.setProperty('--bulb-dur', `${(3.5 + (i % 4) * 0.48).toFixed(2)}s`);
+        item.style.setProperty('--bulb-delay', `${((i % 5) * 0.42).toFixed(2)}s`);
+        if (i % 2 === 0) {
+          // Deniz Yıldızı (Mercan & Güneş Sarısı)
+          item.setAttribute('class', 'season-seastar');
+          const fillCol = i % 4 === 0 ? '#fb923c' : '#facc15';
+          const rimCol = i % 4 === 0 ? '#fed7aa' : '#fef08a';
+          item.innerHTML = `<g transform="translate(12,12)"><path d="M0 -9.5 C2 -3.4, 3.3 -2.6, 9.2 -3.1 C4 0.8, 3.8 2.2, 5.8 8 C1.4 4.1, -1.4 4.1, -5.8 8 C-3.8 2.2, -4 0.8, -9.2 -3.1 C-3.3 -2.6, -2 -3.4, 0 -9.5 Z" fill="${fillCol}" stroke="${rimCol}" stroke-width="0.9" stroke-linejoin="round"/><circle r="1.5" fill="#fffbeb"/></g>`;
+        } else {
+          // Deniz Kabuğu (Tarak Kabuğu — İnci Sarısı & Turkuaz)
+          item.setAttribute('class', 'season-seashell');
+          const shellFill = i % 4 === 1 ? '#fde68a' : '#7dd3fc';
+          const shellStroke = i % 4 === 1 ? '#d97706' : '#0284c7';
+          item.innerHTML = `<g transform="translate(12,13)"><path d="M-8.5 1.5 C-9.2 -5.8, -4.2 -9.5, 0 -9.5 C4.2 -9.5, 9.2 -5.8, 8.5 1.5 L3.2 5.2 L-3.2 5.2 Z" fill="${shellFill}" stroke="${shellStroke}" stroke-width="1" stroke-linejoin="round"/><path d="M0 4.4 L-4.6 -6.5 M0 4.4 L0 -8 M0 4.4 L4.6 -6.5" stroke="${shellStroke}" stroke-width="0.85" stroke-linecap="round" opacity="0.7"/></g>`;
+        }
+        lightsEl.appendChild(item);
       }
     } else if (activeTheme === 'autumn') {
       const leafCount = isPassPage ? (isNarrow ? 8 : 13) : (isNarrow ? 10 : 18);
@@ -437,9 +499,10 @@
   }
 
   // D) Zengin Tematik Canvas Atmosferi
-  const canvasThemes = ['winter', 'sakura', 'spring', 'autumn', 'tournament', 'campus', 'halloween', 'oct29', 'may19', 'apr23', 'aug30'];
+  const canvasThemes = ['winter', 'sakura', 'spring', 'summer', 'autumn', 'tournament', 'campus', 'halloween', 'oct29', 'may19', 'apr23', 'aug30'];
   const canvas = document.getElementById('season-canvas');
   let spawnThemeBurst = null;
+  let spawnShootingStar = null;
   let windGust = 0;
 
   if (canvasThemes.includes(activeTheme) && canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -450,6 +513,11 @@
     const bats = [];
     const bees = [];
     const butterflies = [];
+    const yakamozGlints = [];
+    const waterRipples = [];
+    const nightStars = [];
+    const shootingStars = [];
+    let meteorCooldown = 45;
     const sparkles = [];
     const bursts = [];
 
@@ -653,6 +721,7 @@
       national: ['227, 10, 23', '255, 255, 255', '254, 202, 202', '248, 113, 113'],
       sakura: ['249, 168, 212', '244, 114, 182', '255, 241, 248', '253, 230, 138'],
       spring: ['74, 222, 128', '34, 197, 94', '250, 204, 21', '255, 255, 255'],
+      summer: ['250, 204, 21', '254, 240, 138', '56, 189, 248', '251, 146, 60'],
       autumn: ['251, 191, 36', '234, 88, 12', '220, 38, 38', '245, 158, 11'],
       halloween: ['244, 162, 97', '167, 139, 250', '139, 92, 246', '52, 211, 153']
     };
@@ -679,15 +748,16 @@
       }
     };
 
-    if (['winter', 'sakura', 'spring', 'autumn', 'halloween'].includes(activeTheme) || isNational) {
+    if (['winter', 'sakura', 'spring', 'summer', 'autumn', 'halloween'].includes(activeTheme) || isNational) {
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         let lastSpawn = 0;
         const cursorTints = isNational ? ['227, 10, 23', '255, 255, 255']
           : activeTheme === 'sakura' ? ['249, 168, 212', '255, 241, 248']
             : activeTheme === 'spring' ? ['74, 222, 128', '250, 204, 21']
-              : activeTheme === 'autumn' ? ['251, 191, 36', '234, 88, 12']
-                : activeTheme === 'halloween' ? ['244, 162, 97', '167, 139, 250']
-                  : ['210, 240, 255', '244, 162, 97'];
+              : activeTheme === 'summer' ? ['250, 204, 21', '56, 189, 248']
+                : activeTheme === 'autumn' ? ['251, 191, 36', '234, 88, 12']
+                  : activeTheme === 'halloween' ? ['244, 162, 97', '167, 139, 250']
+                    : ['210, 240, 255', '244, 162, 97'];
         window.addEventListener('mousemove', e => {
           const now = performance.now();
           if (now - lastSpawn < 38) return;
@@ -804,6 +874,75 @@
           alpha: 0.62 + Math.random() * 0.2
         });
       }
+    } else if (activeTheme === 'summer') {
+      // Küçük parıldayan sarı güneş ışığı noktaları
+      const dotCount = Math.round((isMobile ? 38 : 62) * densityScale);
+      const tints = ['250, 204, 21', '254, 240, 138', '253, 224, 71', '245, 158, 11'];
+      for (let i = 0; i < dotCount; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.15 + Math.random() * 1.65,
+          speedY: -(0.16 + Math.random() * 0.34),
+          drift: 0.22 + Math.random() * 0.34,
+          phase: Math.random() * Math.PI * 2,
+          twinkle: Math.random() * Math.PI * 2,
+          twinkleSpeed: 0.024 + Math.random() * 0.032,
+          alpha: 0.34 + Math.random() * 0.42,
+          tint: tints[i % tints.length]
+        });
+      }
+      // Deniz bölgesinde yumuşak su yüzeyi parıltıları
+      const glintCount = Math.round((isMobile ? 14 : 24) * densityScale);
+      for (let i = 0; i < glintCount; i++) {
+        yakamozGlints.push({
+          x: Math.random() * width,
+          y: height * (0.08 + Math.random() * 0.48),
+          w: 14 + Math.random() * 32,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.018 + Math.random() * 0.026,
+          driftX: (Math.random() - 0.5) * 0.16,
+          alpha: 0.16 + Math.random() * 0.28
+        });
+      }
+      // Perseid Yıldız Yağmuru için üst gece gökyüzü yıldızları & kayan yıldız üreteci
+      const starCount = Math.round((isMobile ? 20 : 38) * densityScale);
+      for (let i = 0; i < starCount; i++) {
+        nightStars.push({
+          x: Math.random() * width,
+          y: 28 + Math.random() * (height * 0.44),
+          r: 0.7 + Math.random() * 1.15,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.02 + Math.random() * 0.035,
+          alpha: 0.35 + Math.random() * 0.55
+        });
+      }
+      spawnShootingStar = () => {
+        const startX = width * (0.18 + Math.random() * 0.78);
+        const startY = 24 + Math.random() * (height * 0.24);
+        const speed = 9.5 + Math.random() * 5.5;
+        const angle = Math.PI * (0.68 + Math.random() * 0.14); // Sağ üstten sol alta zarif açı
+        shootingStars.push({
+          x: startX,
+          y: startY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          len: 75 + Math.random() * 65,
+          life: 1,
+          decay: 0.017 + Math.random() * 0.01
+        });
+      };
+      // Tıklamada su yüzeyinde yayılan ince dalga halkaları
+      document.addEventListener('pointerdown', e => {
+        if (waterRipples.length > 10) waterRipples.shift();
+        waterRipples.push({
+          x: e.clientX,
+          y: e.clientY,
+          r: 8,
+          maxR: 62 + Math.random() * 26,
+          life: 1
+        });
+      }, { passive: true });
     } else if (activeTheme === 'sakura' || activeTheme === 'autumn') {
       const leafCount = Math.round((isMobile ? 36 : 62) * densityScale);
       const tints = activeTheme === 'sakura'
@@ -1026,6 +1165,135 @@
           else drawMapleLeaf(p.size);
           ctx.restore();
         }
+      } else if (activeTheme === 'summer') {
+        const isSunset = light && document.body.classList.contains('summer-sunset');
+        const isMeteor = !light && document.body.classList.contains('summer-meteor');
+
+        // 0) Koyu Mod + Yıldız Yağmuru: Üst gökyüzünde göz kırpan yıldızlar & kayan yıldızlar
+        if (isMeteor) {
+          for (const st of nightStars) {
+            st.phase += st.speed;
+            const tw = 0.45 + 0.55 * Math.sin(st.phase);
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(254, 249, 195, ${(st.alpha * tw).toFixed(2)})`;
+            ctx.fill();
+          }
+          meteorCooldown--;
+          if (meteorCooldown <= 0 && shootingStars.length < 3 && spawnShootingStar) {
+            spawnShootingStar();
+            meteorCooldown = 70 + Math.floor(Math.random() * 95);
+          }
+        }
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const m = shootingStars[i];
+          m.x += m.vx;
+          m.y += m.vy;
+          m.life -= m.decay;
+          if (m.life <= 0 || m.x < -120 || m.y > height + 80) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+          const mag = Math.hypot(m.vx, m.vy) || 1;
+          const tailX = m.x - (m.vx / mag) * m.len * m.life;
+          const tailY = m.y - (m.vy / mag) * m.len * m.life;
+          const trail = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+          trail.addColorStop(0, `rgba(255, 255, 255, ${(m.life * 0.95).toFixed(2)})`);
+          trail.addColorStop(0.28, `rgba(254, 240, 138, ${(m.life * 0.65).toFixed(2)})`);
+          trail.addColorStop(1, 'rgba(125, 211, 252, 0)');
+          ctx.strokeStyle = trail;
+          ctx.lineWidth = 1.9;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, 1.9, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, m.life * 1.1).toFixed(2)})`;
+          ctx.fill();
+        }
+
+        // 1) Deniz yüzeyinde yatay yakamoz parıltıları
+        for (const g of yakamozGlints) {
+          g.phase += g.speed;
+          g.x += g.driftX;
+          if (g.x > width + 40) g.x = -40;
+          if (g.x < -40) g.x = width + 40;
+          const shimmer = Math.max(0, Math.sin(g.phase));
+          if (shimmer < 0.08) continue;
+          const ga = g.alpha * shimmer * (light ? 1.15 : 0.92);
+          const halfW = (g.w * (0.6 + shimmer * 0.55)) / 2;
+          const glintRgb = isSunset
+            ? '253, 186, 116'
+            : (light ? '255, 255, 255' : '186, 230, 253');
+          const grad = ctx.createLinearGradient(g.x - halfW, g.y, g.x + halfW, g.y);
+          grad.addColorStop(0, `rgba(${glintRgb}, 0)`);
+          grad.addColorStop(0.5, `rgba(${glintRgb}, ${Math.min(0.82, ga).toFixed(2)})`);
+          grad.addColorStop(1, `rgba(${glintRgb}, 0)`);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = light ? 2.1 : 1.7;
+          ctx.beginPath();
+          ctx.moveTo(g.x - halfW, g.y);
+          ctx.lineTo(g.x + halfW, g.y);
+          ctx.stroke();
+        }
+
+        // 2) Tıklamayla açılan perspektif su dalgası halkaları
+        for (let i = waterRipples.length - 1; i >= 0; i--) {
+          const rp = waterRipples[i];
+          rp.r += 1.65;
+          rp.life = Math.max(0, 1 - rp.r / rp.maxR);
+          if (rp.life <= 0) { waterRipples.splice(i, 1); continue; }
+          const ringRgb = isSunset
+            ? '253, 186, 116'
+            : (light ? '255, 255, 255' : '125, 211, 252');
+          ctx.save();
+          ctx.strokeStyle = `rgba(${ringRgb}, ${(rp.life * 0.52).toFixed(2)})`;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.36, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          if (rp.r > 18) {
+            ctx.strokeStyle = `rgba(${ringRgb}, ${(rp.life * 0.28).toFixed(2)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.ellipse(rp.x, rp.y, rp.r * 0.64, rp.r * 0.23, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // 3) Küçük sarı ışık noktaları
+        for (const p of particles) {
+          p.y += p.speedY;
+          p.phase += 0.016;
+          p.twinkle += p.twinkleSpeed;
+          p.x += Math.sin(p.phase) * p.drift;
+          if (p.y < -12) { p.y = height + 12; p.x = Math.random() * width; }
+          if (p.x > width + 12) p.x = -12;
+          if (p.x < -12) p.x = width + 12;
+
+          const pulse = 0.55 + 0.45 * Math.sin(p.twinkle);
+          const a = Math.min(0.96, (light ? p.alpha + 0.2 : p.alpha) * pulse);
+          const haloRgb = isSunset ? '251, 146, 60' : (light ? '234, 179, 8' : p.tint);
+          const haloR = p.r * (light ? 3.1 : 3.4);
+          const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, haloR);
+          glow.addColorStop(0, `rgba(${haloRgb}, ${(a * 0.72).toFixed(2)})`);
+          glow.addColorStop(1, `rgba(${haloRgb}, 0)`);
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = light
+            ? `rgba(245, 158, 11, ${Math.min(1, a + 0.18).toFixed(2)})`
+            : `rgba(254, 249, 195, ${Math.min(1, a + 0.16).toFixed(2)})`;
+          ctx.fill();
+        }
       } else {
         for (const p of particles) {
           p.y += p.speedY;
@@ -1128,7 +1396,7 @@
   }
 
   // E) Tıklama Kutlama Sürprizi (Easter Egg)
-  if (['winter', 'sakura', 'spring', 'autumn', 'halloween'].includes(activeTheme) || isNational) {
+  if (['winter', 'sakura', 'spring', 'summer', 'autumn', 'halloween'].includes(activeTheme) || isNational) {
     const wishSets = {
       winter: [
         `ESOGÜ E-Spor'dan Mutlu Yıllar ${targetYear}! ❄`,
@@ -1141,6 +1409,7 @@
       aug30: ['30 Ağustos Zafer Bayramımız Kutlu Olsun! 🇹🇷'],
       sakura: ['Bahar kampüse geldi! İyi oyunlar! 🌸', 'Yeni sezonda bol zaferler! 🌸'],
       spring: ['Eskişehir\'e bahar geldi! İyi oyunlar! 🌿', 'Kampüste bahar havası! Bol zaferler! 🌼'],
+      summer: ['ESOGÜ E-Spor\'dan iyi tatiller ve bol zaferli bir yaz! ☀️', 'Yaz sezonunda da lobideyiz! İyi oyunlar! 🏖️'],
       autumn: ['Eskişehir\'e sonbahar geldi! İyi oyunlar! 🍁', 'Güz döneminde kampüste buluşalım! 🍁'],
       halloween: ['Mutlu Cadılar Bayramı! 🎃', 'Karanlıkta bile iyi oyunlar! 👻']
     };
@@ -1152,8 +1421,9 @@
         : isNational ? '.hero-emblem-tr'
           : activeTheme === 'sakura' ? '.hero-emblem-sakura'
             : activeTheme === 'spring' ? '.hero-emblem-spring'
-              : activeTheme === 'autumn' ? '.hero-emblem-autumn'
-                : '.hero-emblem-halloween'
+              : activeTheme === 'summer' ? '.hero-emblem-summer'
+                : activeTheme === 'autumn' ? '.hero-emblem-autumn'
+                  : '.hero-emblem-halloween'
     );
 
     const triggerSurprise = e => {
@@ -1176,6 +1446,21 @@
     if (heroWrap) heroWrap.addEventListener('click', triggerSurprise);
     if (badgeEl) badgeEl.addEventListener('click', triggerSurprise);
     if (countdownEl && activeTheme === 'winter') countdownEl.addEventListener('click', triggerSurprise);
+
+    const footerBeachBall = document.getElementById('footer-beach-ball');
+    if (footerBeachBall && activeTheme === 'summer') {
+      footerBeachBall.addEventListener('click', e => {
+        const rect = footerBeachBall.getBoundingClientRect();
+        const x = e.clientX || (rect.left + rect.width * 0.65);
+        const y = e.clientY || (rect.top + rect.height * 0.5);
+        footerBeachBall.classList.remove('is-bouncing');
+        void footerBeachBall.offsetWidth;
+        footerBeachBall.classList.add('is-bouncing');
+        if (spawnThemeBurst) spawnThemeBurst(x, y);
+        showThemeToast(wishes[wishIdx % wishes.length]);
+        wishIdx++;
+      });
+    }
   }
 
   // F) Kutusuz, Her Temaya Özgü Yerleşimli İnteraktif Özellikler (Ana Sayfa)
@@ -1385,5 +1670,57 @@
         if (spawnThemeBurst) spawnThemeBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight - 60);
       });
     }
+  } else if (stageToolEl && activeTheme === 'summer') {
+    // Yaz Temasına Özgü Ayırt Edici Araç:
+    // Açık Modda: Öğle Güneşi ↔ Gün Batımı | Koyu Modda: Yaz Gecesi ↔ Yıldız Yağmuru
+    stageToolEl.innerHTML = `
+      <button type="button" class="dock-btn is-noon-active" id="summer-primary-btn" aria-pressed="true"></button>
+      <button type="button" class="dock-btn" id="summer-alt-btn" aria-pressed="false"></button>`;
+    stageToolEl.hidden = false;
+
+    const primaryBtn = document.getElementById('summer-primary-btn');
+    const altBtn = document.getElementById('summer-alt-btn');
+    let isAltActive = false;
+
+    const syncSummerDock = () => {
+      const light = isLightMode();
+      primaryBtn.textContent = light ? '☀️ Öğle Güneşi' : '🌙 Yaz Gecesi';
+      altBtn.textContent = light ? '🌅 Gün Batımı' : '🌠 Yıldız Yağmuru';
+
+      document.body.classList.toggle('summer-sunset', light && isAltActive);
+      document.body.classList.toggle('summer-meteor', !light && isAltActive);
+
+      primaryBtn.classList.toggle('is-noon-active', !isAltActive);
+      primaryBtn.setAttribute('aria-pressed', String(!isAltActive));
+
+      altBtn.classList.toggle('is-sunset-active', light && isAltActive);
+      altBtn.classList.toggle('is-meteor-active', !light && isAltActive);
+      altBtn.setAttribute('aria-pressed', String(isAltActive));
+    };
+
+    syncSummerDock();
+    window.addEventListener('esogu:colormodechange', () => {
+      isAltActive = false;
+      syncSummerDock();
+    });
+
+    const setAltMode = nextAlt => {
+      if (isAltActive === nextAlt) return;
+      isAltActive = nextAlt;
+      syncSummerDock();
+      const light = isLightMode();
+      if (!light && isAltActive && typeof spawnShootingStar === 'function') {
+        spawnShootingStar();
+        setTimeout(() => { if (isAltActive && !isLightMode()) spawnShootingStar(); }, 480);
+      }
+      if (light) {
+        showThemeToast(isAltActive ? 'Ege sahilinde gün batımı başladı 🌅' : 'Güneş yeniden tepede ☀️');
+      } else {
+        showThemeToast(isAltActive ? 'Perseid yıldız yağmuru başladı 🌠' : 'Sakin yaz gecesi ve ay ışığı 🌙');
+      }
+    };
+
+    primaryBtn.addEventListener('click', () => setAltMode(false));
+    altBtn.addEventListener('click', () => setAltMode(true));
   }
 })();

@@ -22,6 +22,7 @@ body.theme-winter .santa-hat,
 body.theme-national .hero-emblem-tr,
 body.theme-sakura .hero-emblem-sakura,
 body.theme-spring .hero-emblem-spring,
+body.theme-summer .hero-emblem-summer,
 body.theme-autumn .hero-emblem-autumn,
 body.theme-halloween .hero-emblem-halloween {
   display: block;
@@ -53,6 +54,17 @@ body.theme-halloween .hero-emblem-halloween {
   transform-origin: 50% 47%;
   animation: wreath-breathe 5.5s ease-in-out infinite alternate;
 }
+.hero-emblem-summer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 74.5% 16%;
+  animation: beachball-float 4.6s ease-in-out infinite alternate;
+}
+@keyframes beachball-float {
+  0% { transform: translateY(0) rotate(-3deg); }
+  100% { transform: translateY(-4px) rotate(4deg); }
+}
 @keyframes wreath-breathe {
   0% { transform: rotate(-0.7deg) scale(1); }
   100% { transform: rotate(0.7deg) scale(1.012); }
@@ -80,7 +92,8 @@ body.theme-halloween .hero-emblem-halloween {
   animation: santa-bounce 0.55s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
 .hero-emblem-sakura.bounce,
-.hero-emblem-spring.bounce {
+.hero-emblem-spring.bounce,
+.hero-emblem-summer.bounce {
   animation: wreath-bounce 0.55s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
 @keyframes wreath-bounce {
@@ -99,6 +112,7 @@ body.theme-winter .hero-logo-wrap,
 body.theme-national .hero-logo-wrap,
 body.theme-sakura .hero-logo-wrap,
 body.theme-spring .hero-logo-wrap,
+body.theme-summer .hero-logo-wrap,
 body.theme-autumn .hero-logo-wrap,
 body.theme-halloween .hero-logo-wrap {
   cursor: pointer;
@@ -343,6 +357,100 @@ body.theme-spring .tile {
 }
 body.theme-spring footer { background: #040b08; }
 
+/* 3c) Yaz (Kutusuz Ege Gecesi — Derin Gece Denizi → Ay Işıklı Kıyı → Sıcak Gece Kumsalı) */
+body.theme-summer {
+  --bg: #04192b;
+  --bg-subtle: #082942;
+  --navy: #0c3b59;
+  --teal: #38bdf8;
+  --orange: #facc15;
+  --card-bg: linear-gradient(160deg, rgba(8, 56, 88, 0.56) 0%, rgba(5, 22, 36, 0.92) 100%);
+  --card-border: rgba(56, 189, 248, 0.34);
+  --card-border-hover: rgba(250, 204, 21, 0.74);
+  background: linear-gradient(
+    180deg,
+    #031426 0%,
+    #062c4c 26%,
+    #093c5e 48%,
+    #12374d 62%,
+    #222933 74%,
+    #2f2924 88%,
+    #1c1917 100%
+  );
+  background-attachment: fixed;
+}
+body.theme-summer .nav { background: rgba(4, 24, 42, 0.84); }
+body.theme-summer .scroll-progress-bar {
+  background: linear-gradient(90deg, #0ea5e9, #2dd4bf, #facc15);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
+}
+body.theme-summer .bg-grid-parallax {
+  background-image:
+    radial-gradient(ellipse 68% 42% at 24% 34%, rgba(56, 189, 248, 0.12), transparent 72%),
+    radial-gradient(ellipse 60% 34% at 76% 52%, rgba(45, 212, 191, 0.09), transparent 72%);
+  background-size: 100% 100%;
+}
+body.theme-summer .spotlight-card,
+body.theme-summer .panel-box {
+  backdrop-filter: blur(10px);
+}
+body.theme-summer .spotlight-card::before {
+  background: radial-gradient(420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(250, 204, 21, 0.16), transparent 55%);
+}
+body.theme-summer .btn-3d.primary {
+  --btn-color: #facc15;
+  --btn-shadow: #a16207;
+  --btn-border: #ca8a04;
+  --btn-text: #041522;
+}
+body.theme-summer .btn-3d.primary:hover .btn-top {
+  background: #fde047;
+}
+body.theme-summer .btn-3d.secondary {
+  --btn-color: #092c44;
+  --btn-shadow: #04121d;
+  --btn-border: rgba(56, 189, 248, 0.52);
+  --btn-text: #e0f2fe;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.36);
+}
+body.theme-summer .btn-3d.secondary:hover .btn-top {
+  background: #0f3f5e;
+  border-color: #facc15;
+}
+body.theme-summer .nav nav .nav-pass,
+body.theme-summer .footer-pass-link {
+  border-color: rgba(250, 204, 21, 0.44);
+  background: rgba(250, 204, 21, 0.11);
+}
+body.theme-summer .tile {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(250, 204, 21, 0.34);
+}
+body.theme-summer footer { background: #1c1917; }
+
+/* Yaz Gecesi Yıldız Yağmuru Modu (Koyu — Perseid Ağustos Gecesi, Berrak Yıldızlı Deniz & Ay Işıklı Kıyı) */
+body.theme-summer.summer-meteor {
+  --card-bg: linear-gradient(160deg, rgba(14, 38, 76, 0.56) 0%, rgba(5, 16, 32, 0.93) 100%);
+  --card-border: rgba(125, 211, 252, 0.36);
+  --card-border-hover: rgba(254, 240, 138, 0.78);
+  background: linear-gradient(
+    180deg,
+    #020c1b 0%,
+    #052140 26%,
+    #083458 48%,
+    #113046 62%,
+    #1f242e 74%,
+    #2a2521 88%,
+    #1c1917 100%
+  );
+  background-attachment: fixed;
+}
+body.theme-summer.summer-meteor .nav { background: rgba(3, 15, 32, 0.86); }
+body.theme-summer.summer-meteor .scroll-progress-bar {
+  background: linear-gradient(90deg, #38bdf8, #818cf8, #fef08a);
+  box-shadow: 0 0 14px rgba(129, 140, 248, 0.65);
+}
+
 /* 4) Cadılar Bayramı: Gece Moru + Balkabağı Turuncusu */
 body.theme-halloween {
   --bg: #0c0716;
@@ -512,6 +620,19 @@ body.theme-nov10 .bg-grid-parallax {
   background-size: auto;
 }
 
+/* Tüm koyu temalarda Player Pass & Katıl butonlarının hover okunurluğu garantisi */
+html:not(.light-mode) body.has-season:not(.theme-national) .nav nav .nav-pass:hover,
+html:not(.light-mode) body.has-season:not(.theme-national) .footer-pass-link:hover {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #090c19;
+}
+html:not(.light-mode) body.has-season:not(.theme-national) .nav nav .nav-cta:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #090c19;
+}
+
 /* Mobil menü arka planı aktif tema ile uyumlu */
 @media (max-width: 860px) {
   body.has-season .nav nav {
@@ -570,6 +691,12 @@ body.theme-spring::before {
     radial-gradient(ellipse 65% 58% at 88% -8%, rgba(253, 224, 71, 0.22), rgba(74, 222, 128, 0.12) 48%, transparent 78%),
     radial-gradient(ellipse 60% 45% at 22% 0%, rgba(56, 189, 248, 0.1), transparent 72%);
 }
+body.theme-summer::before {
+  height: 520px;
+  background:
+    radial-gradient(ellipse 62% 56% at 88% -6%, rgba(250, 204, 21, 0.26), rgba(245, 158, 11, 0.1) 46%, transparent 76%),
+    radial-gradient(ellipse 68% 48% at 20% -4%, rgba(56, 189, 248, 0.16), transparent 74%);
+}
 body.theme-autumn::before {
   background: radial-gradient(ellipse 70% 55% at 50% -10%, rgba(234, 88, 12, 0.17), rgba(245, 158, 11, 0.06) 55%, transparent 80%);
 }
@@ -605,6 +732,7 @@ body.theme-winter .spotlight-card::after,
 body.theme-national .spotlight-card::after,
 body.theme-sakura .spotlight-card::after,
 body.theme-spring .spotlight-card::after,
+body.theme-summer .spotlight-card::after,
 body.theme-autumn .spotlight-card::after,
 body.theme-halloween .spotlight-card::after,
 body.theme-tournament .spotlight-card::after,
@@ -612,6 +740,7 @@ body.theme-winter .panel-box::after,
 body.theme-national .panel-box::after,
 body.theme-sakura .panel-box::after,
 body.theme-spring .panel-box::after,
+body.theme-summer .panel-box::after,
 body.theme-autumn .panel-box::after,
 body.theme-halloween .panel-box::after,
 body.theme-tournament .panel-box::after {
@@ -676,6 +805,19 @@ body.theme-spring .spotlight-card::after,
 body.theme-spring .panel-box::after {
   background: linear-gradient(90deg, transparent 4%, rgba(74, 222, 128, 0.85) 24%, rgba(254, 240, 138, 0.96) 50%, rgba(74, 222, 128, 0.85) 76%, transparent 96%);
   box-shadow: 0 0 14px rgba(74, 222, 128, 0.5);
+}
+body.theme-summer .spotlight-card,
+body.theme-summer .panel-box {
+  border-radius: 20px;
+  border-color: rgba(56, 189, 248, 0.34);
+  box-shadow:
+    inset 0 2px 0 0 rgba(254, 240, 138, 0.5),
+    inset 0 24px 36px -18px rgba(56, 189, 248, 0.32);
+}
+body.theme-summer .spotlight-card::after,
+body.theme-summer .panel-box::after {
+  background: linear-gradient(90deg, transparent 4%, rgba(56, 189, 248, 0.85) 22%, rgba(250, 204, 21, 0.98) 50%, rgba(56, 189, 248, 0.85) 78%, transparent 96%);
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.52);
 }
 body.theme-autumn .spotlight-card,
 body.theme-autumn .panel-box {
@@ -767,6 +909,7 @@ body.theme-national .pass-topbar::after {
   background: linear-gradient(90deg, transparent, #E30A17 22%, #ffffff 50%, #E30A17 78%, transparent);
   pointer-events: none;
   z-index: 24;
+  transition: opacity 0.26s ease, transform 0.26s ease;
 }
 
 .season-lights {
@@ -781,6 +924,7 @@ body.theme-national .pass-topbar::after {
   pointer-events: none;
   overflow: visible;
   padding: 0 12px;
+  transition: opacity 0.26s ease, transform 0.26s ease;
 }
 .season-lights-wire {
   position: absolute;
@@ -1159,6 +1303,35 @@ body.pass-page.theme-spring .btn-ghost:hover {
   background: rgba(22, 92, 62, 0.45);
 }
 
+body.pass-page.theme-summer .topbar-tag {
+  border-color: rgba(250, 204, 21, 0.45);
+  background: rgba(250, 204, 21, 0.14);
+}
+body.pass-page.theme-summer .btn-primary {
+  color: #061824;
+  background: linear-gradient(135deg, #fef08a 0%, #facc15 58%, #eab308 100%);
+  box-shadow: 0 5px 0 #a16207, 0 12px 26px rgba(250, 204, 21, 0.3);
+}
+body.pass-page.theme-summer .btn-primary:active {
+  box-shadow: 0 2px 0 #a16207, 0 6px 14px rgba(250, 204, 21, 0.22);
+}
+body.pass-page.theme-summer .lookup-input {
+  border-color: rgba(56, 189, 248, 0.36);
+  background: rgba(6, 24, 36, 0.86);
+}
+body.pass-page.theme-summer .lookup-input:focus {
+  border-color: #facc15;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.24);
+}
+body.pass-page.theme-summer .btn-ghost {
+  border-color: rgba(56, 189, 248, 0.32);
+  background: rgba(11, 35, 52, 0.86);
+}
+body.pass-page.theme-summer .btn-ghost:hover {
+  border-color: #facc15;
+  background: rgba(14, 82, 118, 0.48);
+}
+
 body.pass-page.theme-autumn .topbar-tag {
   border-color: rgba(245, 158, 11, 0.42);
   background: rgba(224, 109, 44, 0.15);
@@ -1260,6 +1433,7 @@ body.pass-page.theme-tournament .btn-ghost {
   .hero-emblem-tr,
   .hero-emblem-sakura,
   .hero-emblem-spring,
+  .hero-emblem-summer,
   .hero-emblem-autumn {
     animation: none;
   }
@@ -1481,6 +1655,145 @@ html.light-mode body.theme-spring .hub-btn--primary {
   color: #ffffff;
 }
 
+/* 3c) Yaz (Açık: Kuş Bakışı Doğal Ege Sahili — Derin Turkuaz Deniz → Sığ Köpüklü Su → Altın Kumsal) */
+html.light-mode body.theme-summer {
+  --bg: #4bc2dc;
+  --bg-subtle: #8adbe5;
+  --navy: #073352;
+  --teal: #074770;
+  --orange: #c25e04;
+  --text: #061b2c;
+  --muted: #103550;
+  --card-bg: linear-gradient(160deg, rgba(255, 253, 247, 0.92) 0%, rgba(249, 242, 224, 0.9) 100%);
+  --card-border: rgba(3, 105, 161, 0.3);
+  --card-border-hover: rgba(217, 119, 6, 0.72);
+  background: linear-gradient(
+    180deg,
+    #2ba3ca 0%,
+    #4cc3dd 24%,
+    #82dce6 46%,
+    #c6f0ec 60%,
+    #ebdcb6 71%,
+    #f1d99e 84%,
+    #e2c27c 100%
+  );
+  background-attachment: fixed;
+}
+html.light-mode body.theme-summer .nav { background: rgba(60, 178, 210, 0.76); }
+html.light-mode body.theme-summer .nav .brand,
+html.light-mode body.theme-summer .nav nav a:not(.nav-cta):not(.nav-pass) {
+  color: #051c2e;
+}
+html.light-mode body.theme-summer::before {
+  height: 460px;
+  background:
+    radial-gradient(ellipse 62% 58% at 88% -6%, rgba(254, 240, 138, 0.52), rgba(250, 204, 21, 0.2) 44%, transparent 78%),
+    radial-gradient(ellipse 72% 48% at 22% 8%, rgba(255, 255, 255, 0.22), transparent 72%);
+}
+html.light-mode body.theme-summer .bg-grid-parallax {
+  background-image:
+    radial-gradient(ellipse 75% 40% at 30% 24%, rgba(255, 255, 255, 0.16), transparent 72%),
+    radial-gradient(ellipse 65% 36% at 75% 42%, rgba(254, 249, 195, 0.18), transparent 72%);
+  background-size: 100% 100%;
+}
+html.light-mode body.theme-summer.summer-sunset {
+  --teal: #b45309;
+  --orange: #ea580c;
+  --card-bg: linear-gradient(160deg, rgba(255, 249, 240, 0.92) 0%, rgba(252, 232, 210, 0.9) 100%);
+  --card-border: rgba(234, 88, 12, 0.32);
+  --card-border-hover: rgba(190, 24, 93, 0.56);
+  background: linear-gradient(
+    180deg,
+    #356990 0%,
+    #787a98 25%,
+    #cf9080 48%,
+    #f0be92 66%,
+    #f1cfa0 82%,
+    #dfb27b 100%
+  );
+  background-attachment: fixed;
+}
+html.light-mode body.theme-summer.summer-sunset .nav { background: rgba(246, 206, 174, 0.84); }
+html.light-mode body.theme-summer.summer-sunset footer { background: #d9ae78; }
+html.light-mode body.theme-summer .btn-3d.primary {
+  --btn-color: #facc15;
+  --btn-shadow: #a16207;
+  --btn-border: #ca8a04;
+  --btn-text: #0c2233;
+}
+html.light-mode body.theme-summer .btn-3d.primary:hover .btn-top { background: #fde047; }
+html.light-mode body.theme-summer .btn-3d.secondary {
+  --btn-color: #fffdf5;
+  --btn-shadow: #cbb17a;
+  --btn-border: #0284c7;
+  --btn-text: #0c4a6e;
+  box-shadow: 0 4px 14px rgba(12, 74, 110, 0.12);
+}
+html.light-mode body.theme-summer .btn-3d.secondary:hover .btn-top {
+  background: #fef9c3;
+  border-color: #d97706;
+  color: #92400e;
+}
+html.light-mode body.theme-summer .nav nav .nav-pass,
+html.light-mode body.theme-summer .footer-pass-link {
+  color: #074770;
+  border-color: rgba(7, 71, 112, 0.36);
+  background: rgba(255, 253, 244, 0.8);
+}
+html.light-mode body.theme-summer .nav nav .nav-pass:hover,
+html.light-mode body.theme-summer .footer-pass-link:hover {
+  background: #0369a1;
+  border-color: #0369a1;
+  color: #ffffff;
+}
+html.light-mode body.theme-summer .nav nav .nav-cta {
+  color: #78350f;
+  border-color: rgba(180, 83, 9, 0.48);
+  background: rgba(254, 240, 138, 0.88);
+}
+html.light-mode body.theme-summer .nav nav .nav-cta:hover {
+  background: #b45309;
+  border-color: #b45309;
+  color: #ffffff;
+}
+html.light-mode body.theme-summer .spotlight-card,
+html.light-mode body.theme-summer .panel-box {
+  border-color: rgba(2, 132, 199, 0.3);
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.9),
+    0 12px 28px rgba(12, 74, 110, 0.11);
+}
+html.light-mode body.theme-summer .spotlight-card::after,
+html.light-mode body.theme-summer .panel-box::after {
+  background: linear-gradient(90deg, transparent 4%, rgba(2, 132, 199, 0.78) 22%, rgba(234, 179, 8, 0.96) 50%, rgba(2, 132, 199, 0.78) 78%, transparent 96%);
+  box-shadow: none;
+}
+html.light-mode body.theme-summer footer { background: #dfc07c; }
+html.light-mode body.pass-page.theme-summer .topbar-tag {
+  color: #92400e;
+  background: rgba(250, 204, 21, 0.34);
+  border-color: rgba(217, 119, 6, 0.45);
+}
+html.light-mode body.pass-page.theme-summer .btn-primary {
+  color: #0c2233;
+  background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%);
+  box-shadow: 0 5px 0 #a16207, 0 10px 22px rgba(217, 119, 6, 0.24);
+}
+html.light-mode body.pass-page.theme-summer .lookup-input {
+  background: #fffdf6;
+  color: #0c2233;
+  border-color: rgba(2, 132, 199, 0.34);
+}
+html.light-mode body.pass-page.theme-summer .btn-ghost {
+  background: #fffaf0;
+  color: #0c2233;
+  border-color: rgba(2, 132, 199, 0.3);
+}
+html.light-mode body.theme-summer .hub-btn--primary {
+  background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+  color: #0c2233;
+}
+
 /* 4) Sakura / Kiraz Çiçeği (Açık: Tok Kiraz Çiçeği & Gül Kurusu) */
 html.light-mode body.theme-sakura {
   --bg: #f1d4e3;
@@ -1644,6 +1957,11 @@ html.light-mode body.theme-halloween .footer-pass-link:hover {
   border-color: #4c1d95;
   color: #ffffff;
 }
+html.light-mode body.theme-halloween .nav nav .nav-cta:hover {
+  background: #b84306;
+  border-color: #b84306;
+  color: #ffffff;
+}
 html.light-mode body.theme-halloween .spotlight-card,
 html.light-mode body.theme-halloween .panel-box {
   border-color: rgba(154, 52, 18, 0.32);
@@ -1692,6 +2010,11 @@ html.light-mode body.theme-campus .season-badge {
   border-color: rgba(15, 118, 110, 0.42);
 }
 html.light-mode body.theme-campus .season-badge .season-accent { color: #c2410c; }
+html.light-mode body.theme-campus .nav nav .nav-cta:hover {
+  background: #c2410c;
+  border-color: #c2410c;
+  color: #ffffff;
+}
 html.light-mode body.theme-campus footer { background: #b4dbd6; }
 
 /* 8) Final Haftası (Açık: Gözü Dinlendiren İskandinav Adaçayı-Sis Çizgili Defter) */
@@ -1741,6 +2064,11 @@ html.light-mode body.theme-finals .season-badge {
   border-color: rgba(42, 111, 107, 0.34);
 }
 html.light-mode body.theme-finals .season-badge .season-accent { color: #9c5229; }
+html.light-mode body.theme-finals .nav nav .nav-cta:hover {
+  background: #9a5228;
+  border-color: #9a5228;
+  color: #ffffff;
+}
 html.light-mode body.theme-finals footer { background: #d6e0e0; }
 html.light-mode body.pass-page.theme-finals .btn-primary {
   color: #ffffff;
@@ -2042,6 +2370,351 @@ html.light-mode .meadow-front { fill: #b5d8c0; stroke: #15803d; stroke-width: 2.
   100% { transform: rotate(6deg); }
 }
 
+/* Yaz (summer): Kutusuz Organik Su Işığı Kırılmaları (Caustics), Yakamoz, Güneş & Sahil */
+.summer-sea-scene {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+body.theme-summer .summer-sea-scene { display: block; }
+body.theme-summer main,
+body.theme-summer footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Organik deniz suyu ışık kırılma ağı (Caustics — yalnızca deniz kısmında parlar, kumsala girerken kaybolur) */
+.sea-caustics {
+  position: absolute;
+  inset: -12%;
+  background-repeat: repeat;
+  background-size: 260px 260px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.7) 42%, transparent 66%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.7) 42%, transparent 66%);
+}
+.sea-caustics-a {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='rgba(56,189,248,0.16)' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M0 58 C45 24, 95 92, 145 52 C195 12, 225 82, 260 58'/%3E%3Cpath d='M0 142 C58 106, 112 178, 172 136 C214 106, 238 164, 260 142'/%3E%3Cpath d='M0 222 C48 190, 108 248, 168 214 C210 190, 236 238, 260 222'/%3E%3Cpath d='M62 0 C96 48, 34 112, 74 166 C104 206, 48 236, 62 260'/%3E%3Cpath d='M188 0 C152 54, 218 118, 178 176 C150 216, 206 238, 188 260'/%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.9;
+  animation: caustics-drift-a 24s ease-in-out infinite alternate;
+}
+.sea-caustics-b {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='rgba(125,211,252,0.11)' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M0 98 C64 62, 128 134, 192 94 C224 74, 244 114, 260 98'/%3E%3Cpath d='M0 184 C52 152, 118 214, 182 178 C220 156, 242 196, 260 184'/%3E%3Cpath d='M124 0 C158 58, 92 124, 134 188 C156 222, 112 242, 124 260'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 320px 320px;
+  opacity: 0.78;
+  animation: caustics-drift-b 31s ease-in-out infinite alternate-reverse;
+}
+@keyframes caustics-drift-a {
+  0% { transform: translate3d(-18px, -10px, 0) scale(1); }
+  100% { transform: translate3d(20px, 14px, 0) scale(1.04); }
+}
+@keyframes caustics-drift-b {
+  0% { transform: translate3d(16px, -12px, 0) scale(1.02); }
+  100% { transform: translate3d(-18px, 10px, 0) scale(0.98); }
+}
+
+/* Açık Mod: Su kırılmaları yalnızca üstteki turkuaz denizde parlar, kumsala girerken kusursuzca kaybolur */
+html.light-mode body.theme-summer .sea-caustics {
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.72) 42%, transparent 66%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.72) 42%, transparent 66%);
+}
+html.light-mode body.theme-summer .sea-caustics-a {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.34)' stroke-width='2.1' stroke-linecap='round'%3E%3Cpath d='M0 58 C45 24, 95 92, 145 52 C195 12, 225 82, 260 58'/%3E%3Cpath d='M0 142 C58 106, 112 178, 172 136 C214 106, 238 164, 260 142'/%3E%3Cpath d='M0 222 C48 190, 108 248, 168 214 C210 190, 236 238, 260 222'/%3E%3Cpath d='M62 0 C96 48, 34 112, 74 166 C104 206, 48 236, 62 260'/%3E%3Cpath d='M188 0 C152 54, 218 118, 178 176 C150 216, 206 238, 188 260'/%3E%3C/g%3E%3C/svg%3E");
+}
+html.light-mode body.theme-summer .sea-caustics-b {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='rgba(254,249,195,0.28)' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M0 98 C64 62, 128 134, 192 94 C224 74, 244 114, 260 98'/%3E%3Cpath d='M0 184 C52 152, 118 214, 182 178 C220 156, 242 196, 260 184'/%3E%3Cpath d='M124 0 C158 58, 92 124, 134 188 C156 222, 112 242, 124 260'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Gün Batımı (Açık Mod): Su kırılmaları sıcak gün batımı altınına döner */
+html.light-mode body.theme-summer.summer-sunset .sea-caustics-a {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='rgba(254,215,170,0.34)' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M0 58 C45 24, 95 92, 145 52 C195 12, 225 82, 260 58'/%3E%3Cpath d='M0 142 C58 106, 112 178, 172 136 C214 106, 238 164, 260 142'/%3E%3Cpath d='M0 222 C48 190, 108 248, 168 214 C210 190, 236 238, 260 222'/%3E%3Cpath d='M62 0 C96 48, 34 112, 74 166 C104 206, 48 236, 62 260'/%3E%3Cpath d='M188 0 C152 54, 218 118, 178 176 C150 216, 206 238, 188 260'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Güneşin / Ayın suya düşen yumuşak eliptik yakamozu (keskin kenarsız) */
+.sea-yakamoz {
+  position: absolute;
+  top: 8vh;
+  right: clamp(8px, 3.5vw, 56px);
+  width: clamp(160px, 24vw, 310px);
+  height: 56vh;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 52% 68% at 50% 30%, rgba(224, 242, 254, 0.28), rgba(254, 243, 199, 0.14) 44%, rgba(56, 189, 248, 0.08) 64%, transparent 80%);
+  filter: blur(16px);
+  opacity: 0.82;
+  animation: yakamoz-shimmer 5.2s ease-in-out infinite alternate;
+  transition: background 0.85s ease, transform 0.9s ease;
+}
+body.theme-summer.summer-meteor .sea-yakamoz {
+  background: radial-gradient(ellipse 56% 70% at 50% 30%, rgba(199, 210, 254, 0.3), rgba(254, 249, 195, 0.18) 46%, rgba(56, 189, 248, 0.1) 66%, transparent 82%);
+  opacity: 0.92;
+}
+html.light-mode body.theme-summer .sea-yakamoz {
+  background: radial-gradient(ellipse 55% 68% at 50% 30%, rgba(254, 249, 195, 0.56), rgba(250, 204, 21, 0.16) 52%, transparent 78%);
+}
+html.light-mode body.theme-summer.summer-sunset .sea-yakamoz {
+  transform: translateY(10vh) scale(1.18);
+  background: radial-gradient(ellipse 58% 72% at 50% 34%, rgba(251, 146, 60, 0.44), rgba(244, 63, 94, 0.16) 52%, transparent 80%);
+}
+@keyframes yakamoz-shimmer {
+  0% { transform: scaleX(0.94); opacity: 0.65; }
+  100% { transform: scaleX(1.07); opacity: 0.92; }
+}
+
+.summer-sun {
+  display: none;
+  position: fixed;
+  top: 56px;
+  right: clamp(10px, 3.5vw, 52px);
+  width: clamp(96px, 12.5vw, 148px);
+  height: clamp(96px, 12.5vw, 148px);
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s ease;
+}
+body.theme-summer .summer-sun { display: block; }
+html.light-mode body.theme-summer.summer-sunset .summer-sun {
+  transform: translateY(13vh) scale(1.14);
+  filter: hue-rotate(-24deg) saturate(1.45);
+}
+.summer-sun-halo {
+  position: absolute;
+  inset: -38%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224, 242, 254, 0.34) 0%, rgba(254, 243, 199, 0.16) 42%, transparent 72%);
+  filter: blur(8px);
+  animation: sun-pulse 5.8s ease-in-out infinite alternate;
+  transition: background 0.85s ease;
+}
+body.theme-summer.summer-meteor .summer-sun-halo {
+  background: radial-gradient(circle, rgba(224, 231, 255, 0.42) 0%, rgba(129, 140, 248, 0.18) 46%, transparent 74%);
+}
+html.light-mode body.theme-summer .summer-sun-halo {
+  background: radial-gradient(circle, rgba(254, 249, 195, 0.92) 0%, rgba(250, 204, 21, 0.44) 45%, transparent 74%);
+}
+html.light-mode body.theme-summer.summer-sunset .summer-sun-halo {
+  background: radial-gradient(circle, rgba(254, 215, 170, 0.95) 0%, rgba(251, 146, 60, 0.54) 45%, transparent 74%);
+}
+.summer-sun-svg,
+.summer-moon-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Koyu Mod (Yaz Gecesi & Yıldız Yağmuru): Her zaman Hilal Ay görünür, Güneş gizlidir */
+.summer-sun-svg {
+  opacity: 0;
+  transform: translateY(18px) scale(0.84);
+  filter: drop-shadow(0 0 22px rgba(250, 204, 21, 0.55));
+}
+.summer-moon-svg {
+  opacity: 0.96;
+  transform: scale(1);
+  filter: drop-shadow(0 0 20px rgba(224, 242, 254, 0.46));
+}
+.summer-moon-stars {
+  animation: moon-stars-twinkle 3.6s ease-in-out infinite alternate;
+}
+@keyframes moon-stars-twinkle {
+  0% { opacity: 0.52; }
+  100% { opacity: 1; }
+}
+/* Açık Mod (Öğle Güneşi & Gün Batımı): Her zaman Güneş görünür, Ay gizlidir */
+html.light-mode body.theme-summer .summer-sun-svg {
+  opacity: 0.96;
+  transform: translateY(0) scale(1);
+  filter: drop-shadow(0 0 24px rgba(234, 179, 8, 0.5));
+}
+html.light-mode body.theme-summer .summer-moon-svg {
+  opacity: 0;
+  transform: translateY(-18px) scale(0.82);
+}
+.summer-sun-rays {
+  transform-origin: 100px 100px;
+  animation: summer-rays-spin 44s linear infinite;
+}
+@keyframes summer-rays-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.season-seastar,
+.season-seashell {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  margin-top: var(--bulb-drop, 7px);
+  transform-origin: top center;
+  filter: drop-shadow(0 2px 6px rgba(250, 204, 21, 0.45));
+  animation: pennant-sway var(--bulb-dur, 4.1s) ease-in-out var(--bulb-delay, 0s) infinite alternate;
+}
+html.light-mode body.theme-summer .season-seastar,
+html.light-mode body.theme-summer .season-seashell {
+  filter: drop-shadow(0 2px 5px rgba(12, 74, 110, 0.24));
+}
+
+/* Yaz: Göz Hizasında Öğle Güneşi / Gün Batımı Anahtarı */
+body.theme-summer .hero-stage-tool {
+  padding: 5px;
+  gap: 5px;
+  border-color: rgba(56, 189, 248, 0.46);
+  background: rgba(5, 24, 39, 0.84);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+}
+html.light-mode body.theme-summer .hero-stage-tool {
+  background: rgba(255, 253, 245, 0.92);
+  border-color: rgba(3, 105, 161, 0.34);
+  box-shadow: 0 10px 26px rgba(7, 51, 82, 0.14);
+}
+body.theme-summer .hero-stage-tool .dock-btn {
+  padding: 8px 14px;
+  font-size: 0.77rem;
+  border-color: transparent;
+  background: transparent;
+}
+body.theme-summer .hero-stage-tool .dock-btn.is-noon-active {
+  background: linear-gradient(135deg, #0ea5e9, #0369a1);
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+html.light-mode body.theme-summer .hero-stage-tool .dock-btn.is-noon-active {
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  border-color: #fef08a;
+  color: #061824;
+}
+body.theme-summer .hero-stage-tool .dock-btn.is-sunset-active {
+  background: linear-gradient(135deg, #f97316, #e11d48);
+  border-color: #fdba74;
+  color: #ffffff;
+}
+body.theme-summer .hero-stage-tool .dock-btn.is-meteor-active {
+  background: linear-gradient(135deg, #4f46e5, #0284c7);
+  border-color: #a5b4fc;
+  color: #fef9c3;
+}
+
+.footer-beach {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: 102px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+body.theme-summer .footer-beach { display: block; }
+body.theme-summer footer { border-top-color: transparent; }
+.footer-beach-waves {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.beach-wave-far {
+  fill: rgba(7, 89, 133, 0.56);
+  animation: beach-wave-sway 9.2s ease-in-out infinite alternate;
+}
+.beach-wave-back {
+  fill: rgba(14, 116, 144, 0.68);
+  animation: beach-wash 7.2s ease-in-out -1.2s infinite alternate;
+}
+.beach-wave-mid {
+  fill: rgba(56, 189, 248, 0.68);
+  animation: beach-wash 5.6s ease-in-out -2.4s infinite alternate-reverse;
+}
+.beach-foam {
+  stroke: rgba(240, 249, 255, 0.88);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 26 10 10 12;
+  animation: beach-wash 5.6s ease-in-out -2.4s infinite alternate-reverse;
+}
+.beach-foam-soft {
+  stroke: rgba(186, 230, 253, 0.52);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 18 16;
+  animation: beach-wash 7.2s ease-in-out -1.2s infinite alternate;
+}
+.sand-stop-top { stop-color: #c7b089; stop-opacity: 0.92; }
+.sand-stop-mid { stop-color: #5a4f43; stop-opacity: 0.92; }
+.sand-stop-bot { stop-color: #1c1917; stop-opacity: 1; }
+.beach-sand-front {
+  stroke: rgba(254, 243, 199, 0.56);
+  stroke-width: 1.5;
+}
+html.light-mode .beach-wave-far { fill: rgba(2, 132, 199, 0.44); }
+html.light-mode .beach-wave-back { fill: rgba(14, 165, 233, 0.64); }
+html.light-mode .beach-wave-mid { fill: rgba(56, 189, 248, 0.82); }
+html.light-mode .beach-foam { stroke: #ffffff; stroke-width: 3.2; }
+html.light-mode .beach-foam-soft { stroke: rgba(255, 255, 255, 0.72); }
+html.light-mode .sand-stop-top { stop-color: #fae39c; stop-opacity: 1; }
+html.light-mode .sand-stop-mid { stop-color: #ebd08c; stop-opacity: 1; }
+html.light-mode .sand-stop-bot { stop-color: #dfc07c; stop-opacity: 1; }
+html.light-mode .beach-sand-front { stroke: #eab308; stroke-width: 1.8; }
+
+html.light-mode body.theme-summer.summer-sunset .beach-wave-far { fill: rgba(124, 58, 92, 0.44); }
+html.light-mode body.theme-summer.summer-sunset .beach-wave-back { fill: rgba(202, 92, 82, 0.56); }
+html.light-mode body.theme-summer.summer-sunset .beach-wave-mid { fill: rgba(249, 136, 72, 0.56); }
+html.light-mode body.theme-summer.summer-sunset .beach-foam { stroke: rgba(255, 247, 237, 0.92); }
+html.light-mode body.theme-summer.summer-sunset .sand-stop-bot { stop-color: #d9ae78; }
+
+@keyframes beach-wave-sway {
+  0% { transform: translateX(-16px) translateY(0); }
+  100% { transform: translateX(16px) translateY(2px); }
+}
+@keyframes beach-wash {
+  0% { transform: translateX(-14px) translateY(-3px); }
+  50% { transform: translateX(4px) translateY(3px); }
+  100% { transform: translateX(16px) translateY(-2px); }
+}
+
+.beach-props {
+  position: absolute;
+  bottom: 2px;
+  height: 76px;
+  width: auto;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.28));
+}
+html.light-mode .beach-props {
+  filter: drop-shadow(0 4px 7px rgba(120, 83, 18, 0.24));
+}
+.beach-props-left {
+  left: clamp(12px, 4.5vw, 68px);
+}
+.beach-props-right {
+  right: clamp(14px, 5vw, 76px);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.sand-ball {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.35s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+.beach-props-right:hover .sand-ball {
+  transform: translateY(-4px) rotate(18deg);
+}
+.beach-props-right.is-bouncing .sand-ball {
+  animation: sand-ball-kick 0.65s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+@keyframes sand-ball-kick {
+  0% { transform: translateY(0) rotate(0deg); }
+  38% { transform: translateY(-18px) rotate(140deg); }
+  72% { transform: translateY(1px) rotate(280deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+@media (max-width: 560px) {
+  .beach-props { height: 60px; }
+  .footer-beach { height: 86px; }
+  .summer-sun { width: 82px; height: 82px; top: 58px; }
+}
+
 /* Cadılar Bayramı: Hero Arkası Parlayan Dolunay & Alt Katman Sürüklenen Sis */
 .halloween-moon {
   display: none;
@@ -2128,6 +2801,7 @@ html.light-mode body.theme-halloween .fog-band-2 {
   text-transform: uppercase;
   color: #f6d56e;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.26s ease, transform 0.26s ease;
 }
 body.theme-tournament .tournament-ticker:not([hidden]) { display: flex; }
 html.light-mode body.theme-tournament .tournament-ticker {
@@ -2579,8 +3253,21 @@ html.light-mode .campus-step { background: rgba(255, 255, 255, 0.74); }
 @media (prefers-reduced-motion: reduce) {
   .arena-beam,
   .season-lantern,
+  .season-seastar,
+  .season-seashell,
   .sun-orb,
   .sun-ray,
+  .summer-sun-halo,
+  .summer-sun-rays,
+  .summer-moon-stars,
+  .sea-caustics-a,
+  .sea-caustics-b,
+  .sea-yakamoz,
+  .beach-wave-far,
+  .beach-wave-back,
+  .beach-wave-mid,
+  .beach-foam,
+  .beach-foam-soft,
   .meadow-bloom,
   .halloween-moon,
   .fog-band,

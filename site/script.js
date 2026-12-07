@@ -95,16 +95,40 @@
     });
     window.addEventListener('resize', syncSliderHeight);
 
+    let isSliderPaused = false;
+    const triggerDotFill = () => {
+      dots.forEach(d => d.classList.remove('is-filling'));
+      if (count > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const activeDot = dots[index];
+        if (activeDot) {
+          void activeDot.offsetWidth;
+          activeDot.classList.add('is-filling');
+        }
+      }
+    };
+    const pauseSlider = () => {
+      isSliderPaused = true;
+      clearInterval(timer);
+      slider.classList.add('is-paused');
+    };
+    const resumeSlider = () => {
+      isSliderPaused = false;
+      slider.classList.remove('is-paused');
+      restart();
+    };
+
     const go = i => {
       index = (i + count) % count;
       track.style.transform = `translateX(-${index * 100}%)`;
       dots.forEach((d, n) => d.classList.toggle('active', n === index));
       Array.from(track.children).forEach((s, n) => s.toggleAttribute('inert', n !== index));
       syncSliderHeight();
+      triggerDotFill();
     };
     const restart = () => {
       clearInterval(timer);
-      if (count > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (count > 1 && !isSliderPaused && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        triggerDotFill();
         timer = setInterval(() => go(index + 1), 6000);
       }
     };
@@ -117,21 +141,21 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); restart(); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); restart(); }
     });
-    slider.addEventListener('mouseenter', () => clearInterval(timer));
-    slider.addEventListener('mouseleave', restart);
-    slider.addEventListener('focusin', () => clearInterval(timer));
-    slider.addEventListener('focusout', restart);
-    document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : restart());
+    slider.addEventListener('mouseenter', pauseSlider);
+    slider.addEventListener('mouseleave', resumeSlider);
+    slider.addEventListener('focusin', pauseSlider);
+    slider.addEventListener('focusout', resumeSlider);
+    document.addEventListener('visibilitychange', () => document.hidden ? pauseSlider() : resumeSlider());
 
     let startX = null;
-    slider.addEventListener('touchstart', e => { startX = e.touches[0].clientX; clearInterval(timer); }, { passive: true });
+    slider.addEventListener('touchstart', e => { startX = e.touches[0].clientX; pauseSlider(); }, { passive: true });
     slider.addEventListener('touchend', e => {
       if (startX !== null) {
         const dx = e.changedTouches[0].clientX - startX;
         if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
         startX = null;
       }
-      restart();
+      resumeSlider();
     });
     go(0); restart();
   }
@@ -624,17 +648,61 @@
     });
   });
 
-  // 6. Scroll İlerleme Çubuğu, Parallax Grid, Navbar Scroll-Spy & Yukarı Çık Butonu
+  // 6. Scroll İlerleme Çubuğu, Yüzen Ada Navbar, Parallax Grid, Scroll-Spy & Yukarı Çık
+  const headerNav = document.querySelector('.nav');
   const progressBar = document.querySelector('.scroll-progress-bar');
   const parallaxGrid = document.querySelector('.bg-grid-parallax');
   const backToTopBtn = document.getElementById('back-to-top');
-  const spyLinks = Array.from(document.querySelectorAll('#menu a:not(.nav-cta)'))
+  let lastScrollY = window.scrollY || 0;
+  const spyLinks = Array.from(document.querySelectorAll('#menu a:not(.nav-cta):not(.nav-pass)'))
     .map(a => {
       const href = a.getAttribute('href');
       const sec = href && href.startsWith('#') ? document.querySelector(href) : null;
       return sec ? { a, sec } : null;
     })
     .filter(Boolean);
+
+  // Kayan Aktif Bölüm Kapsülü (.nav-pill)
+  let navPill = null;
+  let hoveredNavLink = null;
+  let currentActiveSpyLink = null;
+  if (navEl) {
+    navPill = document.createElement('span');
+    navPill.className = 'nav-pill';
+    navPill.setAttribute('aria-hidden', 'true');
+    navEl.insertBefore(navPill, navEl.firstChild);
+
+    const sectionNavLinks = Array.from(navEl.querySelectorAll('a:not(.nav-cta):not(.nav-pass)'));
+    sectionNavLinks.forEach(a => {
+      a.addEventListener('mouseenter', () => {
+        hoveredNavLink = a;
+        positionNavPill(a);
+      });
+    });
+    navEl.addEventListener('mouseleave', () => {
+      hoveredNavLink = null;
+      positionNavPill(currentActiveSpyLink);
+    });
+  }
+
+  function positionNavPill(targetLink) {
+    if (!navPill || !navEl) return;
+    if (window.innerWidth <= 860 || !targetLink || targetLink.hidden || targetLink.offsetWidth === 0) {
+      navPill.classList.remove('is-visible');
+      return;
+    }
+    navPill.style.width = `${targetLink.offsetWidth}px`;
+    navPill.style.transform = `translate3d(${targetLink.offsetLeft}px, -50%, 0)`;
+    navPill.classList.add('is-visible');
+  }
+  window.addEventListener('resize', () => positionNavPill(hoveredNavLink || currentActiveSpyLink));
+  if (headerNav) {
+    headerNav.addEventListener('transitionend', e => {
+      if (e.target === headerNav && (e.propertyName === 'width' || e.propertyName === 'padding-left')) {
+        positionNavPill(hoveredNavLink || currentActiveSpyLink);
+      }
+    });
+  }
 
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
@@ -645,6 +713,21 @@
   function updateOnScroll() {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    // Yüzen Ada Navbar (.is-scrolled) + Mobilde Akıllı Gizle/Göster (.is-hidden)
+    if (headerNav) {
+      const scrolled = scrollTop > 44;
+      headerNav.classList.toggle('is-scrolled', scrolled);
+      const isMobileView = window.innerWidth <= 860;
+      const menuOpen = navEl && navEl.classList.contains('open');
+      if (!isMobileView || menuOpen || scrollTop <= 140) {
+        headerNav.classList.remove('is-hidden');
+      } else {
+        const delta = scrollTop - lastScrollY;
+        if (delta > 8) headerNav.classList.add('is-hidden');
+        else if (delta < -6) headerNav.classList.remove('is-hidden');
+      }
+    }
+    lastScrollY = scrollTop;
     if (progressBar && docHeight > 0) {
       const progress = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
       progressBar.style.width = `${progress}%`;
@@ -672,7 +755,9 @@
         }
       }
     }
+    currentActiveSpyLink = activeLink;
     spyLinks.forEach(({ a }) => a.classList.toggle('active', a === activeLink));
+    if (!hoveredNavLink) positionNavPill(activeLink);
   }
 
   let ticking = false;

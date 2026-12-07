@@ -24,6 +24,9 @@
       (m === 0 && g <= 7) ||
       (m === 2 && g >= 21) ||
       (m === 3 && g <= 15) ||
+      (m === 5 && g >= 21) ||
+      m === 6 ||
+      m === 7 ||
       (m === 8 && g >= 15) ||
       m === 9 ||
       m === 10;
@@ -31,7 +34,7 @@
       var l = document.createElement('link');
       l.id = 'seasonal-theme-css';
       l.rel = 'stylesheet';
-      l.href = '/themes.css?v=15';
+      l.href = '/themes.css?v=16';
       document.head.appendChild(l);
     }
   } catch (_) {}

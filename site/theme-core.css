@@ -43,6 +43,9 @@
 .halloween-fog,
 .arena-spotlights,
 .spring-sunbeams,
+.summer-sea-scene,
+.summer-sun,
+.footer-beach,
 .national-aura,
 .nov10-watermark,
 .finals-margin-line,
@@ -153,6 +156,15 @@ html.light-mode .mode-toggle .icon-moon { display: block; }
 /* ==========================================================================
    12. AÇIK MOD (Light Mode) — Temel Kulüp Paleti (Ana Site + Pass + Linkler)
    ========================================================================== */
+/* Açık / Koyu Tema Dairesel Dalga Geçişi (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 9999; }
+
 html.light-mode {
   color-scheme: light;
 }
@@ -213,6 +225,11 @@ html.light-mode .nav nav .nav-cta:hover {
   color: #ffffff;
   border-color: var(--orange);
 }
+html.light-mode body:not(.has-season) .nav nav .nav-cta:hover {
+  background: #c2410c;
+  border-color: #c2410c;
+  color: #ffffff;
+}
 @media (max-width: 860px) {
   html.light-mode .nav nav {
     background: var(--bg);
@@ -271,6 +288,7 @@ html.light-mode .arrow {
 }
 html.light-mode .arrow:hover { color: #ffffff; }
 html.light-mode .dots button { background: rgba(15, 23, 42, 0.22); }
+html.light-mode .dots button.active { background: rgba(15, 23, 42, 0.16); }
 html.light-mode .about-pillars div,
 html.light-mode .faq-note {
   background: rgba(255, 255, 255, 0.85);

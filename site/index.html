@@ -37,9 +37,9 @@
   <link rel="preload" href="/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/tokens.css?v=2">
-  <link rel="stylesheet" href="/style.css?v=23">
-  <link rel="stylesheet" href="/theme-core.css?v=3">
-  <script src="/theme-boot.js?v=2"></script>
+  <link rel="stylesheet" href="/style.css?v=24">
+  <link rel="stylesheet" href="/theme-core.css?v=4">
+  <script src="/theme-boot.js?v=3"></script>
 
   <script type="application/ld+json">
   {
@@ -108,6 +108,51 @@
     <div class="sun-ray ray-1"></div>
     <div class="sun-ray ray-2"></div>
     <div class="sun-ray ray-3"></div>
+  </div>
+  <!-- Yaz (summer): Kutusuz, Doğal Su Işığı Kırılmaları (Caustics) & Yumuşak Yakamoz -->
+  <div class="summer-sea-scene" aria-hidden="true">
+    <div class="sea-caustics sea-caustics-a"></div>
+    <div class="sea-caustics sea-caustics-b"></div>
+    <div class="sea-yakamoz"></div>
+  </div>
+  <!-- Yaz (summer): Açık Modda & Gün Batımında Güneş, Koyu Yaz Gecesinde Hilal Ay -->
+  <div class="summer-sun" aria-hidden="true">
+    <div class="summer-sun-halo"></div>
+    <svg class="summer-sun-svg" viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="summerSunCore" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fef9c3" />
+          <stop offset="58%" stop-color="#facc15" />
+          <stop offset="100%" stop-color="#f59e0b" />
+        </radialGradient>
+      </defs>
+      <g class="summer-sun-rays" fill="#fde047" opacity="0.78">
+        <polygon points="100,6 107,34 93,34" />
+        <polygon points="100,194 107,166 93,166" />
+        <polygon points="6,100 34,107 34,93" />
+        <polygon points="194,100 166,107 166,93" />
+        <polygon points="33,33 56,48 48,56" />
+        <polygon points="167,167 144,152 152,144" />
+        <polygon points="167,33 152,56 144,48" />
+        <polygon points="33,167 48,144 56,152" />
+      </g>
+      <circle cx="100" cy="100" r="52" fill="url(#summerSunCore)" />
+    </svg>
+    <svg class="summer-moon-svg" viewBox="0 0 200 200">
+      <defs>
+        <linearGradient id="summerMoonGrad" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+          <stop offset="0%" stop-color="#fffbeb" />
+          <stop offset="55%" stop-color="#fef3c7" />
+          <stop offset="100%" stop-color="#bae6fd" />
+        </linearGradient>
+      </defs>
+      <path d="M114 52 A50 50 0 1 0 148 130 A39 39 0 1 1 114 52 Z" fill="url(#summerMoonGrad)" />
+      <g class="summer-moon-stars" fill="#fef9c3">
+        <path d="M144 56 L146 62 L152 64 L146 66 L144 72 L142 66 L136 64 L142 62 Z" />
+        <path d="M158 92 L159.5 96 L163.5 97.5 L159.5 99 L158 103 L156.5 99 L152.5 97.5 L156.5 96 Z" opacity="0.82" />
+        <path d="M74 42 L75.2 45.5 L78.8 46.8 L75.2 48 L74 51.5 L72.8 48 L69.2 46.8 L72.8 45.5 Z" opacity="0.72" />
+      </g>
+    </svg>
   </div>
   <!-- Cadılar Bayramı: Alt Katman Sürüklenen Sis -->
   <div class="halloween-fog" aria-hidden="true">
@@ -541,6 +586,45 @@
           </g>
         </svg>
 
+        <!-- Yaz (summer): Logo Kenarında 3D Plaj Topu & Deniz Yıldızı -->
+        <svg class="hero-emblem hero-emblem-summer" viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <clipPath id="beachBallClip">
+              <circle cx="298" cy="64" r="36" />
+            </clipPath>
+            <radialGradient id="beachBallShade" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+              <stop offset="62%" stop-color="#000000" stop-opacity="0" />
+              <stop offset="100%" stop-color="#0c1e2c" stop-opacity="0.34" />
+            </radialGradient>
+          </defs>
+          <!-- Logo üstü yumuşak temas gölgesi -->
+          <ellipse cx="292" cy="96" rx="26" ry="7" fill="rgba(5, 22, 34, 0.38)" transform="rotate(24 292 96)" />
+          <!-- 6 Dilimli Plaj Topu -->
+          <g clip-path="url(#beachBallClip)">
+            <circle cx="298" cy="64" r="36" fill="#fffbeb" />
+            <!-- Sarı dilimler -->
+            <path d="M310 50 C294 34, 272 32, 258 46 C272 56, 290 58, 310 50 Z" fill="#facc15" />
+            <path d="M310 50 C328 60, 336 82, 324 102 C308 88, 304 68, 310 50 Z" fill="#facc15" />
+            <!-- Turkuaz dilim -->
+            <path d="M310 50 C292 64, 278 82, 278 104 C262 96, 256 76, 262 58 C276 58, 294 56, 310 50 Z" fill="#38bdf8" />
+            <!-- Mercan-turuncu dilim -->
+            <path d="M310 50 C322 36, 336 40, 338 58 C328 58, 318 55, 310 50 Z" fill="#fb923c" />
+            <!-- Dikiş hatları -->
+            <path d="M310 50 C292 64, 278 82, 278 104 M310 50 C294 34, 272 32, 258 46 M310 50 C328 60, 336 82, 324 102" fill="none" stroke="rgba(15,23,42,0.16)" stroke-width="1.1" />
+            <!-- Kutup halkası ve 3D küre gölgesi -->
+            <circle cx="310" cy="50" r="6.5" fill="#ffffff" stroke="rgba(15,23,42,0.14)" stroke-width="1" />
+            <circle cx="298" cy="64" r="36" fill="url(#beachBallShade)" />
+            <path d="M274 46 A26 26 0 0 1 298 34" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="3" stroke-linecap="round" />
+          </g>
+          <circle cx="298" cy="64" r="36" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" />
+          <!-- Yanında küçük mercan deniz yıldızı -->
+          <g transform="translate(254, 41) rotate(-18) scale(0.82)">
+            <path d="M0 -15 C3 -5, 5 -4, 14 -5 C6 1, 6 3, 9 12 C2 6, -2 6, -9 12 C-6 3, -6 1, -14 -5 C-5 -4, -3 -5, 0 -15 Z" fill="#fb923c" stroke="#fed7aa" stroke-width="1.2" stroke-linejoin="round" />
+            <circle cx="0" cy="0" r="2.2" fill="#fef08a" />
+          </g>
+        </svg>
+
         <img class="hero-logo" src="/img/logo-400.webp" width="400" height="400"
           alt="ESOGÜ E-Spor Kulübü logosu" fetchpriority="high">
         </div>
@@ -868,6 +952,68 @@
       <path class="autumn-back" d="M0 32 C200 10, 380 38, 590 20 C800 4, 1000 34, 1210 18 C1330 10, 1400 26, 1440 22 L1440 52 L0 52 Z" />
       <path class="autumn-front" d="M0 36 C170 20, 330 40, 520 26 C700 12, 900 38, 1100 22 C1260 12, 1370 30, 1440 26 L1440 52 L0 52 Z" />
     </svg>
+    <!-- Yaz (summer): Dalgalar, Kumsal, Kum Kovası & Plaj Topu -->
+    <div class="footer-beach" id="footer-beach" aria-hidden="true">
+      <svg class="footer-beach-waves" viewBox="0 0 1440 104" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="beachSandGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop class="sand-stop-top" offset="0%" />
+            <stop class="sand-stop-mid" offset="50%" />
+            <stop class="sand-stop-bot" offset="100%" />
+          </linearGradient>
+        </defs>
+        <path class="beach-wave-far" d="M0 24 C160 6, 320 40, 480 22 C640 4, 800 38, 960 20 C1120 4, 1280 36, 1440 18 L1440 104 L0 104 Z" />
+        <path class="beach-wave-back" d="M0 40 C130 22, 260 56, 390 38 C520 20, 650 54, 780 36 C910 18, 1040 54, 1170 38 C1300 22, 1370 46, 1440 34 L1440 104 L0 104 Z" />
+        <path class="beach-wave-mid" d="M0 54 C150 36, 300 68, 450 50 C600 32, 750 66, 900 50 C1050 34, 1200 66, 1350 50 C1395 45, 1420 48, 1440 52 L1440 104 L0 104 Z" />
+        <path class="beach-foam" fill="none" d="M0 54 C150 36, 300 68, 450 50 C600 32, 750 66, 900 50 C1050 34, 1200 66, 1350 50 C1395 45, 1420 48, 1440 52" />
+        <path class="beach-foam-soft" fill="none" d="M0 40 C130 22, 260 56, 390 38 C520 20, 650 54, 780 36 C910 18, 1040 54, 1170 38 C1300 22, 1370 46, 1440 34" />
+        <path class="beach-sand-front" fill="url(#beachSandGrad)" d="M0 74 C210 58, 430 82, 680 68 C930 54, 1180 78, 1440 62 L1440 104 L0 104 Z" />
+      </svg>
+      <!-- Sol Kumsal: Kum Kovası, Kürek & Deniz Yıldızı -->
+      <svg class="beach-props beach-props-left" viewBox="0 0 120 76">
+        <!-- Kürek (kumun içine saplı) -->
+        <g transform="translate(76, 36) rotate(22)">
+          <rect x="-2.2" y="-22" width="4.4" height="22" rx="2" fill="#38bdf8" />
+          <path d="M-7 -26 L7 -26 L5 -19 L-5 -19 Z" fill="none" stroke="#0284c7" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M-6.5 0 L6.5 0 L5 10 C5 13, -5 13, -5 10 Z" fill="#fb923c" />
+        </g>
+        <!-- Kum Kovası -->
+        <g transform="translate(42, 46) rotate(-7)">
+          <!-- Kova içi kum tepesi -->
+          <ellipse cx="0" cy="-14" rx="16" ry="6.5" fill="#eab308" />
+          <!-- Gövde -->
+          <polygon points="-18,-13 18,-13 13,17 -13,17" fill="#facc15" />
+          <polygon points="-16.3,-3 16.3,-3 14.8,6 -14.8,6" fill="#fffbeb" opacity="0.9" />
+          <!-- Üst dudak -->
+          <rect x="-20" y="-16" width="40" height="5" rx="2.5" fill="#f59e0b" />
+          <!-- Kova sapı -->
+          <path d="M-18 -13 C-16 4, 12 6, 19 -11" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+        <!-- Küçük Deniz Yıldızı -->
+        <g transform="translate(92, 58) rotate(14) scale(0.72)">
+          <path d="M0 -14 C3 -5, 5 -4, 13 -5 C6 1, 6 3, 8 11 C2 6, -2 6, -8 11 C-6 3, -6 1, -13 -5 C-5 -4, -3 -5, 0 -14 Z" fill="#fb7185" />
+        </g>
+      </svg>
+      <!-- Sağ Kumsal: Tıklanabilir Plaj Topu & Deniz Kabuğu -->
+      <svg class="beach-props beach-props-right" id="footer-beach-ball" viewBox="0 0 110 76">
+        <!-- Deniz kabuğu -->
+        <g transform="translate(26, 58) rotate(-14)">
+          <path d="M-11 2 C-12 -8, -5 -13, 0 -13 C5 -13, 12 -8, 11 2 L4 6 L-4 6 Z" fill="#fde68a" stroke="#d97706" stroke-width="1" />
+          <path d="M0 5 L-6 -9 M0 5 L0 -11 M0 5 L6 -9" stroke="#d97706" stroke-width="0.9" opacity="0.65" />
+        </g>
+        <!-- Plaj topu -->
+        <g transform="translate(70, 46)">
+          <g class="sand-ball">
+            <circle r="18" fill="#fffbeb" />
+            <path d="M0 -18 A18 18 0 0 1 17 5 C8 2, 2 -6, 0 -18 Z" fill="#facc15" />
+            <path d="M0 -18 C-4 -6, -10 2, -17 5 A18 18 0 0 1 0 -18 Z" fill="#38bdf8" />
+            <path d="M-6 17 A18 18 0 0 0 11 14 C5 8, -1 8, -6 17 Z" fill="#fb923c" />
+            <circle cx="0" cy="-14" r="3" fill="#ffffff" />
+            <circle r="18" fill="none" stroke="rgba(15,23,42,0.18)" stroke-width="1" />
+          </g>
+        </g>
+      </svg>
+    </div>
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="/img/logo-96.webp" width="48" height="46" alt="" loading="lazy" decoding="async">
@@ -900,8 +1046,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="/data.js?v=13" defer></script>
-  <script src="/script.js?v=15" defer></script>
-  <script src="/themes.js?v=16" defer></script>
+  <script src="/script.js?v=16" defer></script>
+  <script src="/themes.js?v=17" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 
