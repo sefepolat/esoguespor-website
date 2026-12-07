@@ -206,7 +206,7 @@
     const seasonalLink = document.createElement('link');
     seasonalLink.id = 'seasonal-theme-css';
     seasonalLink.rel = 'stylesheet';
-    seasonalLink.href = '/themes.css?v=14';
+    seasonalLink.href = '/themes.css?v=15';
     document.head.appendChild(seasonalLink);
   }
 
