@@ -653,7 +653,6 @@
   const progressBar = document.querySelector('.scroll-progress-bar');
   const parallaxGrid = document.querySelector('.bg-grid-parallax');
   const backToTopBtn = document.getElementById('back-to-top');
-  let lastScrollY = window.scrollY || 0;
   const spyLinks = Array.from(document.querySelectorAll('#menu a:not(.nav-cta):not(.nav-pass)'))
     .map(a => {
       const href = a.getAttribute('href');
@@ -713,21 +712,10 @@
   function updateOnScroll() {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    // Yüzen Ada Navbar (.is-scrolled) + Mobilde Akıllı Gizle/Göster (.is-hidden)
+    // Yüzen Ada Navbar (.is-scrolled — masaüstü ve mobilde her zaman görünür)
     if (headerNav) {
-      const scrolled = scrollTop > 44;
-      headerNav.classList.toggle('is-scrolled', scrolled);
-      const isMobileView = window.innerWidth <= 860;
-      const menuOpen = navEl && navEl.classList.contains('open');
-      if (!isMobileView || menuOpen || scrollTop <= 140) {
-        headerNav.classList.remove('is-hidden');
-      } else {
-        const delta = scrollTop - lastScrollY;
-        if (delta > 8) headerNav.classList.add('is-hidden');
-        else if (delta < -6) headerNav.classList.remove('is-hidden');
-      }
+      headerNav.classList.toggle('is-scrolled', scrollTop > 44);
     }
-    lastScrollY = scrollTop;
     if (progressBar && docHeight > 0) {
       const progress = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
       progressBar.style.width = `${progress}%`;
