@@ -349,9 +349,37 @@ html.js .hero-visual {
 /* Scroll Animasyonu: Apple/Linear Easing */
 .js .reveal {
   opacity: 0; transform: translateY(24px);
-  transition: opacity 0.7s var(--ease-spring), transform 0.7s var(--ease-spring);
+  transition: opacity 0.65s var(--ease-spring), transform 0.65s var(--ease-spring);
 }
 .js .reveal.visible { opacity: 1; transform: none; }
+
+/* 3) Kademeli Ritmik Kart Girişi (Belirgin Dalga + transform serbest bırakır) */
+@keyframes card-stagger-in {
+  0% { opacity: 0; transform: translateY(36px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.js .reveal.visible .games2 > .game-card,
+.js .reveal.visible .contact-grid > .contact-card,
+.js .reveal.visible .duo > .duo-card,
+.js .reveal.visible .events > li,
+.js .reveal.visible .faq-list > .faq-item {
+  animation: card-stagger-in 0.66s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.js .reveal.visible .games2 > :nth-child(2),
+.js .reveal.visible .contact-grid > :nth-child(2),
+.js .reveal.visible .duo > :nth-child(2),
+.js .reveal.visible .events > :nth-child(2),
+.js .reveal.visible .faq-list > :nth-child(2) { animation-delay: 120ms; }
+.js .reveal.visible .games2 > :nth-child(3),
+.js .reveal.visible .contact-grid > :nth-child(3),
+.js .reveal.visible .events > :nth-child(3),
+.js .reveal.visible .faq-list > :nth-child(3) { animation-delay: 240ms; }
+.js .reveal.visible .contact-grid > :nth-child(4),
+.js .reveal.visible .events > :nth-child(4),
+.js .reveal.visible .faq-list > :nth-child(4) { animation-delay: 360ms; }
+.js .reveal.visible .contact-grid > :nth-child(5),
+.js .reveal.visible .faq-list > :nth-child(5) { animation-delay: 460ms; }
+.js .reveal.visible .faq-list > :nth-child(6) { animation-delay: 540ms; }
 
 /* ==========================================================================
    Spotlight Card (Mouse Işık Takibi — Linear / Vercel Tekniği)
@@ -515,14 +543,18 @@ html.js .hero-visual {
 .game-logo {
   height: 52px; width: auto; max-width: 140px; margin-bottom: 24px;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
-  transition: transform .35s var(--ease-spring);
+  transform: translate3d(0, 0, 0);
+  transition: transform .4s var(--ease-spring), filter .35s ease;
 }
 .game-logo.logo-tft {
   height: 66px;
   margin-top: -9px;
   margin-bottom: 19px;
 }
-.game-card:hover .game-logo { transform: scale(1.04); }
+.game-card:hover .game-logo {
+  transform: translate3d(0, -6px, 34px) scale(1.08);
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.56));
+}
 .game-card h3 { font-size: 1.35rem; margin-bottom: 10px; }
 .game-card p { color: var(--muted); font-size: .94rem; line-height: 1.6; }
 
@@ -752,9 +784,10 @@ html.js .hero-visual {
 .event-info { flex: 1; min-width: 0; }
 .event-top-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
+  gap: 6px 10px;
+  margin-bottom: 8px;
 }
 .event-game-badge {
   font-family: var(--font-mono);
@@ -764,6 +797,8 @@ html.js .hero-visual {
   border-radius: 4px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .event-game-badge.badge-lol { background: rgba(104, 182, 186, 0.16); color: var(--teal); border: 1px solid rgba(104, 182, 186, 0.35); }
 .event-game-badge.badge-val { background: rgba(255, 70, 85, 0.14); color: #ff4655; border: 1px solid rgba(255, 70, 85, 0.35); }
@@ -774,6 +809,46 @@ html.js .hero-visual {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+/* 2) Canlı Etkinlik Geri Sayım Rozeti */
+.event-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.event-countdown.cd-upcoming {
+  color: var(--orange);
+  background: rgba(244, 162, 97, 0.12);
+  border: 1px solid rgba(244, 162, 97, 0.34);
+}
+.event-countdown.cd-soon {
+  color: #fde047;
+  background: rgba(234, 179, 8, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.48);
+}
+.event-countdown.cd-live {
+  color: #fecaca;
+  background: rgba(220, 38, 38, 0.22);
+  border: 1px solid rgba(248, 113, 113, 0.58);
+  animation: cd-pulse 2s ease-in-out infinite;
+}
+.event-countdown.cd-past {
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--card-border);
+}
+@keyframes cd-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(248, 113, 113, 0); }
 }
 
 .event-info h3 {
@@ -922,14 +997,30 @@ html.js .hero-visual {
 }
 .faq-item {
   border-radius: var(--radius);
-  transition: border-color .25s ease, box-shadow .35s ease;
+  transition: border-color .25s ease, box-shadow .35s ease, background .25s ease;
+}
+.faq-accent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--orange), var(--teal));
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform .36s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 4;
+}
+.faq-item.open .faq-accent {
+  transform: scaleY(1);
 }
 .faq-item:hover {
   transform: none; /* Akordeon kartı yukarı zıplamaz, sabit ve net durur */
 }
 .faq-item.open {
-  border-color: rgba(244, 162, 97, 0.45);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  border-color: rgba(244, 162, 97, 0.48);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
 }
 .faq-trigger {
   width: 100%;
@@ -984,7 +1075,7 @@ html.js .hero-visual {
 .faq-panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows .32s var(--ease-spring);
+  transition: grid-template-rows .38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .faq-item.open .faq-panel {
   grid-template-rows: 1fr;
@@ -997,6 +1088,13 @@ html.js .hero-visual {
   color: var(--muted);
   font-size: 0.96rem;
   line-height: 1.68;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .3s ease, transform .34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-item.open .faq-panel p {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ==========================================================================
@@ -1105,40 +1203,63 @@ footer {
 }
 .copyright { margin: 0; color: #a4adc6; font-size: .88rem; opacity: .88; }
 
-/* Yukarı Çık (Back to Top) Butonu */
+/* 1) Dairesel İlerleme Halkalı Yukarı Çık (Back to Top) Butonu */
 .back-to-top {
   position: fixed;
   right: 24px;
   bottom: 24px;
   z-index: 18;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  border: 1px solid rgba(104, 182, 186, 0.35);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 0;
   background: rgba(13, 18, 38, 0.9);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
   color: var(--teal);
   display: grid;
   place-items: center;
   cursor: pointer;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(14px);
-  transition: opacity .25s ease, transform .25s var(--ease-spring), visibility .25s ease, border-color .2s ease, background .2s ease, color .2s ease;
+  transform: translateY(14px) scale(0.92);
+  transition: opacity .25s ease, transform .28s var(--ease-spring), visibility .25s ease, background .2s ease, color .2s ease;
 }
 .back-to-top.visible {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+}
+.btt-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.btt-ring-track {
+  fill: none;
+  stroke: rgba(104, 182, 186, 0.24);
+  stroke-width: 2.4;
+}
+.btt-ring-progress {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 131.95;
+  stroke-dashoffset: 131.95;
+  transition: stroke-dashoffset 0.1s linear, stroke 0.2s ease;
 }
 .back-to-top:hover {
-  border-color: var(--orange);
   background: var(--orange);
   color: #090c19;
-  transform: translateY(-3px);
+  transform: translateY(-3px) scale(1.04);
 }
-.back-to-top .icon { width: 20px; height: 20px; }
+.back-to-top:hover .btt-ring-track { stroke: rgba(9, 12, 25, 0.2); }
+.back-to-top:hover .btt-ring-progress { stroke: #090c19; }
+.back-to-top .icon { position: relative; z-index: 1; width: 19px; height: 19px; }
 
 /* Bildirim (Toast) */
 .toast {
@@ -1221,6 +1342,14 @@ footer {
   html { scroll-behavior: auto; }
   .slides { transition: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal.visible .games2 > .game-card,
+  .js .reveal.visible .contact-grid > .contact-card,
+  .js .reveal.visible .duo > .duo-card,
+  .js .reveal.visible .events > li,
+  .js .reveal.visible .faq-list > .faq-item {
+    animation: none;
+  }
+  .event-countdown.cd-live { animation: none; }
   .nav-pill { transition: none; }
   .dots button.active::after { animation: none; transform: scaleX(1); }
   html.js .nav,

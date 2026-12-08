@@ -294,6 +294,36 @@
       return `https://calendar.google.com/calendar/render?${params.toString()}`;
     }
 
+    // Etkinlik tarihine göre otomatik canlı geri sayım rozeti üretici
+    function buildCountdownBadge(d, hasTime) {
+      const now = new Date();
+      const diffMs = d.getTime() - now.getTime();
+      if (Number.isNaN(diffMs)) return null;
+
+      if (diffMs < -3 * 3600000) {
+        return el('span', { class: 'event-countdown cd-past', text: 'Tamamlandı' });
+      }
+      if (diffMs <= 0) {
+        return el('span', { class: 'event-countdown cd-live', text: '🔴 Canlı / Başladı' });
+      }
+
+      const startDay = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      const todayDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const dayDiff = Math.round((startDay - todayDay) / 86400000);
+
+      if (dayDiff === 0) {
+        const hrs = Math.floor(diffMs / 3600000);
+        const mins = Math.max(1, Math.ceil((diffMs % 3600000) / 60000));
+        const txt = hrs >= 1 ? `🔥 Bugün · ${hrs} sa kaldı` : `🔥 Bugün · ${mins} dk kaldı`;
+        return el('span', { class: 'event-countdown cd-soon', text: txt });
+      }
+      if (dayDiff === 1) {
+        const txt = hasTime ? `🔥 Yarın · ${fmtTime.format(d)}` : '🔥 Yarın';
+        return el('span', { class: 'event-countdown cd-soon', text: txt });
+      }
+      return el('span', { class: 'event-countdown cd-upcoming', text: `⏳ ${dayDiff} gün kaldı` });
+    }
+
     // Turnuva Kartlarını Listele
     function renderEventCards(items, label) {
       eventsList.innerHTML = '';
@@ -338,6 +368,7 @@
           el('div', { class: 'event-info' }, [
             el('div', { class: 'event-top-row' }, [
               el('span', { class: `event-game-badge badge-${code}`, text: ev.game || 'Espor' }),
+              buildCountdownBadge(d, hasTime),
               ev.status ? el('span', { class: 'event-status', text: `// ${ev.status}` }) : null
             ]),
             el('h3', { text: ev.title }),
@@ -436,7 +467,11 @@
         ])
       ]);
 
-      const card = el('article', { class: 'faq-item spotlight-card' }, [btn, panel]);
+      const card = el('article', { class: 'faq-item spotlight-card' }, [
+        el('span', { class: 'faq-accent', 'aria-hidden': 'true' }),
+        btn,
+        panel
+      ]);
 
       btn.addEventListener('click', () => {
         const willOpen = !card.classList.contains('open');
@@ -537,7 +572,7 @@
           io.unobserve(e.target);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.16, rootMargin: '0px 0px -48px 0px' });
     items.forEach(i => io.observe(i));
   } else {
     items.forEach(i => i.classList.add('visible'));
@@ -653,6 +688,8 @@
   const progressBar = document.querySelector('.scroll-progress-bar');
   const parallaxGrid = document.querySelector('.bg-grid-parallax');
   const backToTopBtn = document.getElementById('back-to-top');
+  const bttRingProgress = document.getElementById('btt-ring-progress');
+  const BTT_RING_CIRC = 131.95;
   const spyLinks = Array.from(document.querySelectorAll('#menu a:not(.nav-cta):not(.nav-pass)'))
     .map(a => {
       const href = a.getAttribute('href');
@@ -716,9 +753,14 @@
     if (headerNav) {
       headerNav.classList.toggle('is-scrolled', scrollTop > 44);
     }
-    if (progressBar && docHeight > 0) {
-      const progress = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
-      progressBar.style.width = `${progress}%`;
+    if (docHeight > 0) {
+      const ratio = Math.min(1, Math.max(0, scrollTop / docHeight));
+      if (progressBar) {
+        progressBar.style.width = `${ratio * 100}%`;
+      }
+      if (bttRingProgress) {
+        bttRingProgress.style.strokeDashoffset = `${(BTT_RING_CIRC * (1 - ratio)).toFixed(2)}`;
+      }
     }
     // Sonsuz tekrarlı gerçek parallax katman kayması (Asla altı boş kalmaz)
     if (parallaxGrid) {

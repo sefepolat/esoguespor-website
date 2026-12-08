@@ -27,7 +27,7 @@
     aug30: '#12070b',
     nov10: '#0a0a0d',
     sakura: '#110917',
-    spring: '#071610',
+    spring: '#0d3326',
     summer: '#061824',
     autumn: '#120c08',
     halloween: '#0c0716',
@@ -241,7 +241,7 @@
     const seasonalLink = document.createElement('link');
     seasonalLink.id = 'seasonal-theme-css';
     seasonalLink.rel = 'stylesheet';
-    seasonalLink.href = '/themes.css?v=16';
+    seasonalLink.href = '/themes.css?v=17';
     document.head.appendChild(seasonalLink);
   }
 
@@ -263,7 +263,8 @@
     apr23:  ['🇹🇷', '23 NİSAN', '// ULUSAL EGEMENLİK VE ÇOCUK BAYRAMI'],
     aug30:  ['🇹🇷', '30 AĞUSTOS', '// ZAFER BAYRAMIMIZ KUTLU OLSUN'],
     winter: ['❄', 'MUTLU YILLAR', `// HOŞ GELDİN ${targetYear}`],
-    finals: ['☕', 'FİNAL HAFTASI', '// TÜM ESOGÜ ÖĞRENCİLERİNE BAŞARILAR']
+    campus: ['🎓', 'HOŞ GELDİN KAMPÜS', '// ESOGÜ YENİ DÖNEM BAŞLIYOR'],
+    finals: ['☕', 'FİNAL HAFTASI', '// TÜM ÜNİVERSİTE ÖĞRENCİLERİNE BAŞARILAR']
   };
   if (badgeEl && badgeMap[activeTheme]) {
     const [ico, mainTxt, accentTxt] = badgeMap[activeTheme];
@@ -272,6 +273,7 @@
     badgeEl.appendChild(el('span', { text: mainTxt }));
     badgeEl.appendChild(el('span', { class: 'season-accent', text: accentTxt }));
     if (activeTheme === 'winter') badgeEl.title = 'Sürpriz için tıkla ❄';
+    else if (activeTheme === 'campus') badgeEl.title = 'Kampüs sürprizi için tıkla 🎓';
     else if (isNational) badgeEl.title = 'Bayram kutlaması için tıkla 🇹🇷';
     badgeEl.hidden = false;
   }
@@ -315,7 +317,7 @@
 
   // C) Üst Menü Altı Kavisli Süsleme Şeridi (Ana Sayfa & Player Pass)
   const lightsEl = document.getElementById('season-lights');
-  if (lightsEl && (activeTheme === 'winter' || activeTheme === 'halloween' || isNational || activeTheme === 'sakura' || activeTheme === 'spring' || activeTheme === 'summer' || activeTheme === 'autumn')) {
+  if (lightsEl && (activeTheme === 'winter' || activeTheme === 'halloween' || isNational || activeTheme === 'sakura' || activeTheme === 'spring' || activeTheme === 'summer' || activeTheme === 'campus' || activeTheme === 'autumn')) {
     const swags = isPassPage ? 5 : 8;
     const step = 1200 / swags;
     let dPath = 'M0 1';
@@ -336,8 +338,9 @@
         : activeTheme === 'sakura' ? 'rgba(249, 168, 212, 0.3)'
           : activeTheme === 'spring' ? 'rgba(74, 222, 128, 0.32)'
             : activeTheme === 'summer' ? 'rgba(250, 204, 21, 0.38)'
-              : activeTheme === 'autumn' ? 'rgba(245, 158, 11, 0.32)'
-                : 'rgba(205, 234, 255, 0.24)'
+              : activeTheme === 'campus' ? 'rgba(94, 234, 212, 0.36)'
+                : activeTheme === 'autumn' ? 'rgba(245, 158, 11, 0.32)'
+                  : 'rgba(205, 234, 255, 0.24)'
     );
     wirePath.setAttribute('stroke-width', '1.2');
     wireSvg.appendChild(wirePath);
@@ -429,6 +432,23 @@
         }
         lightsEl.appendChild(item);
       }
+    } else if (activeTheme === 'campus') {
+      const pennantCount = isPassPage ? (isNarrow ? 8 : 13) : (isNarrow ? 10 : 18);
+      const pennantCols = ['#2b41a6', '#5eead4', '#fb923c', '#facc15'];
+      for (let i = 0; i < pennantCount; i++) {
+        const swagPos = ((i + 0.5) / pennantCount) * swags;
+        const frac = swagPos - Math.floor(swagPos);
+        const dropPx = 3 + Math.sin(frac * Math.PI) * 7;
+        const pn = document.createElementNS(SVG_NS, 'svg');
+        pn.setAttribute('class', 'season-pennant');
+        pn.setAttribute('viewBox', '0 0 20 26');
+        pn.style.setProperty('--bulb-drop', `${dropPx.toFixed(1)}px`);
+        pn.style.setProperty('--bulb-dur', `${(3.4 + (i % 4) * 0.45).toFixed(2)}s`);
+        pn.style.setProperty('--bulb-delay', `${((i % 5) * 0.42).toFixed(2)}s`);
+        const col = pennantCols[i % pennantCols.length];
+        pn.innerHTML = `<polygon points="2,2 18,2 10,24" fill="${col}" stroke="rgba(255,255,255,0.45)" stroke-width="1" stroke-linejoin="round"/><line x1="4" y1="6" x2="16" y2="6" stroke="rgba(15,23,42,0.28)" stroke-width="1.3" stroke-linecap="round"/>`;
+        lightsEl.appendChild(pn);
+      }
     } else if (activeTheme === 'autumn') {
       const leafCount = isPassPage ? (isNarrow ? 8 : 13) : (isNarrow ? 10 : 18);
       const leafCols = ['#fbbf24', '#ea580c', '#dc2626', '#f59e0b'];
@@ -443,7 +463,13 @@
         lf.style.setProperty('--bulb-dur', `${(3.6 + (i % 4) * 0.5).toFixed(2)}s`);
         lf.style.setProperty('--bulb-delay', `${((i % 5) * 0.45).toFixed(2)}s`);
         const col = leafCols[i % leafCols.length];
-        lf.innerHTML = `<path fill="${col}" d="M12 2 L14.5 7.5 L20 6 L16.5 11 L21 14.5 L15 15.5 L16 20 L12 17 L8 20 L9 15.5 L3 14.5 L7.5 11 L4 6 L9.5 7.5 Z"/>`;
+        if (i % 2 === 0) {
+          // Organik kıvrımlı 3 loblu sonbahar yaprağı
+          lf.innerHTML = `<path fill="${col}" d="M12 20 C8 19, 4 17, 3 12 C6 11, 7 9.5, 5.5 6.5 C8.5 6, 10.2 4.5, 12 2 C13.8 4.5, 15.5 6, 18.5 6.5 C17 9.5, 18 11, 21 12 C20 17, 16 19, 12 20 Z"/><path d="M12 23 L12 5 M12 13 L7 10 M12 13 L17 10" stroke="rgba(254,243,199,0.58)" stroke-width="1.15" stroke-linecap="round" fill="none"/>`;
+        } else {
+          // Zarif kıvrımlı meşe/huş sonbahar yaprağı
+          lf.innerHTML = `<path fill="${col}" d="M12 19.5 C7.2 17, 5 11.5, 7 6.8 C8.6 3.8, 10.6 2.4, 12 1.8 C13.4 2.4, 15.4 3.8, 17 6.8 C19 11.5, 16.8 17, 12 19.5 Z"/><path d="M12 22.8 C11.8 17, 12 10, 12 4.2 M12 13.5 L8.6 10.8 M12 10.5 L15.4 8" stroke="rgba(254,243,199,0.58)" stroke-width="1.15" stroke-linecap="round" fill="none"/>`;
+        }
         lightsEl.appendChild(lf);
       }
     } else {
@@ -513,6 +539,7 @@
     const bats = [];
     const bees = [];
     const butterflies = [];
+    const springFireflies = [];
     const yakamozGlints = [];
     const waterRipples = [];
     const nightStars = [];
@@ -664,25 +691,112 @@
       ctx.fill();
     }
 
-    function drawMapleLeaf(sz) {
+    function drawSnowflake(r, alpha, light, detailed) {
+      const a = light ? Math.min(0.95, alpha + 0.34) : Math.min(0.96, alpha + 0.14);
+      const drawArms = () => {
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const ang = (i * Math.PI) / 3;
+          const ca = Math.cos(ang), sa = Math.sin(ang);
+          // Ana kristal kolu
+          ctx.moveTo(0, 0);
+          ctx.lineTo(ca * r, sa * r);
+          // Dış V kristal dalları
+          const bx = ca * r * 0.58, by = sa * r * 0.58;
+          const branchLen = r * 0.36;
+          const a1 = ang + 0.68, a2 = ang - 0.68;
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(a1) * branchLen, by + Math.sin(a1) * branchLen);
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(a2) * branchLen, by + Math.sin(a2) * branchLen);
+          // Yakın katmandaki büyük kar tanelerine ek iç kristal dalları
+          if (detailed) {
+            const ix = ca * r * 0.32, iy = sa * r * 0.32;
+            const innerLen = r * 0.24;
+            ctx.moveTo(ix, iy);
+            ctx.lineTo(ix + Math.cos(a1) * innerLen, iy + Math.sin(a1) * innerLen);
+            ctx.moveTo(ix, iy);
+            ctx.lineTo(ix + Math.cos(a2) * innerLen, iy + Math.sin(a2) * innerLen);
+          }
+        }
+        ctx.stroke();
+      };
+
+      ctx.lineCap = 'round';
+      if (light) {
+        // Açık kış gökyüzünde ince buz-mavi kenar + bembeyaz kristal kar tanesi
+        ctx.strokeStyle = `rgba(3, 105, 161, ${(a * 0.38).toFixed(2)})`;
+        ctx.lineWidth = Math.max(1.5, r * 0.23);
+        drawArms();
+        ctx.strokeStyle = `rgba(255, 255, 255, ${a.toFixed(2)})`;
+        ctx.lineWidth = Math.max(0.95, r * 0.13);
+        drawArms();
+      } else {
+        ctx.strokeStyle = `rgba(232, 246, 255, ${a.toFixed(2)})`;
+        ctx.lineWidth = Math.max(0.9, r * 0.14);
+        drawArms();
+      }
+      // Merkez buz kristali çekirdeği
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(0.85, r * 0.14), 0, Math.PI * 2);
+      ctx.fillStyle = light
+        ? `rgba(255, 255, 255, ${a.toFixed(2)})`
+        : `rgba(240, 249, 255, ${Math.min(1, a + 0.12).toFixed(2)})`;
+      ctx.fill();
+    }
+
+    function drawAutumnLeaf(sz, variant, alpha, light) {
       const s = sz / 12;
       ctx.beginPath();
-      ctx.moveTo(0, -12 * s);
-      ctx.lineTo(3 * s, -5 * s);
-      ctx.lineTo(10 * s, -7 * s);
-      ctx.lineTo(5.5 * s, -1 * s);
-      ctx.lineTo(11 * s, 3 * s);
-      ctx.lineTo(4.5 * s, 4.5 * s);
-      ctx.lineTo(5.5 * s, 9.5 * s);
-      ctx.lineTo(0, 6 * s);
-      ctx.lineTo(-5.5 * s, 9.5 * s);
-      ctx.lineTo(-4.5 * s, 4.5 * s);
-      ctx.lineTo(-11 * s, 3 * s);
-      ctx.lineTo(-5.5 * s, -1 * s);
-      ctx.lineTo(-10 * s, -7 * s);
-      ctx.lineTo(-3 * s, -5 * s);
+      if (variant === 0) {
+        // Organik 3 loblu yumuşak kıvrımlı çınar / akçaağaç sonbahar yaprağı
+        ctx.moveTo(0, 8.5 * s);
+        ctx.bezierCurveTo(-4.5 * s, 7.5 * s, -9.5 * s, 6.2 * s, -11.5 * s, 1.2 * s);
+        ctx.bezierCurveTo(-8.2 * s, 0.2 * s, -7 * s, -1.8 * s, -8.5 * s, -5.2 * s);
+        ctx.bezierCurveTo(-4.8 * s, -5.8 * s, -2.6 * s, -8.8 * s, 0, -13.5 * s);
+        ctx.bezierCurveTo(2.6 * s, -8.8 * s, 4.8 * s, -5.8 * s, 8.5 * s, -5.2 * s);
+        ctx.bezierCurveTo(7 * s, -1.8 * s, 8.2 * s, 0.2 * s, 11.5 * s, 1.2 * s);
+        ctx.bezierCurveTo(9.5 * s, 6.2 * s, 4.5 * s, 7.5 * s, 0, 8.5 * s);
+      } else if (variant === 1) {
+        // Kıvrımlı meşe / kestane sonbahar yaprağı
+        ctx.moveTo(0, 9.5 * s);
+        ctx.bezierCurveTo(-5.5 * s, 8 * s, -9 * s, 3.2 * s, -7.8 * s, -1.2 * s);
+        ctx.bezierCurveTo(-9.2 * s, -4.5 * s, -6.2 * s, -9.2 * s, 0, -13 * s);
+        ctx.bezierCurveTo(6.2 * s, -9.2 * s, 9.2 * s, -4.5 * s, 7.8 * s, -1.2 * s);
+        ctx.bezierCurveTo(9 * s, 3.2 * s, 5.5 * s, 8 * s, 0, 9.5 * s);
+      } else {
+        // Zarif sivri uçlu huş / ıhlamur yaprağı
+        ctx.moveTo(0, 9 * s);
+        ctx.bezierCurveTo(-6.8 * s, 5.8 * s, -8.5 * s, -2.5 * s, -4.5 * s, -8.2 * s);
+        ctx.quadraticCurveTo(-1.8 * s, -11.5 * s, 0, -13.2 * s);
+        ctx.quadraticCurveTo(1.8 * s, -11.5 * s, 4.5 * s, -8.2 * s);
+        ctx.bezierCurveTo(8.5 * s, -2.5 * s, 6.8 * s, 5.8 * s, 0, 9 * s);
+      }
       ctx.closePath();
       ctx.fill();
+
+      // Kıvrık yaprak sapı ve ince orta/yan damarlar
+      const veinAlpha = Math.min(0.65, alpha * 0.65);
+      ctx.strokeStyle = light
+        ? `rgba(120, 53, 15, ${veinAlpha.toFixed(2)})`
+        : `rgba(254, 243, 199, ${veinAlpha.toFixed(2)})`;
+      ctx.lineWidth = Math.max(0.7, 0.85 * s);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      // Sap + orta damar
+      ctx.moveTo(1.2 * s, 12.6 * s);
+      ctx.quadraticCurveTo(-0.3 * s, 10.4 * s, 0, 8.2 * s);
+      ctx.lineTo(0, -10.2 * s);
+      // Yan damarlar
+      ctx.moveTo(0, 2.2 * s);
+      ctx.lineTo(-4.8 * s, -1.2 * s);
+      ctx.moveTo(0, 2.2 * s);
+      ctx.lineTo(4.8 * s, -1.2 * s);
+      ctx.moveTo(0, -3.2 * s);
+      ctx.lineTo(-3.4 * s, -6.2 * s);
+      ctx.moveTo(0, -3.2 * s);
+      ctx.lineTo(3.4 * s, -6.2 * s);
+      ctx.stroke();
     }
 
     function drawBat(sz, flap) {
@@ -722,6 +836,7 @@
       sakura: ['249, 168, 212', '244, 114, 182', '255, 241, 248', '253, 230, 138'],
       spring: ['74, 222, 128', '34, 197, 94', '250, 204, 21', '255, 255, 255'],
       summer: ['250, 204, 21', '254, 240, 138', '56, 189, 248', '251, 146, 60'],
+      campus: ['94, 234, 212', '251, 146, 60', '250, 204, 21', '56, 189, 248', '255, 255, 255'],
       autumn: ['251, 191, 36', '234, 88, 12', '220, 38, 38', '245, 158, 11'],
       halloween: ['244, 162, 97', '167, 139, 250', '139, 92, 246', '52, 211, 153']
     };
@@ -737,27 +852,30 @@
           size: 2.8 + Math.random() * 4.2,
           rot: Math.random() * Math.PI * 2,
           rotSpeed: (Math.random() - 0.5) * 0.12,
+          variant: i % 3,
           life: 1, decay: 0.014 + Math.random() * 0.013,
           kind: isNational ? (i % 2 === 0 ? 'star5' : 'orb')
             : activeTheme === 'sakura' ? 'petal'
               : activeTheme === 'spring' ? (i % 3 === 0 ? 'orb' : 'sleaf')
-                : activeTheme === 'autumn' ? 'maple'
-                  : (i % 3 === 0 ? 'orb' : 'star'),
+                : activeTheme === 'autumn' ? 'autumnleaf'
+                  : activeTheme === 'campus' ? (i % 2 === 0 ? 'diamond' : 'orb')
+                    : (i % 3 === 0 ? 'orb' : 'star'),
           tint: burstColors[i % burstColors.length]
         });
       }
     };
 
-    if (['winter', 'sakura', 'spring', 'summer', 'autumn', 'halloween'].includes(activeTheme) || isNational) {
+    if (['winter', 'sakura', 'spring', 'summer', 'campus', 'autumn', 'halloween'].includes(activeTheme) || isNational) {
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         let lastSpawn = 0;
         const cursorTints = isNational ? ['227, 10, 23', '255, 255, 255']
           : activeTheme === 'sakura' ? ['249, 168, 212', '255, 241, 248']
             : activeTheme === 'spring' ? ['74, 222, 128', '250, 204, 21']
               : activeTheme === 'summer' ? ['250, 204, 21', '56, 189, 248']
-                : activeTheme === 'autumn' ? ['251, 191, 36', '234, 88, 12']
-                  : activeTheme === 'halloween' ? ['244, 162, 97', '167, 139, 250']
-                    : ['210, 240, 255', '244, 162, 97'];
+                : activeTheme === 'campus' ? ['94, 234, 212', '251, 146, 60']
+                  : activeTheme === 'autumn' ? ['251, 191, 36', '234, 88, 12']
+                    : activeTheme === 'halloween' ? ['244, 162, 97', '167, 139, 250']
+                      : ['210, 240, 255', '244, 162, 97'];
         window.addEventListener('mousemove', e => {
           const now = performance.now();
           if (now - lastSpawn < 38) return;
@@ -780,17 +898,19 @@
     const densityScale = isPassPage ? 0.72 : 1;
 
     if (activeTheme === 'winter') {
-      const flakeCount = Math.round((isMobile ? 46 : 78) * densityScale);
+      const flakeCount = Math.round((isMobile ? 42 : 70) * densityScale);
       for (let i = 0; i < flakeCount; i++) {
         const layer = i % 3;
         particles.push({
           x: Math.random() * width, y: Math.random() * height,
-          r: layer === 0 ? 1.0 + Math.random() * 0.9 : layer === 1 ? 1.9 + Math.random() * 1.2 : 3.1 + Math.random() * 1.5,
+          r: layer === 0 ? 2.4 + Math.random() * 1.2 : layer === 1 ? 4.6 + Math.random() * 2.2 : 7.4 + Math.random() * 3.2,
           layer,
-          speedY: layer === 0 ? 0.35 + Math.random() * 0.35 : layer === 1 ? 0.65 + Math.random() * 0.5 : 0.95 + Math.random() * 0.6,
-          drift: 0.28 + layer * 0.2 + Math.random() * 0.25,
+          speedY: layer === 0 ? 0.34 + Math.random() * 0.32 : layer === 1 ? 0.58 + Math.random() * 0.44 : 0.85 + Math.random() * 0.52,
+          drift: 0.28 + layer * 0.2 + Math.random() * 0.24,
           phase: Math.random() * Math.PI * 2,
-          alpha: layer === 0 ? 0.22 + Math.random() * 0.16 : layer === 1 ? 0.36 + Math.random() * 0.24 : 0.42 + Math.random() * 0.26
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * (layer === 2 ? 0.018 : 0.012),
+          alpha: layer === 0 ? 0.3 + Math.random() * 0.16 : layer === 1 ? 0.48 + Math.random() * 0.22 : 0.62 + Math.random() * 0.24
         });
       }
     } else if (isNational) {
@@ -874,6 +994,23 @@
           alpha: 0.62 + Math.random() * 0.2
         });
       }
+      // Bahar akşamı altın-yeşil ateş böcekleri & parlayan polen ışıkları (özellikle koyu temada bahar sıcaklığı verir)
+      const fireflyCount = Math.round((isMobile ? 16 : 26) * densityScale);
+      const ffTints = ['254, 240, 138', '134, 239, 172', '253, 224, 71', '251, 207, 232'];
+      for (let i = 0; i < fireflyCount; i++) {
+        springFireflies.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.5 + Math.random() * 1.9,
+          speedY: -(0.14 + Math.random() * 0.28),
+          drift: 0.32 + Math.random() * 0.38,
+          phase: Math.random() * Math.PI * 2,
+          pulse: Math.random() * Math.PI * 2,
+          pulseSpeed: 0.024 + Math.random() * 0.032,
+          alpha: 0.42 + Math.random() * 0.4,
+          tint: ffTints[i % ffTints.length]
+        });
+      }
     } else if (activeTheme === 'summer') {
       // Küçük parıldayan sarı güneş ışığı noktaları
       const dotCount = Math.round((isMobile ? 38 : 62) * densityScale);
@@ -950,10 +1087,14 @@
         : ['251, 191, 36', '234, 88, 12', '217, 119, 6', '185, 28, 28'];
       for (let i = 0; i < leafCount; i++) {
         const layer = i % 3;
+        const isAut = activeTheme === 'autumn';
         particles.push({
           x: Math.random() * width, y: Math.random() * height,
-          size: layer === 0 ? 4.5 + Math.random() * 2.0 : layer === 1 ? 7.0 + Math.random() * 2.6 : 10.2 + Math.random() * 3.2,
+          size: isAut
+            ? (layer === 0 ? 5.4 + Math.random() * 2.0 : layer === 1 ? 8.4 + Math.random() * 2.8 : 11.8 + Math.random() * 3.4)
+            : (layer === 0 ? 4.5 + Math.random() * 2.0 : layer === 1 ? 7.0 + Math.random() * 2.6 : 10.2 + Math.random() * 3.2),
           layer,
+          variant: i % 3,
           speedY: 0.45 + layer * 0.32 + Math.random() * 0.35,
           speedX: 0.3 + layer * 0.22 + Math.random() * 0.3,
           rot: Math.random() * Math.PI * 2,
@@ -993,13 +1134,27 @@
           alpha: 0.22 + Math.random() * 0.22
         });
       }
+    } else if (activeTheme === 'campus') {
+      const campusCount = Math.round((isMobile ? 28 : 48) * densityScale);
+      const tints = ['94, 234, 212', '251, 146, 60', '250, 204, 21', '56, 189, 248'];
+      for (let i = 0; i < campusCount; i++) {
+        const kind = i % 3 === 0 ? 'diamond' : (i % 3 === 1 ? 'spark4' : 'orb');
+        particles.push({
+          x: Math.random() * width, y: Math.random() * height,
+          kind,
+          r: kind === 'orb' ? 1.5 + Math.random() * 1.9 : 3.2 + Math.random() * 2.8,
+          speedY: -(0.28 + Math.random() * 0.52),
+          phase: Math.random() * Math.PI * 2,
+          drift: 0.28 + Math.random() * 0.4,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.03,
+          alpha: 0.28 + Math.random() * 0.42,
+          tint: tints[i % tints.length]
+        });
+      }
     } else {
       const sparkCount = Math.round((isMobile ? 22 : 36) * densityScale);
-      const tintSets = {
-        tournament: ['251, 191, 36', '253, 230, 138', '244, 162, 97'],
-        campus: ['244, 162, 97', '104, 182, 186']
-      };
-      const tints = tintSets[activeTheme];
+      const tints = ['251, 191, 36', '253, 230, 138', '244, 162, 97'];
       for (let i = 0; i < sparkCount; i++) {
         particles.push({
           x: Math.random() * width, y: Math.random() * height,
@@ -1025,35 +1180,17 @@
         for (const f of particles) {
           f.y += f.speedY;
           f.phase += 0.014;
+          f.rot += f.rotSpeed;
           f.x += Math.sin(f.phase) * f.drift + wind * (f.layer + 1) * 0.45;
-          if (f.y > height + 8) { f.y = -8; f.x = Math.random() * width; }
-          if (f.x > width + 8) f.x = -8;
-          if (f.x < -8) f.x = width + 8;
+          if (f.y > height + 16) { f.y = -16; f.x = Math.random() * width; }
+          if (f.x > width + 16) f.x = -16;
+          if (f.x < -16) f.x = width + 16;
 
-          if (light) {
-            // Açık kış gökyüzünde bembeyaz kar çekirdeği + ince buz-mavi kenar (gerçek kar hissi)
-            const a = Math.min(0.95, f.alpha + 0.34);
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r + 0.4, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 255, 255, ${a.toFixed(2)})`;
-            ctx.fill();
-            ctx.strokeStyle = `rgba(3, 105, 161, ${(a * 0.26).toFixed(2)})`;
-            ctx.lineWidth = 0.7;
-            ctx.stroke();
-          } else if (f.layer === 2) {
-            const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
-            grad.addColorStop(0, `rgba(235, 247, 255, ${f.alpha.toFixed(2)})`);
-            grad.addColorStop(1, 'rgba(235, 247, 255, 0)');
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(226, 242, 255, ${f.alpha.toFixed(2)})`;
-            ctx.fill();
-          }
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.rot);
+          drawSnowflake(f.r, f.alpha, light, f.layer === 2);
+          ctx.restore();
         }
       } else if (isNational) {
         for (const p of particles) {
@@ -1080,6 +1217,34 @@
         }
       } else if (activeTheme === 'spring') {
         const breeze = Math.sin(tick * 0.85) * 0.45 + windGust * 0.55;
+        // Sıcak bahar poleni / ateş böcekleri (koyu temada zümrüt bahar bahçesini canlandırır)
+        for (const ff of springFireflies) {
+          ff.y += ff.speedY;
+          ff.phase += 0.016;
+          ff.pulse += ff.pulseSpeed;
+          ff.x += Math.sin(ff.phase) * ff.drift + breeze * 0.22;
+          if (ff.y < -14) { ff.y = height + 14; ff.x = Math.random() * width; }
+          if (ff.x > width + 14) ff.x = -14;
+          if (ff.x < -14) ff.x = width + 14;
+
+          const glowWave = 0.45 + 0.55 * Math.sin(ff.pulse);
+          const a = (light ? ff.alpha * 0.45 : Math.min(0.95, ff.alpha + 0.22)) * glowWave;
+          const haloR = ff.r * (light ? 2.6 : 4.2);
+          const grad = ctx.createRadialGradient(ff.x, ff.y, 0, ff.x, ff.y, haloR);
+          grad.addColorStop(0, `rgba(${ff.tint}, ${(a * 0.85).toFixed(2)})`);
+          grad.addColorStop(1, `rgba(${ff.tint}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(ff.x, ff.y, haloR, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (!light) {
+            ctx.beginPath();
+            ctx.arc(ff.x, ff.y, ff.r * 0.72, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 254, 235, ${Math.min(1, a + 0.14).toFixed(2)})`;
+            ctx.fill();
+          }
+        }
         for (const p of particles) {
           p.y += p.speedY;
           p.phase += 0.016;
@@ -1162,7 +1327,7 @@
           const a = light ? Math.min(0.76, p.alpha + 0.14) : p.alpha;
           ctx.fillStyle = `rgba(${tint}, ${a.toFixed(2)})`;
           if (activeTheme === 'sakura') drawSakuraPetal(p.size);
-          else drawMapleLeaf(p.size);
+          else drawAutumnLeaf(p.size, p.variant || 0, a, light);
           ctx.restore();
         }
       } else if (activeTheme === 'summer') {
@@ -1294,6 +1459,58 @@
             : `rgba(254, 249, 195, ${Math.min(1, a + 0.16).toFixed(2)})`;
           ctx.fill();
         }
+      } else if (activeTheme === 'campus') {
+        for (const p of particles) {
+          p.y += p.speedY;
+          p.phase += 0.02;
+          p.rot += p.rotSpeed;
+          p.x += Math.sin(p.phase) * p.drift;
+          if (p.y < -14) { p.y = height + 14; p.x = Math.random() * width; }
+          const a = light ? Math.min(0.76, p.alpha + 0.18) : p.alpha;
+          const tint = (light && p.tint === '94, 234, 212') ? '15, 118, 110'
+            : (light && p.tint === '250, 204, 21') ? '217, 119, 6'
+              : p.tint;
+          if (p.kind === 'diamond') {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = `rgba(${tint}, ${a.toFixed(2)})`;
+            ctx.beginPath();
+            ctx.moveTo(0, -p.r * 1.15);
+            ctx.lineTo(p.r * 0.75, 0);
+            ctx.lineTo(0, p.r * 1.15);
+            ctx.lineTo(-p.r * 0.75, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          } else if (p.kind === 'spark4') {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = `rgba(${tint}, ${a.toFixed(2)})`;
+            ctx.beginPath();
+            const rr = p.r * 1.1;
+            const ir = p.r * 0.34;
+            for (let k = 0; k < 8; k++) {
+              const ang = (k * Math.PI) / 4;
+              const rad = k % 2 === 0 ? rr : ir;
+              const px = Math.cos(ang) * rad;
+              const py = Math.sin(ang) * rad;
+              if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          } else {
+            const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.6);
+            glow.addColorStop(0, `rgba(${tint}, ${a.toFixed(2)})`);
+            glow.addColorStop(1, `rgba(${tint}, 0)`);
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 2.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
       } else {
         for (const p of particles) {
           p.y += p.speedY;
@@ -1359,14 +1576,27 @@
         if (b.kind === 'star5') {
           ctx.fillStyle = `rgba(${b.tint}, ${a})`;
           drawFivePointStar(b.x, b.y, sz * 1.35, sz * 0.56, b.rot);
-        } else if (b.kind === 'petal' || b.kind === 'maple' || b.kind === 'sleaf') {
+        } else if (b.kind === 'petal' || b.kind === 'autumnleaf' || b.kind === 'sleaf') {
           ctx.save();
           ctx.translate(b.x, b.y);
           ctx.rotate(b.rot);
           ctx.fillStyle = `rgba(${b.tint}, ${a})`;
           if (b.kind === 'petal') drawSakuraPetal(sz * 1.5);
           else if (b.kind === 'sleaf') drawSpringLeaf(sz * 1.5);
-          else drawMapleLeaf(sz * 1.6);
+          else drawAutumnLeaf(sz * 1.7, b.variant || 0, parseFloat(a), light);
+          ctx.restore();
+        } else if (b.kind === 'diamond') {
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.rot);
+          ctx.fillStyle = `rgba(${b.tint}, ${a})`;
+          ctx.beginPath();
+          ctx.moveTo(0, -sz * 1.25);
+          ctx.lineTo(sz * 0.78, 0);
+          ctx.lineTo(0, sz * 1.25);
+          ctx.lineTo(-sz * 0.78, 0);
+          ctx.closePath();
+          ctx.fill();
           ctx.restore();
         } else if (b.kind === 'orb') {
           ctx.beginPath();
@@ -1396,7 +1626,7 @@
   }
 
   // E) Tıklama Kutlama Sürprizi (Easter Egg)
-  if (['winter', 'sakura', 'spring', 'summer', 'autumn', 'halloween'].includes(activeTheme) || isNational) {
+  if (['winter', 'sakura', 'spring', 'summer', 'campus', 'autumn', 'halloween'].includes(activeTheme) || isNational) {
     const wishSets = {
       winter: [
         `ESOGÜ E-Spor'dan Mutlu Yıllar ${targetYear}! ❄`,
@@ -1410,6 +1640,7 @@
       sakura: ['Bahar kampüse geldi! İyi oyunlar! 🌸', 'Yeni sezonda bol zaferler! 🌸'],
       spring: ['Eskişehir\'e bahar geldi! İyi oyunlar! 🌿', 'Kampüste bahar havası! Bol zaferler! 🌼'],
       summer: ['ESOGÜ E-Spor\'dan iyi tatiller ve bol zaferli bir yaz! ☀️', 'Yaz sezonunda da lobideyiz! İyi oyunlar! 🏖️'],
+      campus: ['Hoş geldin ESOGÜ\'lü! Yeni dönemde başarılar! 🎓', 'Meşelik\'te turnuva ve topluluk zamanı! ⚡', 'ESOGÜ E-Spor ailesi seni bekliyor! 🎮'],
       autumn: ['Eskişehir\'e sonbahar geldi! İyi oyunlar! 🍁', 'Güz döneminde kampüste buluşalım! 🍁'],
       halloween: ['Mutlu Cadılar Bayramı! 🎃', 'Karanlıkta bile iyi oyunlar! 👻']
     };
@@ -1422,8 +1653,9 @@
           : activeTheme === 'sakura' ? '.hero-emblem-sakura'
             : activeTheme === 'spring' ? '.hero-emblem-spring'
               : activeTheme === 'summer' ? '.hero-emblem-summer'
-                : activeTheme === 'autumn' ? '.hero-emblem-autumn'
-                  : '.hero-emblem-halloween'
+                : activeTheme === 'campus' ? '.hero-emblem-campus'
+                  : activeTheme === 'autumn' ? '.hero-emblem-autumn'
+                    : '.hero-emblem-halloween'
     );
 
     const triggerSurprise = e => {
@@ -1508,12 +1740,33 @@
       </div>`;
     widgetEl.hidden = false;
   } else if (widgetEl && activeTheme === 'campus') {
-    widgetEl.classList.add('sw-inline');
+    const passParams = new URLSearchParams();
+    if (carryTheme) passParams.set('theme', urlThemeParam);
+    if (carryMode) passParams.set('mode', urlModeParam);
+    const passHref = '/pass' + (passParams.toString() ? `?${passParams.toString()}` : '');
+    const stepsData = [
+      { num: '01', name: 'Üye Kaydı', desc: 'Kulübe resmi olarak katıl', href: '/kayit', external: true },
+      { num: '02', name: 'WhatsApp Topluluğu', desc: 'Anlık duyuruları kaçırma', href: '/whatsapp', external: true },
+      { num: '03', name: 'Sesli İletişim Kanalı', desc: 'Takım arkadaşı ve lobiler', href: '/sesli-kanal', external: true },
+      { num: '04', name: 'Dijital Player Pass', desc: 'Üye kartını hemen oluştur', href: passHref, external: false }
+    ];
+
+    widgetEl.classList.add('sw-campus');
     widgetEl.innerHTML = `
-      <div class="campus-steps">
-        <a class="campus-step" href="/kayit" target="_blank" rel="noopener"><b>01</b> Üye Kaydı</a>
-        <a class="campus-step" href="/whatsapp" target="_blank" rel="noopener"><b>02</b> WhatsApp</a>
-        <a class="campus-step" href="/sesli-kanal" target="_blank" rel="noopener"><b>03</b> Sesli Kanal</a>
+      <div class="campus-guide-head">
+        <span class="campus-guide-title">🎓 YENİ DÖNEM HIZLI BAŞLANGIÇ</span>
+        <span class="campus-guide-sub">ESOGÜ E-Spor</span>
+      </div>
+      <div class="campus-grid">
+        ${stepsData.map(s => `
+          <a class="campus-step-card" href="${s.href}"${s.external ? ' target="_blank" rel="noopener"' : ''}>
+            <span class="campus-step-num" aria-hidden="true">${s.num}</span>
+            <span class="campus-step-body">
+              <span class="campus-step-name"><span>${s.name}</span><span class="campus-step-arrow" aria-hidden="true">↗</span></span>
+              <span class="campus-step-desc">${s.desc}</span>
+            </span>
+          </a>
+        `).join('')}
       </div>`;
     widgetEl.hidden = false;
   }

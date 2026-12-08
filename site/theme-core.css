@@ -286,7 +286,11 @@ html.light-mode .arrow {
   color: #0f172a;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
 }
-html.light-mode .arrow:hover { color: #ffffff; }
+html.light-mode .arrow:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #ffffff;
+}
 html.light-mode .dots button { background: rgba(15, 23, 42, 0.22); }
 html.light-mode .dots button.active { background: rgba(15, 23, 42, 0.16); }
 html.light-mode .about-pillars div,
@@ -301,13 +305,38 @@ html.light-mode .tile {
 html.light-mode .game-logo {
   filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.18));
 }
+html.light-mode .game-card:hover .game-logo {
+  filter: drop-shadow(0 16px 22px rgba(15, 23, 42, 0.24));
+}
+html.light-mode .event-countdown.cd-upcoming {
+  color: #9a3412;
+  background: rgba(234, 88, 12, 0.12);
+  border-color: rgba(234, 88, 12, 0.34);
+}
+html.light-mode .event-countdown.cd-soon {
+  color: #854d0e;
+  background: rgba(234, 179, 8, 0.22);
+  border-color: rgba(161, 98, 7, 0.44);
+}
+html.light-mode .event-countdown.cd-live {
+  color: #991b1b;
+  background: rgba(220, 38, 38, 0.14);
+  border-color: rgba(220, 38, 38, 0.45);
+}
+html.light-mode .btt-ring-track { stroke: rgba(14, 116, 144, 0.22); }
+html.light-mode .back-to-top:hover .btt-ring-track { stroke: rgba(255, 255, 255, 0.28); }
+html.light-mode .back-to-top:hover .btt-ring-progress { stroke: #ffffff; }
 
 /* Takvim & Etkinlikler */
 html.light-mode .cal-nav {
   background: rgba(15, 23, 42, 0.04);
   color: var(--text);
 }
-html.light-mode .cal-nav:hover { color: #ffffff; }
+html.light-mode .cal-nav:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #ffffff;
+}
 html.light-mode .cal-day { background: rgba(15, 23, 42, 0.025); }
 html.light-mode .cal-day.has-events {
   background: rgba(14, 116, 144, 0.1);
@@ -357,7 +386,11 @@ html.light-mode .back-to-top {
   color: var(--teal);
   box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
 }
-html.light-mode .back-to-top:hover { color: #ffffff; }
+html.light-mode .back-to-top:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #ffffff;
+}
 html.light-mode .toast,
 html.light-mode body.pass-page .toast {
   background: rgba(255, 255, 255, 0.96);
