@@ -666,11 +666,13 @@ html:not(.light-mode) body.has-season:not(.theme-national) .nav nav .nav-cta:hov
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 15;
+  z-index: 1;
 }
-/* Player Pass sayfasında QR kodun ve kart metinlerinin okunurluğunu korumak için kartın arkasında kalır */
-body.pass-page .season-canvas {
-  z-index: 3;
+/* Tüm dönemsel efektler (kar, yaprak, ateş böceği, konfeti vb.) her sayfada içeriklerin arkasında kalır */
+body.has-season main:not(.pass-main):not(.links-main),
+body.has-season footer {
+  position: relative;
+  z-index: 2;
 }
 
 /* 10 Kasım: Saygın Monokrom Anma Görünümü */
@@ -2241,7 +2243,7 @@ body.theme-nov10 .hero-emblem-nov10 { display: block; }
   position: fixed;
   inset: 68px 0 auto 0;
   pointer-events: none;
-  z-index: 12;
+  z-index: 1;
   color: rgba(196, 181, 253, 0.24);
 }
 body.theme-halloween .halloween-webs { display: block; }
