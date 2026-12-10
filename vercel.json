@@ -22,6 +22,11 @@
       "source": "/linkedin",
       "destination": "https://www.linkedin.com/company/esoguespor/",
       "permanent": false
+    },
+    {
+      "source": "/x",
+      "destination": "https://x.com/esoguespor",
+      "permanent": false
     }
   ],
   "rewrites": [

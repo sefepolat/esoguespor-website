@@ -379,6 +379,7 @@ html.js .hero-visual {
 .js .reveal.visible .faq-list > :nth-child(4) { animation-delay: 360ms; }
 .js .reveal.visible .contact-grid > :nth-child(5),
 .js .reveal.visible .faq-list > :nth-child(5) { animation-delay: 460ms; }
+.js .reveal.visible .contact-grid > :nth-child(6),
 .js .reveal.visible .faq-list > :nth-child(6) { animation-delay: 540ms; }
 
 /* ==========================================================================
@@ -1102,7 +1103,7 @@ html.js .hero-visual {
    ========================================================================== */
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
   gap: 16px;
 }
 .contact-card {
@@ -1115,6 +1116,7 @@ html.js .hero-visual {
 }
 .contact-card.ch-whatsapp { --ch-accent: #25D366; }
 .contact-card.ch-instagram { --ch-accent: #E1306C; }
+.contact-card.ch-x { --ch-accent: #E2E8F0; }
 .contact-card.ch-voice { --ch-accent: #7289DA; }
 .contact-card.ch-linkedin { --ch-accent: #38BDF8; }
 .contact-card.ch-mail { --ch-accent: var(--orange); }

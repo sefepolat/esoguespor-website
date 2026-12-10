@@ -363,6 +363,7 @@ html.light-mode .contact-tile {
   border-color: rgba(15, 23, 42, 0.1);
 }
 html.light-mode .contact-card:hover .contact-tile { background: rgba(15, 23, 42, 0.07); }
+html.light-mode .contact-card.ch-x { --ch-accent: #0f172a; }
 
 /* Footer, Yukarı Çık, Toast, Geri Sayım */
 html.light-mode footer {
