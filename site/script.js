@@ -25,39 +25,46 @@
   // Mobil menü
   const menuBtn = document.querySelector('.menu-btn');
   const navEl = document.querySelector('.nav nav');
-  function closeMenu() { navEl.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  function closeMenu() {
+    navEl.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Menüyü aç');
+  }
   menuBtn.addEventListener('click', () => {
     const open = navEl.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
   });
   navEl.addEventListener('click', closeMenu);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Duyurular
+  // Duyurular (Yayın Kalitesinde Sabit Yükseklikli 16:9 Vitrin)
   const slider = document.querySelector('.slider');
   const track = slider.querySelector('.slides');
   const dotsEl = slider.querySelector('.dots');
+  const controlsEl = slider.querySelector('.slider-controls');
+  const counterEl = document.getElementById('slider-counter');
   const announcements = typeof ANNOUNCEMENTS !== 'undefined' ? ANNOUNCEMENTS : [];
 
   announcements.forEach((a, i) => {
     const hasLink = Boolean(a.link);
+    const hasImg = Boolean(a.image);
     const slide = el(hasLink ? 'a' : 'div', {
-      class: 'slide' + (hasLink ? ' clickable' : ''),
+      class: 'slide' + (hasLink ? ' clickable' : '') + (hasImg ? '' : ' slide--no-media'),
       role: 'group', 'aria-roledescription': 'slide',
       'aria-label': `${i + 1} / ${announcements.length}`
     });
     if (hasLink) { slide.href = a.link; slide.target = '_blank'; slide.rel = 'noopener'; }
 
-    if (a.image) {
-      // Görsel kırpılmadan orijinal en-boy oranıyla tam gösterilir; metin görselin altında yer alır
+    if (hasImg) {
       const imgAttrs = { class: 'slide-img', src: a.image, alt: a.alt || a.title };
       if (a.width) imgAttrs.width = a.width;
       if (a.height) imgAttrs.height = a.height;
       const img = el('img', imgAttrs);
       if (i > 0) img.loading = 'lazy';
-      slide.appendChild(img);
+      slide.appendChild(el('div', { class: 'slide-media' }, [img]));
     }
     slide.appendChild(el('div', { class: 'slide-text' }, [
       a.tag ? el('span', { class: 'tag', text: a.tag }) : null,
@@ -79,21 +86,11 @@
   } else {
     let index = 0, timer;
     const dots = announcements.map((_, i) => {
-      const b = el('button', { 'aria-label': `Duyuru ${i + 1}` });
+      const b = el('button', { type: 'button', 'aria-label': `Duyuru ${i + 1}` });
       b.addEventListener('click', () => { go(i); restart(); });
       dotsEl.appendChild(b);
       return b;
     });
-    const syncSliderHeight = () => {
-      const activeSlide = track.children[index];
-      if (activeSlide && activeSlide.offsetHeight > 0) {
-        track.style.height = `${activeSlide.offsetHeight}px`;
-      }
-    };
-    track.querySelectorAll('.slide-img').forEach(img => {
-      img.addEventListener('load', syncSliderHeight);
-    });
-    window.addEventListener('resize', syncSliderHeight);
 
     let isSliderPaused = false;
     const triggerDotFill = () => {
@@ -120,9 +117,14 @@
     const go = i => {
       index = (i + count) % count;
       track.style.transform = `translateX(-${index * 100}%)`;
-      dots.forEach((d, n) => d.classList.toggle('active', n === index));
+      dots.forEach((d, n) => {
+        const isCurrent = n === index;
+        d.classList.toggle('active', isCurrent);
+        if (isCurrent) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
+      });
       Array.from(track.children).forEach((s, n) => s.toggleAttribute('inert', n !== index));
-      syncSliderHeight();
+      if (counterEl) counterEl.textContent = `${index + 1} / ${count}`;
       triggerDotFill();
     };
     const restart = () => {
@@ -132,7 +134,7 @@
         timer = setInterval(() => go(index + 1), 6000);
       }
     };
-    if (count < 2) slider.querySelectorAll('.arrow, .dots').forEach(n => n.hidden = true);
+    if (count < 2 && controlsEl) controlsEl.hidden = true;
 
     slider.querySelector('.prev').addEventListener('click', () => { go(index - 1); restart(); });
     slider.querySelector('.next').addEventListener('click', () => { go(index + 1); restart(); });
@@ -161,7 +163,7 @@
   }
 
   // ==========================================================================
-  // Turnuva & Etkinlik Takvimi Motoru
+  // Turnuva & Etkinlik Takvimi + Hero Sıradaki Etkinlik Kartı
   // ==========================================================================
   const events = (typeof EVENTS !== 'undefined' ? EVENTS : []).slice()
     .sort((a, b) => new Date(a.date) - new Date(b.date));
@@ -169,31 +171,110 @@
   if (events.length) {
     const calEl = document.getElementById('etkinlikler');
     const navEvents = document.getElementById('nav-events');
+    const heroNextEl = document.getElementById('hero-next-event');
     const monthTitle = document.getElementById('cal-month-title');
     const daysContainer = document.getElementById('cal-days');
+    const monthEmptyEl = document.getElementById('cal-month-empty');
+    const legendEl = document.getElementById('cal-legend');
     const prevBtn = document.getElementById('cal-prev');
     const nextBtn = document.getElementById('cal-next');
     const filterLabel = document.getElementById('cal-filter-label');
     const resetFilterBtn = document.getElementById('cal-reset-filter');
     const eventsList = document.getElementById('calendar-events-list');
 
-    // Başlangıç ayı: ilk etkinliğin ayı veya geçerli ay
+    const GAME_LABELS = { lol: 'LoL', val: 'VALORANT', tft: 'TFT', gen: 'Genel' };
     const firstDate = new Date(events[0].date);
     let viewYear = firstDate.getFullYear();
-    let viewMonth = firstDate.getMonth(); // 0-indexed (10 = Kasım)
+    let viewMonth = firstDate.getMonth();
     let selectedDateKey = null;
+    let selectedGameCode = null;
 
     const fmtMonthLong = new Intl.DateTimeFormat('tr-TR', { month: 'long', year: 'numeric' });
     const fmtMonthShort = new Intl.DateTimeFormat('tr-TR', { month: 'short' });
     const fmtDayFull = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
     const fmtTime = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit' });
 
-    // Tarih formatlayıcı: YYYY-MM-DD
     function toKey(d) {
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, '0');
       const day = String(d.getDate()).padStart(2, '0');
       return `${y}-${m}-${day}`;
+    }
+
+    function formatYearReturnLabel(d) {
+      const raw = fmtMonthLong.format(d);
+      const cap = raw.charAt(0).toUpperCase() + raw.slice(1);
+      const lastDigit = d.getFullYear() % 10;
+      const suffix = lastDigit === 6 ? "'ya"
+        : (lastDigit === 2 || lastDigit === 7 ? "'ye"
+          : (lastDigit === 1 || lastDigit === 3 || lastDigit === 4 || lastDigit === 5 || lastDigit === 8 ? "'e" : "'a"));
+      return `${cap}${suffix} dön`;
+    }
+
+    function getCountdownMeta(d, hasTime) {
+      const now = new Date();
+      const diffMs = d.getTime() - now.getTime();
+      if (Number.isNaN(diffMs)) return null;
+      if (diffMs < -3 * 3600000) return { cls: 'cd-past', text: 'Tamamlandı', isPast: true };
+      if (diffMs <= 0) return { cls: 'cd-live', text: 'Canlı', isPast: false };
+
+      const startDay = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      const todayDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const dayDiff = Math.round((startDay - todayDay) / 86400000);
+
+      if (dayDiff === 0) {
+        const hrs = Math.floor(diffMs / 3600000);
+        const mins = Math.max(1, Math.ceil((diffMs % 3600000) / 60000));
+        return {
+          cls: 'cd-soon',
+          text: hrs >= 1 ? `Bugün, ${hrs} sa kaldı` : `Bugün, ${mins} dk kaldı`,
+          isPast: false
+        };
+      }
+      if (dayDiff === 1) {
+        return {
+          cls: 'cd-soon',
+          text: hasTime ? `Yarın, ${fmtTime.format(d)}` : 'Yarın',
+          isPast: false
+        };
+      }
+      return { cls: 'cd-upcoming', text: `${dayDiff} gün kaldı`, isPast: false };
+    }
+
+    // Hero içinde yumuşak, tema uyumlu "Sıradaki Etkinlik" kartını doldur
+    if (heroNextEl) {
+      const upcoming = events.find(ev => {
+        const meta = getCountdownMeta(new Date(ev.date), String(ev.date).includes('T'));
+        return meta && !meta.isPast;
+      });
+      if (upcoming) {
+        const ud = new Date(upcoming.date);
+        const hasTime = String(upcoming.date).includes('T');
+        const meta = getCountdownMeta(ud, hasTime);
+        const kickerText = meta ? `Sıradaki etkinlik (${meta.text})` : 'Sıradaki etkinlik';
+        const subParts = [
+          hasTime ? fmtTime.format(ud) : null,
+          upcoming.place || null
+        ].filter(Boolean);
+
+        heroNextEl.innerHTML = '';
+        heroNextEl.appendChild(el('span', { class: 'hne-date' }, [
+          el('b', { text: String(ud.getDate()) }),
+          el('span', { text: fmtMonthShort.format(ud) })
+        ]));
+        heroNextEl.appendChild(el('span', { class: 'hne-body' }, [
+          el('span', { class: 'hne-kicker' }, [
+            el('span', { class: 'hne-dot', 'aria-hidden': 'true' }),
+            document.createTextNode(kickerText)
+          ]),
+          el('span', { class: 'hne-title', text: upcoming.title }),
+          subParts.length ? el('span', { class: 'hne-place', text: subParts.join(' — ') }) : null
+        ]));
+        const arrowIcon = icon('arrow');
+        arrowIcon.classList.add('hne-arrow');
+        heroNextEl.appendChild(arrowIcon);
+        heroNextEl.hidden = false;
+      }
     }
 
     // Etkinlikleri tarihlere göre haritala
@@ -204,51 +285,86 @@
       eventsByDate[key].push(ev);
     });
 
+    function getFilteredEvents() {
+      let list = events;
+      if (selectedGameCode) {
+        list = list.filter(ev => (ev.gameCode || 'gen') === selectedGameCode);
+      }
+      if (selectedDateKey) {
+        list = list.filter(ev => toKey(new Date(ev.date)) === selectedDateKey);
+      }
+      return list;
+    }
+
+    function getFilterTitle() {
+      const gamePart = selectedGameCode ? `${GAME_LABELS[selectedGameCode] || selectedGameCode} ` : '';
+      if (selectedDateKey) {
+        const [y, m, d] = selectedDateKey.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        return `${fmtDayFull.format(dt)} ${gamePart}Etkinlikleri`;
+      }
+      return selectedGameCode ? `${gamePart}Turnuva & Etkinlikleri` : 'Tüm Yaklaşan Turnuvalar';
+    }
+
+    function refreshView() {
+      renderCalendar();
+      renderEventCards(getFilteredEvents(), getFilterTitle());
+    }
+
     // Takvim Izgarasını Çiz
     function renderCalendar() {
       daysContainer.innerHTML = '';
       const firstDayOfMonth = new Date(viewYear, viewMonth, 1);
       const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
 
-      // Ay başlığı (Örn: Kasım 2026)
       const rawTitle = fmtMonthLong.format(firstDayOfMonth);
       monthTitle.textContent = rawTitle.charAt(0).toUpperCase() + rawTitle.slice(1);
 
-      // Pazartesi başlangıçlı gün indeksi (0: Pt, 6: Pz)
       let startDay = firstDayOfMonth.getDay() - 1;
       if (startDay === -1) startDay = 6;
 
-      // Önceki aydan taşan boşluklar
       const prevMonthDays = new Date(viewYear, viewMonth, 0).getDate();
       for (let i = startDay - 1; i >= 0; i--) {
-        const d = el('div', { class: 'cal-day other-month', text: String(prevMonthDays - i) });
-        daysContainer.appendChild(d);
+        daysContainer.appendChild(el('div', { class: 'cal-day other-month', text: String(prevMonthDays - i) }));
       }
 
       const todayKey = toKey(new Date());
+      let monthMatchCount = 0;
 
-      // Ayın günleri
       for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
         const currentDate = new Date(viewYear, viewMonth, dayNum);
         const dateKey = toKey(currentDate);
-        const dayEvents = eventsByDate[dateKey] || [];
-        const hasEvents = dayEvents.length > 0;
+        const allDayEvents = eventsByDate[dateKey] || [];
+        const dayEvents = selectedGameCode
+          ? allDayEvents.filter(ev => (ev.gameCode || 'gen') === selectedGameCode)
+          : allDayEvents;
+        const hasAny = allDayEvents.length > 0;
+        const hasMatch = dayEvents.length > 0;
+        if (hasMatch) monthMatchCount++;
+
         const isSelected = selectedDateKey === dateKey;
         const isToday = dateKey === todayKey;
 
         let dayClass = 'cal-day';
-        if (hasEvents) dayClass += ' has-events';
+        if (hasMatch) dayClass += ' has-events';
+        else if (hasAny && selectedGameCode) dayClass += ' is-dimmed';
         if (isSelected) dayClass += ' is-selected';
         if (isToday) dayClass += ' is-today';
 
-        const dayEl = el('div', {
+        const dayEl = el(hasMatch ? 'button' : 'div', hasMatch ? {
+          type: 'button',
+          class: dayClass,
+          'data-date': dateKey,
+          'aria-label': `${fmtDayFull.format(currentDate)}, ${dayEvents.length} etkinlik`,
+          'aria-pressed': String(isSelected),
+          text: String(dayNum)
+        } : {
           class: dayClass,
           'data-date': dateKey,
           text: String(dayNum)
         });
 
-        // Etkinlik noktaları (dots)
-        if (hasEvents) {
+        if (hasMatch) {
           const dotsWrap = el('div', { class: 'cal-dots' });
           dayEvents.forEach(ev => {
             const code = ev.gameCode || 'gen';
@@ -257,20 +373,44 @@
           dayEl.appendChild(dotsWrap);
 
           dayEl.addEventListener('click', () => {
-            if (selectedDateKey === dateKey) {
-              // Tıklanan güne tekrar tıklanırsa filtreyi kaldır
-              selectedDateKey = null;
-              renderCalendar();
-              renderEventCards(events, 'Tüm Yaklaşan Turnuvalar');
-            } else {
-              selectedDateKey = dateKey;
-              renderCalendar();
-              renderEventCards(dayEvents, `${fmtDayFull.format(currentDate)} Turnuvaları`);
-            }
+            selectedDateKey = selectedDateKey === dateKey ? null : dateKey;
+            refreshView();
           });
         }
 
         daysContainer.appendChild(dayEl);
+      }
+
+      // Boş aylarda en yakın etkinlik ayına hızlı dönüş kestirmesi
+      if (monthEmptyEl) {
+        if (monthMatchCount === 0) {
+          const pool = selectedGameCode
+            ? events.filter(ev => (ev.gameCode || 'gen') === selectedGameCode)
+            : events;
+          const jumpTarget = pool.length ? new Date(pool[0].date) : firstDate;
+          monthEmptyEl.innerHTML = '';
+          monthEmptyEl.appendChild(el('span', {
+            text: selectedGameCode && pool.length === 0
+              ? 'Bu oyun için planlı etkinlik yok.'
+              : 'Bu ayda planlı etkinlik yok.'
+          }));
+          if (pool.length > 0) {
+            const jumpBtn = el('button', {
+              type: 'button',
+              class: 'cal-jump-btn',
+              text: formatYearReturnLabel(jumpTarget)
+            });
+            jumpBtn.addEventListener('click', () => {
+              viewYear = jumpTarget.getFullYear();
+              viewMonth = jumpTarget.getMonth();
+              renderCalendar();
+            });
+            monthEmptyEl.appendChild(jumpBtn);
+          }
+          monthEmptyEl.hidden = false;
+        } else {
+          monthEmptyEl.hidden = true;
+        }
       }
     }
 
@@ -294,46 +434,22 @@
       return `https://calendar.google.com/calendar/render?${params.toString()}`;
     }
 
-    // Etkinlik tarihine göre otomatik canlı geri sayım rozeti üretici
     function buildCountdownBadge(d, hasTime) {
-      const now = new Date();
-      const diffMs = d.getTime() - now.getTime();
-      if (Number.isNaN(diffMs)) return null;
-
-      if (diffMs < -3 * 3600000) {
-        return el('span', { class: 'event-countdown cd-past', text: 'Tamamlandı' });
-      }
-      if (diffMs <= 0) {
-        return el('span', { class: 'event-countdown cd-live', text: '🔴 Canlı / Başladı' });
-      }
-
-      const startDay = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-      const todayDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const dayDiff = Math.round((startDay - todayDay) / 86400000);
-
-      if (dayDiff === 0) {
-        const hrs = Math.floor(diffMs / 3600000);
-        const mins = Math.max(1, Math.ceil((diffMs % 3600000) / 60000));
-        const txt = hrs >= 1 ? `🔥 Bugün · ${hrs} sa kaldı` : `🔥 Bugün · ${mins} dk kaldı`;
-        return el('span', { class: 'event-countdown cd-soon', text: txt });
-      }
-      if (dayDiff === 1) {
-        const txt = hasTime ? `🔥 Yarın · ${fmtTime.format(d)}` : '🔥 Yarın';
-        return el('span', { class: 'event-countdown cd-soon', text: txt });
-      }
-      return el('span', { class: 'event-countdown cd-upcoming', text: `⏳ ${dayDiff} gün kaldı` });
+      const meta = getCountdownMeta(d, hasTime);
+      if (!meta) return null;
+      return el('span', { class: `event-countdown ${meta.cls}`, text: meta.text });
     }
 
     // Turnuva Kartlarını Listele
     function renderEventCards(items, label) {
       eventsList.innerHTML = '';
       filterLabel.textContent = `${label} (${items.length})`;
-      resetFilterBtn.hidden = !selectedDateKey;
+      resetFilterBtn.hidden = !(selectedDateKey || selectedGameCode);
 
       if (!items || items.length === 0) {
         eventsList.appendChild(el('div', {
           class: 'no-events-box',
-          text: 'Seçilen tarihte planlanmış turnuva bulunmuyor. Diğer günlerdeki etkinliklerimizi inceleyebilirsiniz.'
+          text: 'Seçilen filtrede planlanmış turnuva bulunmuyor. Diğer oyunları veya tarihleri inceleyebilirsiniz.'
         }));
         return;
       }
@@ -359,22 +475,19 @@
         ].filter(Boolean);
 
         const card = el('li', { class: 'spotlight-card' }, [
-          // Sol Tarih Bloğu
           el('div', { class: 'event-date' }, [
             el('b', { text: String(d.getDate()) }),
             el('span', { text: fmtMonthShort.format(d) })
           ]),
-          // Orta Bilgi Alanı
           el('div', { class: 'event-info' }, [
             el('div', { class: 'event-top-row' }, [
               el('span', { class: `event-game-badge badge-${code}`, text: ev.game || 'Espor' }),
               buildCountdownBadge(d, hasTime),
-              ev.status ? el('span', { class: 'event-status', text: `// ${ev.status}` }) : null
+              ev.status ? el('span', { class: 'event-status', text: ev.status }) : null
             ]),
             el('h3', { text: ev.title }),
             el('div', { class: 'event-meta' }, metaSpans)
           ]),
-          // Sağ Butonlar (Kayıt Ol + Google Takvime Ekle)
           el('div', { class: 'event-action' }, [
             ev.link ? el('a', { class: 'btn-3d primary', href: ev.link, target: '_blank', rel: 'noopener' }, [
               el('span', { class: 'btn-top', text: ev.linkText || 'Kayıt Ol' })
@@ -393,6 +506,40 @@
         ]);
 
         eventsList.appendChild(card);
+      });
+    }
+
+    // Etkileşimli Oyun Filtreleri (LoL / VALORANT / TFT / Genel)
+    if (legendEl) {
+      const legendBtns = Array.from(legendEl.querySelectorAll('.legend-btn[data-game]'));
+      const syncLegendButtons = () => {
+        legendBtns.forEach(b => {
+          const active = b.getAttribute('data-game') === selectedGameCode;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+      };
+      legendBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const code = btn.getAttribute('data-game');
+          selectedGameCode = selectedGameCode === code ? null : code;
+          selectedDateKey = null;
+          syncLegendButtons();
+          refreshView();
+        });
+      });
+
+      resetFilterBtn.addEventListener('click', () => {
+        selectedDateKey = null;
+        selectedGameCode = null;
+        syncLegendButtons();
+        refreshView();
+      });
+    } else {
+      resetFilterBtn.addEventListener('click', () => {
+        selectedDateKey = null;
+        selectedGameCode = null;
+        refreshView();
       });
     }
 
@@ -415,20 +562,11 @@
       renderCalendar();
     });
 
-    // Filtreyi Sıfırla Butonu
-    resetFilterBtn.addEventListener('click', () => {
-      selectedDateKey = null;
-      renderCalendar();
-      renderEventCards(events, 'Tüm Yaklaşan Turnuvalar');
-    });
-
-    // İlk Çalıştırma
-    renderCalendar();
-    renderEventCards(events, 'Tüm Yaklaşan Turnuvalar');
+    refreshView();
 
     calEl.hidden = false;
     navEvents.hidden = false;
-    navEvents.textContent = 'Turnuva Takvimi';
+    navEvents.textContent = 'Takvim';
   }
 
   // ==========================================================================
@@ -442,7 +580,6 @@
     faqs.forEach((item, i) => {
       const btnId = `faq-btn-${i}`;
       const panelId = `faq-panel-${i}`;
-      const num = String(i + 1).padStart(2, '0');
 
       const btn = el('button', {
         type: 'button',
@@ -451,7 +588,6 @@
         'aria-expanded': 'false',
         'aria-controls': panelId
       }, [
-        el('span', { class: 'faq-idx', text: num }),
         el('span', { class: 'faq-q', text: item.q }),
         el('span', { class: 'faq-icon', 'aria-hidden': 'true' }, [icon('plus')])
       ]);
@@ -490,79 +626,13 @@
     });
 
     faqSection.hidden = false;
-
-    // Google FAQPage JSON-LD yapısal verisini FAQS dizisinden otomatik üret
-    const faqSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: faqs.map(item => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.a
-        }
-      }))
-    };
-    const faqLdScript = document.createElement('script');
-    faqLdScript.type = 'application/ld+json';
-    faqLdScript.textContent = JSON.stringify(faqSchema);
-    document.head.appendChild(faqLdScript);
   }
 
   // ==========================================================================
-  // Studio Animasyonları: Scramble, 3D Tilt, Magnetic, Progress & Parallax
+  // Çevik Görünüm & Mikro Etkileşimler (3D Tilt, Delegated Spotlight, Magnetic)
   // ==========================================================================
 
-  // 1. Text Scramble / Decoder (Alternatif C: Harf Harf Soldan Sağa Ritmik Çözücü)
-  function scrambleText(element) {
-    if (element._scrambling) return;
-    const original = element.textContent;
-    const chars = '01/<>[]+*';
-    const len = original.length;
-    let frame = 0;
-    const speed = 3; // Her harf için 3 kare (~50ms)
-    const cyclesPerLetter = 4;
-    const totalFrames = len * speed + cyclesPerLetter * 2;
-    element._scrambling = true;
-    // Animasyon sırasında satır taşması ve alt metin kaymasını tamamen engelle
-    element.style.height = `${element.offsetHeight}px`;
-    element.style.overflow = 'hidden';
-
-    function update() {
-      let output = '';
-      const currentIndex = Math.floor(frame / speed);
-      for (let i = 0; i < len; i++) {
-        if (original[i] === ' ') {
-          output += ' ';
-          continue;
-        }
-        if (i < currentIndex - cyclesPerLetter) {
-          // Çözülmüş, yerine kilitlenmiş orijinal harf
-          output += original[i];
-        } else if (i <= currentIndex) {
-          // O an çözülmekte olan aktif siber karakter
-          output += chars[Math.floor(Math.random() * chars.length)];
-        } else {
-          // Henüz sırası gelmemiş harf
-          output += original[i];
-        }
-      }
-      element.textContent = output;
-      frame++;
-      if (frame <= totalFrames) {
-        requestAnimationFrame(update);
-      } else {
-        element.textContent = original;
-        element.style.height = '';
-        element.style.overflow = '';
-        element._scrambling = false;
-      }
-    }
-    requestAnimationFrame(update);
-  }
-
-  // Kaydırınca beliren bölümler (Yumuşak kademeli geçiş)
+  // Kaydırınca beliren bölümler (Tek-geçişli çevik giriş)
   const items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
@@ -572,7 +642,7 @@
           io.unobserve(e.target);
         }
       });
-    }, { threshold: 0.16, rootMargin: '0px 0px -48px 0px' });
+    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
     items.forEach(i => io.observe(i));
   } else {
     items.forEach(i => i.classList.add('visible'));
@@ -580,27 +650,20 @@
 
   // Masaüstü için Mikro Etkileşimler (Hover ve Pointer kontrolleri — mobilde scroll kasmaz)
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    // 1. Scramble sadece masaüstü hover anında çalışır (scroll tetiklemesi kapalı)
-    const scrambleElements = document.querySelectorAll('[data-scramble]');
-    scrambleElements.forEach(el => {
-      el.addEventListener('mouseenter', () => scrambleText(el));
-    });
+    // 1. Delegated Spotlight Cursor Tracking (Dinamik takvim kartları dahil her zaman aktif)
+    document.addEventListener('pointermove', e => {
+      const card = e.target && e.target.closest ? e.target.closest('.spotlight-card') : null;
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    }, { passive: true });
 
-    // 2. Spotlight Cursor Tracking (Kart üstü dinamik ışık)
-    const spotlightCards = document.querySelectorAll('.spotlight-card');
-    spotlightCards.forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-      });
-    });
-
-    // 3. 3D Interactive Tilt (Hero Logo & Oyun Kartları - Belirgin ve Güçlü)
+    // 2. 3D Interactive Tilt (Hero Logo & Oyun Kartları)
     const tiltElements = document.querySelectorAll('.tilt-element');
     tiltElements.forEach(el => {
       const isHeroLogo = el.classList.contains('hero-logo-wrap') || el.classList.contains('hero-logo');
-      const maxRot = isHeroLogo ? 18 : 8; // Hero logosunda 18 derece belirgin eğim
+      const maxRot = isHeroLogo ? 18 : 8;
       const maxScale = isHeroLogo ? 1.05 : 1.02;
 
       el.addEventListener('mousemove', e => {
@@ -615,14 +678,16 @@
         }
       });
       el.addEventListener('mouseleave', () => {
-        el.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        el.style.transform = isHeroLogo
+          ? 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)'
+          : '';
         if (isHeroLogo) {
           el.style.filter = 'drop-shadow(0 20px 40px rgba(0, 0, 0, 0.65))';
         }
       });
     });
 
-    // 4. Magnetic Button (Hero Ana Buton Mıknatıs Çekimi)
+    // 3. Magnetic Button (Hero Ana Buton Mıknatıs Çekimi)
     const magneticBtns = document.querySelectorAll('.magnetic-btn');
     magneticBtns.forEach(btn => {
       btn.addEventListener('mousemove', e => {
@@ -673,11 +738,11 @@
     ta.remove();
   }
 
-  document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
-    link.addEventListener('click', e => {
-      const email = link.getAttribute('href').replace(/^mailto:/i, '').split('?')[0];
+  // Ayrı "E-posta Adresini Kopyala" butonları (mailto: bağlantıları engellenmez)
+  document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const email = (btn.getAttribute('data-copy-email') || '').trim();
       if (email) {
-        e.preventDefault();
         copyText(email).then(() => showToast(`${email} panoya kopyalandı!`));
       }
     });
@@ -751,7 +816,9 @@
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     // Yüzen Ada Navbar (.is-scrolled — masaüstü ve mobilde her zaman görünür)
     if (headerNav) {
-      headerNav.classList.toggle('is-scrolled', scrollTop > 44);
+      const scrolled = scrollTop > 44;
+      headerNav.classList.toggle('is-scrolled', scrolled);
+      document.body.classList.toggle('is-nav-scrolled', scrolled);
     }
     if (docHeight > 0) {
       const ratio = Math.min(1, Math.max(0, scrollTop / docHeight));
@@ -770,8 +837,10 @@
     if (backToTopBtn) {
       backToTopBtn.classList.toggle('visible', scrollTop > 420);
     }
-    // Navbar Scroll-Spy (Aktif bölüm vurgusu — en alttaki SSS dahil)
-    const visibleSpy = spyLinks.filter(({ sec }) => !sec.hidden);
+    // Navbar Scroll-Spy (Sayfa içi gerçek dikey sıraya göre aktif bölüm vurgusu)
+    const visibleSpy = spyLinks
+      .filter(({ sec }) => !sec.hidden)
+      .sort((x, y) => x.sec.getBoundingClientRect().top - y.sec.getBoundingClientRect().top);
     let activeLink = null;
     const atBottom = scrollTop + window.innerHeight >= document.documentElement.scrollHeight - 40;
     if (atBottom && visibleSpy.length) {

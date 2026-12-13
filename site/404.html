@@ -12,14 +12,16 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/tokens.css?v=2">
-  <link rel="stylesheet" href="/style.css?v=27">
-  <link rel="stylesheet" href="/theme-core.css?v=6">
-  <script src="/theme-boot.js?v=5"></script>
+  <link rel="stylesheet" href="/style.css?v=28">
+  <link rel="stylesheet" href="/theme-core.css?v=7">
+  <script src="/theme-boot.js?v=6"></script>
 </head>
 
 <body>
   <div class="bg-grid-parallax" aria-hidden="true"></div>
   <canvas class="season-canvas" id="season-canvas" aria-hidden="true" hidden></canvas>
+
+  <a class="skip" href="#icerik">Ana içeriğe geç</a>
 
   <header class="nav">
     <a href="/" class="brand">
@@ -34,10 +36,10 @@
     </div>
   </header>
 
-  <main class="hero notfound-main">
+  <main id="icerik" class="hero notfound-main">
     <div class="hero-copy notfound-copy">
       <img class="hero-logo notfound-logo" src="/img/logo-400.webp" width="210" height="210" alt="ESOGÜ E-Spor Kulübü logosu">
-      <h1 class="notfound-title">404 // <span>Kayıp Alan</span></h1>
+      <h1 class="notfound-title">404 <span>Kayıp Alan</span></h1>
       <p class="hero-sub notfound-sub">Aradığın sayfa taşınmış, silinmiş ya da hiç var olmamış olabilir.</p>
       <div class="actions notfound-actions">
         <a class="btn-3d primary" href="/">
@@ -51,11 +53,12 @@
   </main>
 
   <footer class="pass-footer">
-    © <span id="year"></span> <a href="/">ESOGÜ E-Spor Kulübü</a> · <a href="/kvkk">KVKK Aydınlatma Metni</a>
+    <span>© <span id="year"></span> <a href="/">ESOGÜ E-Spor Kulübü</a></span>
+    <a href="/kvkk">KVKK Aydınlatma Metni</a>
   </footer>
 
   <script src="/data.js?v=13" defer></script>
-  <script src="/themes.js?v=19" defer></script>
+  <script src="/themes.js?v=20" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 

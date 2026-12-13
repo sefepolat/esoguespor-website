@@ -31,6 +31,8 @@ body {
     linear-gradient(rgba(104, 182, 186, 0.07) 1px, transparent 1px),
     linear-gradient(90deg, rgba(104, 182, 186, 0.07) 1px, transparent 1px);
   background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 72% at 50% 42%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 72% at 50% 42%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 60%, transparent 100%);
 }
 
 /* Üst Gezinme */
@@ -40,7 +42,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 24px;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-right, 0px)) 16px calc(24px + env(safe-area-inset-left, 0px));
   max-width: 920px;
   width: 100%;
   margin: 0 auto;
@@ -159,11 +161,55 @@ body {
   margin-bottom: 10px;
 }
 
+.panel-benefit {
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: rgba(104, 182, 186, 0.1);
+  border: 1px solid rgba(104, 182, 186, 0.26);
+}
+
 .panel-desc {
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   line-height: 1.55;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
+}
+
+.lookup-error {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #fecaca;
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+.lookup-error[hidden] { display: none; }
+.lookup-error strong {
+  font-family: var(--font-head);
+  font-size: 0.88rem;
+  color: #fca5a5;
+}
+html.light-mode .panel-benefit {
+  background: rgba(14, 116, 144, 0.08);
+  border-color: rgba(14, 116, 144, 0.24);
+}
+html.light-mode .lookup-error {
+  background: rgba(220, 38, 38, 0.09);
+  border-color: rgba(220, 38, 38, 0.38);
+  color: #7f1d1d;
+}
+html.light-mode .lookup-error strong {
+  color: #991b1b;
 }
 
 .lookup-form {
@@ -722,16 +768,17 @@ body {
 /* Meta Izgara (Üye Kodu | Dönem | Durum) */
 .meta-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 14px;
 }
 
 .meta-cell {
+  min-width: 0;
   background: rgba(7, 10, 22, 0.52);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
-  padding: 10px 10px;
+  padding: 8px 6px;
 }
 
 .meta-cell__label {
@@ -751,8 +798,25 @@ body {
   white-space: nowrap;
 }
 
+.status-pill--active,
+.status-pill--passive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.status-pill--active::before,
+.status-pill--passive::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
 .status-pill--active { color: #4ade80; }
+.status-pill--active::before { background: #4ade80; box-shadow: 0 0 6px rgba(74, 222, 128, 0.7); }
 .status-pill--passive { color: #f87171; }
+.status-pill--passive::before { background: #f87171; }
 
 /* Canlı Anti-SS Güvenlik Satırı */
 .live-security-strip {
@@ -925,10 +989,30 @@ body {
 }
 
 @media (max-width: 420px) {
-  .pass-topbar { padding: 14px 16px; }
+  .pass-topbar {
+    padding: calc(14px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) 14px calc(16px + env(safe-area-inset-left, 0px));
+  }
+  .card-header { flex-wrap: wrap; row-gap: 10px; }
   .card-body { padding: 18px 16px 14px; }
   .card-qr-section { padding: 10px 16px 18px; gap: 12px; }
   .qr-frame { width: 102px; height: 102px; padding: 7px; }
   .member-name { font-size: 1.42rem; }
-  .meta-cell__value { font-size: 0.76rem; }
+  .meta-cell__value { font-size: 0.74rem; }
+}
+@media (max-width: 360px) {
+  .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .meta-cell:last-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-top-bar,
+  .pulse-dot,
+  .live-indicator__dot,
+  .loader-ring {
+    animation: none;
+  }
+  .pass-card,
+  .btn-primary,
+  .btn-ghost {
+    transition: none;
+  }
 }

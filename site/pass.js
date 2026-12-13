@@ -84,6 +84,9 @@
     lookupForm: document.getElementById("lookupForm"),
     lookupInput: document.getElementById("lookupInput"),
     lookupPin: document.getElementById("lookupPin"),
+    lookupError: document.getElementById("lookupError"),
+    lookupErrorTitle: document.getElementById("lookupErrorTitle"),
+    lookupErrorDesc: document.getElementById("lookupErrorDesc"),
     errorTitle: document.getElementById("errorTitle"),
     errorDesc: document.getElementById("errorDesc"),
     errorRetryBtn: document.getElementById("errorRetryBtn"),
@@ -260,7 +263,7 @@
 
     els.memberCode.textContent = member.code;
     els.memberTerm.textContent = member.term || "2026–2027";
-    els.memberStatus.textContent = isActive ? "✅ AKTİF" : "❌ PASİF";
+    els.memberStatus.textContent = isActive ? "AKTİF" : "PASİF";
     els.memberStatus.className =
       "meta-cell__value " +
       (isActive ? "status-pill--active" : "status-pill--passive");
@@ -278,6 +281,22 @@
     startClock();
   }
 
+  function clearLookupError() {
+    if (els.lookupError) els.lookupError.hidden = true;
+  }
+
+  function showInlineLookupError(title, desc) {
+    if (els.lookupError && els.lookupErrorTitle && els.lookupErrorDesc) {
+      els.lookupErrorTitle.textContent = title;
+      els.lookupErrorDesc.textContent = desc;
+      els.lookupError.hidden = false;
+      showOnly(els.viewLookup);
+      els.lookupInput.focus();
+      return;
+    }
+    showError(title, desc);
+  }
+
   function showError(title, desc) {
     els.errorTitle.textContent = title;
     els.errorDesc.textContent = desc;
@@ -286,6 +305,8 @@
 
   async function requestPass(apiQuery, options) {
     const opts = options || {};
+    const reportError = opts.inlineForm ? showInlineLookupError : showError;
+    clearLookupError();
     showOnly(els.viewLoading);
 
     try {
@@ -300,23 +321,23 @@
           clearDeviceToken();
         }
         if (data && data.error === "NOT_CONFIGURED") {
-          showError(
-            "Veri Kaynağı Bağlanmadı",
-            "Vercel ortam değişkenlerine Google E-Tablo CSV linki (PASS_SHEET_CSV_URL) henüz eklenmemiş."
+          reportError(
+            "Doğrulama Servisi Geçici Olarak Kullanılamıyor",
+            "Üye doğrulama servisi şu an bakımda. Lütfen kısa süre sonra tekrar deneyin veya kulüp yönetimiyle iletişime geçin."
           );
           return;
         }
         if (data && data.error === "INVALID_CREDENTIALS") {
-          showError(
+          reportError(
             "Giriş Başarısız",
-            data.message || "Üye kodu veya 4 haneli PIN hatalı."
+            data.message || "Üye kodu veya 4 haneli PIN hatalı. Bilgilerini kontrol edip tekrar dene."
           );
           return;
         }
-        showError(
+        reportError(
           "Kart Bulunamadı",
           (data && data.message) ||
-            "Bu koda ait kayıtlı bir Player Pass bulunamadı. Üye Kodu + 4 haneli PIN ile giriş yapmayı deneyin."
+            "Bu koda ait kayıtlı bir Player Pass bulunamadı. Üye Kodu ve 4 haneli PIN ile tekrar dene."
         );
         return;
       }
@@ -337,28 +358,31 @@
 
       renderMemberCard(data.member, resolvedToken);
     } catch {
-      showError(
+      reportError(
         "Bağlantı Hatası",
-        "Doğrulama sunucusuna şu an ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin."
+        "Doğrulama sunucusuna şu an ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene."
       );
     }
   }
 
-  function fetchByToken(token, fromSavedDevice) {
-    return requestPass("id=" + encodeURIComponent(token), { fromSavedDevice });
+  function fetchByToken(token, fromSavedDevice, inlineForm) {
+    return requestPass("id=" + encodeURIComponent(token), {
+      fromSavedDevice: Boolean(fromSavedDevice),
+      inlineForm: Boolean(inlineForm),
+    });
   }
 
   function fetchByCodeAndPin(code, pin) {
     return requestPass(
       "code=" + encodeURIComponent(code) + "&pin=" + encodeURIComponent(pin),
-      { fromSavedDevice: false }
+      { fromSavedDevice: false, inlineForm: true }
     );
   }
 
-  // 3D Tilt + Hologram Parlama Efekti
+  // 3D Tilt + Hologram Parlama Efekti (prefers-reduced-motion saygılı)
   function initCardEffects() {
     const card = els.passCard;
-    if (!card) return;
+    if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     function updateTilt(clientX, clientY) {
       const rect = card.getBoundingClientRect();
@@ -404,7 +428,7 @@
     const pinVal = els.lookupPin.value.trim();
 
     if (!codeVal) {
-      els.lookupInput.focus();
+      showInlineLookupError("Üye Kodu Gerekli", "Lütfen üye kodunu gir.");
       return;
     }
 
@@ -414,7 +438,7 @@
       fetchByCodeAndPin(codeVal, pinVal);
     } else {
       // Kullanıcı doğrudan gizli token'ını yapıştırdıysa yine de açsın
-      fetchByToken(codeVal, false);
+      fetchByToken(codeVal, false, true);
     }
   });
 
@@ -442,7 +466,7 @@
       : window.location.href;
     try {
       await navigator.clipboard.writeText(url);
-      els.copyLinkLabel.textContent = "Link Kopyalandı ✓";
+      els.copyLinkLabel.textContent = "Link Kopyalandı";
       setTimeout(() => {
         els.copyLinkLabel.textContent = "Kart Linkini Kopyala";
       }, 2000);

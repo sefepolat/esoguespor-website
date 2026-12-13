@@ -239,6 +239,7 @@ body.theme-national .footer-pass-link:hover {
 body.theme-national .back-to-top:hover .btt-ring-track { stroke: rgba(255, 255, 255, 0.28); }
 body.theme-national .back-to-top:hover .btt-ring-progress { stroke: #ffffff; }
 body.theme-national .tag,
+body.theme-national .nav nav .nav-cta,
 body.theme-national .nav nav .nav-cta:hover,
 body.theme-national .back-to-top:hover,
 body.theme-national .arrow:hover,
@@ -644,6 +645,7 @@ html:not(.light-mode) body.has-season:not(.theme-national) .footer-pass-link:hov
   border-color: var(--teal);
   color: #090c19;
 }
+html:not(.light-mode) body.has-season:not(.theme-national) .nav nav .nav-cta,
 html:not(.light-mode) body.has-season:not(.theme-national) .nav nav .nav-cta:hover {
   background: var(--orange);
   border-color: var(--orange);
@@ -1783,14 +1785,15 @@ html.light-mode body.theme-summer .footer-pass-link:hover {
   color: #ffffff;
 }
 html.light-mode body.theme-summer .nav nav .nav-cta {
-  color: #78350f;
-  border-color: rgba(180, 83, 9, 0.48);
-  background: rgba(254, 240, 138, 0.88);
+  color: #ffffff;
+  border-color: #b45309;
+  background: #c25e04;
 }
 html.light-mode body.theme-summer .nav nav .nav-cta:hover {
-  background: #b45309;
-  border-color: #b45309;
+  background: #9a3412;
+  border-color: #9a3412;
   color: #ffffff;
+  filter: none;
 }
 html.light-mode body.theme-summer .spotlight-card,
 html.light-mode body.theme-summer .panel-box {
@@ -1993,10 +1996,16 @@ html.light-mode body.theme-halloween .footer-pass-link:hover {
   border-color: #4c1d95;
   color: #ffffff;
 }
-html.light-mode body.theme-halloween .nav nav .nav-cta:hover {
+html.light-mode body.theme-halloween .nav nav .nav-cta {
   background: #b84306;
   border-color: #b84306;
   color: #ffffff;
+}
+html.light-mode body.theme-halloween .nav nav .nav-cta:hover {
+  background: #9a3412;
+  border-color: #9a3412;
+  color: #ffffff;
+  filter: none;
 }
 html.light-mode body.theme-halloween .spotlight-card,
 html.light-mode body.theme-halloween .panel-box {
@@ -2046,10 +2055,16 @@ html.light-mode body.theme-campus .season-badge {
   border-color: rgba(15, 118, 110, 0.42);
 }
 html.light-mode body.theme-campus .season-badge .season-accent { color: #c2410c; }
-html.light-mode body.theme-campus .nav nav .nav-cta:hover {
+html.light-mode body.theme-campus .nav nav .nav-cta {
   background: #c2410c;
   border-color: #c2410c;
   color: #ffffff;
+}
+html.light-mode body.theme-campus .nav nav .nav-cta:hover {
+  background: #9a3412;
+  border-color: #9a3412;
+  color: #ffffff;
+  filter: none;
 }
 html.light-mode body.theme-campus footer { background: #b4dbd6; }
 
@@ -2100,10 +2115,16 @@ html.light-mode body.theme-finals .season-badge {
   border-color: rgba(42, 111, 107, 0.34);
 }
 html.light-mode body.theme-finals .season-badge .season-accent { color: #9c5229; }
-html.light-mode body.theme-finals .nav nav .nav-cta:hover {
-  background: #9a5228;
-  border-color: #9a5228;
+html.light-mode body.theme-finals .nav nav .nav-cta {
+  background: #2a6f6b;
+  border-color: #2a6f6b;
   color: #ffffff;
+}
+html.light-mode body.theme-finals .nav nav .nav-cta:hover {
+  background: #1f5754;
+  border-color: #1f5754;
+  color: #ffffff;
+  filter: none;
 }
 html.light-mode body.theme-finals footer { background: #d6e0e0; }
 html.light-mode body.pass-page.theme-finals .btn-primary {
@@ -2195,14 +2216,15 @@ html.light-mode body.theme-tournament .footer-pass-link:hover {
   color: #fde047;
 }
 html.light-mode body.theme-tournament .nav nav .nav-cta {
-  color: #8f6506;
-  border-color: rgba(201, 146, 16, 0.55);
-  background: rgba(201, 146, 16, 0.12);
+  background: #161513;
+  border-color: #c99210;
+  color: #fde047;
 }
 html.light-mode body.theme-tournament .nav nav .nav-cta:hover {
-  background: #161513;
-  border-color: #161513;
-  color: #fde047;
+  background: #292621;
+  border-color: #eab308;
+  color: #fef08a;
+  filter: none;
 }
 html.light-mode body.theme-tournament .back-to-top:hover,
 html.light-mode body.theme-tournament .arrow:hover,
@@ -2245,6 +2267,10 @@ body.theme-nov10 .hero-emblem-nov10 { display: block; }
   pointer-events: none;
   z-index: 1;
   color: rgba(196, 181, 253, 0.24);
+  transition: top 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.is-nav-scrolled .halloween-webs {
+  top: 0;
 }
 body.theme-halloween .halloween-webs { display: block; }
 html.light-mode body.theme-halloween .halloween-webs { color: rgba(59, 7, 100, 0.28); }
@@ -3115,7 +3141,7 @@ html.light-mode .hero-stage-tool {
   top: 78px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 36;
+  z-index: 38;
   max-width: calc(100vw - 24px);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
 }

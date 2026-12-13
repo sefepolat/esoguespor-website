@@ -34,14 +34,16 @@
   <link rel="preload" href="/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/tokens.css?v=2">
-  <link rel="stylesheet" href="/linkler.css?v=3">
-  <link rel="stylesheet" href="/theme-core.css?v=6">
-  <script src="/theme-boot.js?v=5"></script>
+  <link rel="stylesheet" href="/linkler.css?v=4">
+  <link rel="stylesheet" href="/theme-core.css?v=7">
+  <script src="/theme-boot.js?v=6"></script>
 </head>
 
 <body class="pass-page">
   <div class="bg-grid-parallax" aria-hidden="true"></div>
   <canvas class="season-canvas" id="season-canvas" aria-hidden="true" hidden></canvas>
+
+  <a class="skip" href="#links-main">Ana içeriğe geç</a>
 
   <header class="links-topbar">
     <button type="button" class="mode-toggle mode-toggle--floating" id="mode-toggle" aria-label="Açık / koyu tema değiştir" title="Açık / Koyu Tema">
@@ -51,7 +53,7 @@
     <div class="season-lights" id="season-lights" aria-hidden="true" hidden></div>
   </header>
 
-  <main class="links-main">
+  <main id="links-main" class="links-main">
     <div class="season-badge pass-season-badge" id="season-badge" hidden></div>
 
     <section class="hub-profile">
@@ -67,6 +69,8 @@
         <li>Turnuva &amp; Topluluk</li>
       </ul>
     </section>
+
+    <a class="hub-next-event" id="hub-next-event" href="/#etkinlikler" hidden></a>
 
     <nav class="hub-links" aria-label="Kulüp Bağlantıları">
       <a class="hub-btn hub-btn--primary" href="/kayit" target="_blank" rel="noopener">
@@ -138,21 +142,21 @@
 
     <div class="hub-socials" aria-label="Sosyal Medya ve E-posta">
       <a class="hub-social" href="/instagram" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
       </a>
       <a class="hub-social" href="/x" target="_blank" rel="noopener" aria-label="X">
-        <svg viewBox="0 0 24 24"><path d="M4 4l11.733 16h4.267l-11.733-16z"/><path d="M4 20l6.768-6.768m2.46-2.46L20 4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l11.733 16h4.267l-11.733-16z"/><path d="M4 20l6.768-6.768m2.46-2.46L20 4"/></svg>
       </a>
       <a class="hub-social" href="/linkedin" target="_blank" rel="noopener" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
       </a>
       <a class="hub-social" href="mailto:iletisim@esoguespor.org" aria-label="E-posta: iletisim@esoguespor.org">
-        <svg viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
       </a>
     </div>
 
     <footer class="hub-footer">
-      <p>© <span id="year"></span> <a href="/">ESOGÜ E-Spor Kulübü</a> · <a href="/kvkk">KVKK Aydınlatma Metni</a></p>
+      <p class="hub-footer-links"><span>© <span id="year"></span> <a href="/">ESOGÜ E-Spor Kulübü</a></span><a href="/kvkk">KVKK Aydınlatma Metni</a></p>
       <p class="hub-disclaimer">ESOGÜ E-Spor Kulübü, Riot Games tarafından desteklenmemektedir. League of Legends, VALORANT ve Teamfight Tactics, Riot Games, Inc.'in tescilli markalarıdır.</p>
     </footer>
   </main>
@@ -160,7 +164,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="/data.js?v=13" defer></script>
-  <script src="/themes.js?v=19" defer></script>
+  <script src="/linkler.js?v=1" defer></script>
+  <script src="/themes.js?v=20" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 

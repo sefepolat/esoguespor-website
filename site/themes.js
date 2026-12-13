@@ -241,7 +241,7 @@
     const seasonalLink = document.createElement('link');
     seasonalLink.id = 'seasonal-theme-css';
     seasonalLink.rel = 'stylesheet';
-    seasonalLink.href = '/themes.css?v=18';
+    seasonalLink.href = '/themes.css?v=19';
     document.head.appendChild(seasonalLink);
   }
 
@@ -257,14 +257,14 @@
   // A) Sadece Kutlama / Özel Günler İçin Üst Başlık (Diğer temalarda gereksiz bar gösterilmez)
   const badgeEl = document.getElementById('season-badge');
   const badgeMap = {
-    nov10:  ['', '10 KASIM', '• 1881 – 193∞ • SAYGI VE ÖZLEMLE ANIYORUZ'],
-    oct29:  ['🇹🇷', '29 EKİM', '// CUMHURİYET BAYRAMIMIZ KUTLU OLSUN'],
-    may19:  ['🇹🇷', '19 MAYIS', '// ATATÜRK\'Ü ANMA, GENÇLİK VE SPOR BAYRAMI'],
-    apr23:  ['🇹🇷', '23 NİSAN', '// ULUSAL EGEMENLİK VE ÇOCUK BAYRAMI'],
-    aug30:  ['🇹🇷', '30 AĞUSTOS', '// ZAFER BAYRAMIMIZ KUTLU OLSUN'],
-    winter: ['❄', 'MUTLU YILLAR', `// HOŞ GELDİN ${targetYear}`],
-    campus: ['🎓', 'HOŞ GELDİN KAMPÜS', '// ESOGÜ YENİ DÖNEM BAŞLIYOR'],
-    finals: ['☕', 'FİNAL HAFTASI', '// TÜM ÜNİVERSİTE ÖĞRENCİLERİNE BAŞARILAR']
+    nov10:  ['', '10 KASIM', '1881–193∞ Saygı ve Özlemle Anıyoruz'],
+    oct29:  ['🇹🇷', '29 EKİM', 'Cumhuriyet Bayramımız Kutlu Olsun'],
+    may19:  ['🇹🇷', '19 MAYIS', 'Atatürk\'ü Anma, Gençlik ve Spor Bayramı'],
+    apr23:  ['🇹🇷', '23 NİSAN', 'Ulusal Egemenlik ve Çocuk Bayramı'],
+    aug30:  ['🇹🇷', '30 AĞUSTOS', 'Zafer Bayramımız Kutlu Olsun'],
+    winter: ['❄', 'MUTLU YILLAR', `Hoş Geldin ${targetYear}`],
+    campus: ['🎓', 'HOŞ GELDİN KAMPÜS', 'ESOGÜ Yeni Dönem Başlıyor'],
+    finals: ['☕', 'FİNAL HAFTASI', 'Tüm Üniversite Öğrencilerine Başarılar']
   };
   if (badgeEl && badgeMap[activeTheme]) {
     const [ico, mainTxt, accentTxt] = badgeMap[activeTheme];
@@ -1849,6 +1849,7 @@
     if (canFlashlight) {
       let flashOn = false;
       const flashBtn = document.getElementById('sw-flash-btn');
+      const stageToolParent = stageToolEl.parentNode;
       const moveFlash = e => {
         overlay.style.setProperty('--fx', `${e.clientX}px`);
         overlay.style.setProperty('--fy', `${e.clientY}px`);
@@ -1856,6 +1857,11 @@
       const setFlash = on => {
         flashOn = on;
         overlay.hidden = !on;
+        if (on) {
+          document.body.appendChild(stageToolEl);
+        } else if (stageToolParent && stageToolEl.parentNode !== stageToolParent) {
+          stageToolParent.appendChild(stageToolEl);
+        }
         stageToolEl.classList.toggle('is-floating', on);
         flashBtn.classList.toggle('is-active', on);
         flashBtn.textContent = on ? '💡 Işıkları Yak (ESC)' : '🔦 Fener Modunu Aç';
