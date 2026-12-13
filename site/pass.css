@@ -258,6 +258,13 @@ html.light-mode .lookup-error strong {
 }
 
 .join-promo a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  margin-block: -4px;
   color: var(--orange);
   font-weight: 700;
   text-decoration: none;
@@ -308,6 +315,11 @@ html.light-mode .lookup-error strong {
   appearance: none;
   border: none;
   background: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 6px;
+  margin-block: -8px;
   color: #fca5a5;
   font-family: var(--font-body);
   font-size: 0.78rem;
@@ -336,7 +348,7 @@ html.light-mode .lookup-error strong {
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .lookup-input::placeholder {
-  color: rgba(164, 173, 198, 0.45);
+  color: rgba(164, 173, 198, 0.74);
   text-transform: none;
   letter-spacing: 0.02em;
 }
@@ -674,9 +686,9 @@ html.light-mode .lookup-error strong {
 }
 .club-brand__sub {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   color: var(--accent);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-top: 2px;
 }
@@ -718,9 +730,9 @@ html.light-mode .lookup-error strong {
 
 .identity-kicker {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   color: var(--muted);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   margin-bottom: 4px;
 }
@@ -783,9 +795,9 @@ html.light-mode .lookup-error strong {
 
 .meta-cell__label {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.72rem;
   color: var(--muted);
-  letter-spacing: 0.09em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-bottom: 4px;
 }
@@ -998,6 +1010,20 @@ html.light-mode .lookup-error strong {
   .qr-frame { width: 102px; height: 102px; padding: 7px; }
   .member-name { font-size: 1.42rem; }
   .meta-cell__value { font-size: 0.74rem; }
+}
+@media (max-width: 380px) {
+  .pass-topbar {
+    gap: 8px;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) 12px calc(12px + env(safe-area-inset-left, 0px));
+  }
+  .back-link { gap: 7px; font-size: 0.84rem; min-width: 0; }
+  .back-link img { width: 28px; height: 28px; flex: none; }
+  .topbar-right { gap: 6px; flex: none; }
+  .topbar-tag {
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    padding: 5px 8px;
+  }
 }
 @media (max-width: 360px) {
   .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

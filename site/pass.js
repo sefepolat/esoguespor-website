@@ -283,6 +283,11 @@
 
   function clearLookupError() {
     if (els.lookupError) els.lookupError.hidden = true;
+    [els.lookupInput, els.lookupPin].forEach((input) => {
+      if (!input) return;
+      input.removeAttribute("aria-invalid");
+      input.removeAttribute("aria-describedby");
+    });
   }
 
   function showInlineLookupError(title, desc) {
@@ -290,6 +295,14 @@
       els.lookupErrorTitle.textContent = title;
       els.lookupErrorDesc.textContent = desc;
       els.lookupError.hidden = false;
+      if (els.lookupInput) {
+        els.lookupInput.setAttribute("aria-invalid", "true");
+        els.lookupInput.setAttribute("aria-describedby", "lookupError");
+      }
+      if (els.lookupPin && els.lookupPin.value.trim()) {
+        els.lookupPin.setAttribute("aria-invalid", "true");
+        els.lookupPin.setAttribute("aria-describedby", "lookupError");
+      }
       showOnly(els.viewLookup);
       els.lookupInput.focus();
       return;
@@ -422,6 +435,13 @@
   }
 
   // Olay dinleyicileri
+  [els.lookupInput, els.lookupPin].forEach((input) => {
+    if (!input) return;
+    input.addEventListener("input", () => {
+      if (input.hasAttribute("aria-invalid")) clearLookupError();
+    });
+  });
+
   els.lookupForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const codeVal = els.lookupInput.value.trim();

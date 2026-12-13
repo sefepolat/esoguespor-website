@@ -1147,6 +1147,7 @@ body.theme-tournament .season-badge .season-accent { color: #fbbf24; }
   display: inline-flex;
   flex-direction: column;
   gap: 10px;
+  max-width: 100%;
   margin-top: 26px;
   padding: 14px 18px;
   border-radius: 12px;
@@ -1217,6 +1218,33 @@ body.theme-tournament .season-badge .season-accent { color: #fbbf24; }
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--orange);
+}
+@media (max-width: 480px) {
+  .countdown-card {
+    display: flex;
+    width: 100%;
+    padding: 12px;
+  }
+  .countdown-units {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+  .cd-sep {
+    display: none;
+  }
+  .cd-box {
+    min-width: 0;
+    padding: 7px 4px;
+  }
+  .cd-val {
+    font-size: 1.2rem;
+  }
+  .cd-lbl {
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1486,7 +1514,7 @@ body.pass-page.theme-tournament .btn-ghost {
 html.light-mode body.theme-winter {
   --bg: #bed5ea;
   --bg-subtle: #abc7e2;
-  --teal: #0369a1;
+  --teal: #0c4a6e;
   --orange: #c2410c;
   --text: #0a192b;
   --muted: #26415e;

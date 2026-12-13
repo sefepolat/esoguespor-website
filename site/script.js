@@ -23,20 +23,30 @@
   }
 
   // Mobil menü
+  const navHeader = document.querySelector('.nav');
   const menuBtn = document.querySelector('.menu-btn');
   const navEl = document.querySelector('.nav nav');
-  function closeMenu() {
+  function closeMenu(restoreFocus = false) {
+    if (!navEl.classList.contains('open')) return;
     navEl.classList.remove('open');
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-label', 'Menüyü aç');
+    if (restoreFocus) menuBtn.focus();
   }
   menuBtn.addEventListener('click', () => {
     const open = navEl.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
   });
-  navEl.addEventListener('click', closeMenu);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  navEl.addEventListener('click', () => closeMenu(false));
+  document.addEventListener('click', e => {
+    if (navEl.classList.contains('open') && navHeader && !navHeader.contains(e.target)) {
+      closeMenu(false);
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navEl.classList.contains('open')) closeMenu(true);
+  });
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -46,17 +56,19 @@
   const dotsEl = slider.querySelector('.dots');
   const controlsEl = slider.querySelector('.slider-controls');
   const counterEl = document.getElementById('slider-counter');
+  const liveEl = document.getElementById('slider-live');
+  const pauseBtn = document.getElementById('slider-pause');
   const announcements = typeof ANNOUNCEMENTS !== 'undefined' ? ANNOUNCEMENTS : [];
 
   announcements.forEach((a, i) => {
     const hasLink = Boolean(a.link);
     const hasImg = Boolean(a.image);
-    const slide = el(hasLink ? 'a' : 'div', {
+    const slide = el('div', {
       class: 'slide' + (hasLink ? ' clickable' : '') + (hasImg ? '' : ' slide--no-media'),
-      role: 'group', 'aria-roledescription': 'slide',
+      role: 'group',
+      'aria-roledescription': 'slide',
       'aria-label': `${i + 1} / ${announcements.length}`
     });
-    if (hasLink) { slide.href = a.link; slide.target = '_blank'; slide.rel = 'noopener'; }
 
     if (hasImg) {
       const imgAttrs = { class: 'slide-img', src: a.image, alt: a.alt || a.title };
@@ -66,13 +78,20 @@
       if (i > 0) img.loading = 'lazy';
       slide.appendChild(el('div', { class: 'slide-media' }, [img]));
     }
+    const ctaText = a.linkText || 'Detaylar';
     slide.appendChild(el('div', { class: 'slide-text' }, [
       a.tag ? el('span', { class: 'tag', text: a.tag }) : null,
       el('h3', { text: a.title }),
       a.text ? el('p', { text: a.text }) : null,
-      hasLink ? el('span', { class: 'btn-3d primary slide-cta' }, [
+      hasLink ? el('a', {
+        class: 'btn-3d primary slide-cta',
+        href: a.link,
+        target: '_blank',
+        rel: 'noopener',
+        'aria-label': `${a.title} — ${ctaText}`
+      }, [
         el('span', { class: 'btn-top' }, [
-          document.createTextNode(a.linkText || 'Detaylar'),
+          document.createTextNode(ctaText),
           icon('arrow')
         ])
       ]) : null
@@ -85,17 +104,22 @@
     document.getElementById('duyurular').hidden = true;
   } else {
     let index = 0, timer;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let isHoverPaused = false;
+    let isUserPaused = reducedMotion;
+
     const dots = announcements.map((_, i) => {
       const b = el('button', { type: 'button', 'aria-label': `Duyuru ${i + 1}` });
-      b.addEventListener('click', () => { go(i); restart(); });
+      b.addEventListener('click', () => { go(i, true); restart(); });
       dotsEl.appendChild(b);
       return b;
     });
 
-    let isSliderPaused = false;
+    const isPausedNow = () => isUserPaused || isHoverPaused;
+
     const triggerDotFill = () => {
       dots.forEach(d => d.classList.remove('is-filling'));
-      if (count > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (count > 1 && !reducedMotion && !isUserPaused) {
         const activeDot = dots[index];
         if (activeDot) {
           void activeDot.offsetWidth;
@@ -103,18 +127,32 @@
         }
       }
     };
+
+    const syncPauseBtn = () => {
+      if (!pauseBtn) return;
+      if (reducedMotion) {
+        pauseBtn.hidden = true;
+        return;
+      }
+      pauseBtn.classList.toggle('is-paused', isUserPaused);
+      pauseBtn.setAttribute('aria-pressed', String(isUserPaused));
+      pauseBtn.setAttribute('aria-label', isUserPaused ? 'Otomatik geçişi oynat' : 'Otomatik geçişi duraklat');
+    };
+
     const pauseSlider = () => {
-      isSliderPaused = true;
+      isHoverPaused = true;
       clearInterval(timer);
       slider.classList.add('is-paused');
     };
     const resumeSlider = () => {
-      isSliderPaused = false;
-      slider.classList.remove('is-paused');
-      restart();
+      isHoverPaused = false;
+      if (!isUserPaused) {
+        slider.classList.remove('is-paused');
+        restart();
+      }
     };
 
-    const go = i => {
+    const go = (i, manual = false) => {
       index = (i + count) % count;
       track.style.transform = `translateX(-${index * 100}%)`;
       dots.forEach((d, n) => {
@@ -125,23 +163,42 @@
       });
       Array.from(track.children).forEach((s, n) => s.toggleAttribute('inert', n !== index));
       if (counterEl) counterEl.textContent = `${index + 1} / ${count}`;
+      if (manual && liveEl && announcements[index]) {
+        liveEl.textContent = `Duyuru ${index + 1} / ${count}: ${announcements[index].title}`;
+      }
       triggerDotFill();
     };
     const restart = () => {
       clearInterval(timer);
-      if (count > 1 && !isSliderPaused && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (count > 1 && !isPausedNow() && !reducedMotion) {
         triggerDotFill();
-        timer = setInterval(() => go(index + 1), 6000);
+        timer = setInterval(() => go(index + 1, false), 6000);
       }
     };
     if (count < 2 && controlsEl) controlsEl.hidden = true;
 
-    slider.querySelector('.prev').addEventListener('click', () => { go(index - 1); restart(); });
-    slider.querySelector('.next').addEventListener('click', () => { go(index + 1); restart(); });
+    if (pauseBtn) {
+      syncPauseBtn();
+      pauseBtn.addEventListener('click', () => {
+        isUserPaused = !isUserPaused;
+        syncPauseBtn();
+        if (isUserPaused) {
+          clearInterval(timer);
+          slider.classList.add('is-paused');
+          dots.forEach(d => d.classList.remove('is-filling'));
+        } else {
+          slider.classList.toggle('is-paused', isHoverPaused);
+          restart();
+        }
+      });
+    }
+
+    slider.querySelector('.prev').addEventListener('click', () => { go(index - 1, true); restart(); });
+    slider.querySelector('.next').addEventListener('click', () => { go(index + 1, true); restart(); });
     slider.setAttribute('tabindex', '0');
     slider.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); restart(); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); restart(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1, true); restart(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1, true); restart(); }
     });
     slider.addEventListener('mouseenter', pauseSlider);
     slider.addEventListener('mouseleave', resumeSlider);
@@ -154,12 +211,12 @@
     slider.addEventListener('touchend', e => {
       if (startX !== null) {
         const dx = e.changedTouches[0].clientX - startX;
-        if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1), true);
         startX = null;
       }
       resumeSlider();
     });
-    go(0); restart();
+    go(0, false); restart();
   }
 
   // ==========================================================================
@@ -447,7 +504,7 @@
       resetFilterBtn.hidden = !(selectedDateKey || selectedGameCode);
 
       if (!items || items.length === 0) {
-        eventsList.appendChild(el('div', {
+        eventsList.appendChild(el('li', {
           class: 'no-events-box',
           text: 'Seçilen filtrede planlanmış turnuva bulunmuyor. Diğer oyunları veya tarihleri inceleyebilirsiniz.'
         }));

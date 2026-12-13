@@ -241,7 +241,7 @@
     const seasonalLink = document.createElement('link');
     seasonalLink.id = 'seasonal-theme-css';
     seasonalLink.rel = 'stylesheet';
-    seasonalLink.href = '/themes.css?v=19';
+    seasonalLink.href = '/themes.css?v=20';
     document.head.appendChild(seasonalLink);
   }
 
@@ -1675,9 +1675,23 @@
       wishIdx++;
     };
 
+    const bindSurpriseAction = (node, label) => {
+      if (!node) return;
+      node.setAttribute('role', 'button');
+      node.setAttribute('tabindex', '0');
+      if (label && !node.getAttribute('aria-label')) node.setAttribute('aria-label', label);
+      node.addEventListener('click', triggerSurprise);
+      node.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerSurprise(e);
+        }
+      });
+    };
+
     if (heroWrap) heroWrap.addEventListener('click', triggerSurprise);
-    if (badgeEl) badgeEl.addEventListener('click', triggerSurprise);
-    if (countdownEl && activeTheme === 'winter') countdownEl.addEventListener('click', triggerSurprise);
+    if (badgeEl && !badgeEl.hidden) bindSurpriseAction(badgeEl, badgeEl.title || 'Tema sürprizini başlat');
+    if (countdownEl && activeTheme === 'winter') bindSurpriseAction(countdownEl, countdownEl.title || 'Yılbaşı sürprizini başlat');
 
     const footerBeachBall = document.getElementById('footer-beach-ball');
     if (footerBeachBall && activeTheme === 'summer') {

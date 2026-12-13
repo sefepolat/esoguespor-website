@@ -144,13 +144,19 @@ body.pass-page .toast .icon {
 html.light-mode .mode-toggle .icon-sun { display: none; }
 html.light-mode .mode-toggle .icon-moon { display: block; }
 
-/* /linkler sayfasında sağ üst yüzer tema butonu (çentik/safe-area uyumlu) */
+/* /linkler sayfasında profil başlığı yanında sağ üst tema butonu (kaydırırken kartları örtmez) */
 .mode-toggle--floating {
-  position: fixed;
+  position: absolute;
   top: calc(16px + env(safe-area-inset-top, 0px));
   right: calc(16px + env(safe-area-inset-right, 0px));
   z-index: 30;
   backdrop-filter: blur(10px);
+}
+@media (pointer: coarse), (max-width: 860px) {
+  .mode-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 
 /* ==========================================================================
@@ -172,14 +178,25 @@ html.light-mode body {
   --bg: #dce4f0;
   --bg-subtle: #cdd8ea;
   --navy: #19256E;
-  --teal: #0e7490;
-  --orange: #ea580c;
+  --teal: #0c5f78;
+  --orange: #c2410c;
   --text: #0f172a;
   --muted: #334155;
   --card-bg: linear-gradient(165deg, rgba(248, 251, 255, 0.88) 0%, rgba(235, 241, 252, 0.82) 100%);
   --card-border: rgba(25, 37, 110, 0.22);
-  --card-border-hover: rgba(234, 88, 12, 0.58);
+  --card-border-hover: rgba(194, 65, 12, 0.58);
   --line-hairline: rgba(15, 23, 42, 0.1);
+}
+html.light-mode a:focus-visible,
+html.light-mode button:focus-visible,
+html.light-mode input:focus-visible,
+html.light-mode select:focus-visible,
+html.light-mode textarea:focus-visible,
+html.light-mode [tabindex]:focus-visible {
+  outline-color: var(--navy);
+}
+html.light-mode .skip {
+  color: #ffffff;
 }
 
 html.light-mode .bg-grid-parallax {
@@ -256,12 +273,12 @@ html.light-mode .chips li {
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 html.light-mode .btn-3d.primary {
-  --btn-color: #ea580c;
-  --btn-shadow: #9a3412;
-  --btn-border: #c2410c;
+  --btn-color: #c2410c;
+  --btn-shadow: #7c2d12;
+  --btn-border: #9a3412;
   --btn-text: #ffffff;
 }
-html.light-mode .btn-3d.primary:hover .btn-top { background: #f97316; }
+html.light-mode .btn-3d.primary:hover .btn-top { background: #9a3412; }
 html.light-mode .btn-3d.secondary {
   --btn-color: #ffffff;
   --btn-shadow: #cbd5e1;
@@ -303,6 +320,9 @@ html.light-mode .arrow {
 html.light-mode .arrow:hover {
   background: var(--orange);
   border-color: var(--orange);
+  color: #ffffff;
+}
+html.light-mode .slider-pause.is-paused:hover {
   color: #ffffff;
 }
 html.light-mode .dots button::before { background: rgba(15, 23, 42, 0.22); }
@@ -417,6 +437,11 @@ html.light-mode .event-date {
   background: rgba(14, 116, 144, 0.08);
   border-color: rgba(14, 116, 144, 0.22);
 }
+html.light-mode .event-game-badge.badge-val {
+  color: #b91c1c;
+  background: rgba(185, 28, 28, 0.1);
+  border-color: rgba(185, 28, 28, 0.34);
+}
 html.light-mode .event-game-badge.badge-gen { color: #6d28d9; }
 
 /* SSS & İletişim */
@@ -472,7 +497,7 @@ html.light-mode .countdown-card {
   border-color: rgba(2, 132, 199, 0.28);
   box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
 }
-html.light-mode .countdown-title { color: #0369a1; }
+html.light-mode .countdown-title { color: #0c4a6e; }
 html.light-mode .cd-box {
   background: #eff6ff;
   border-color: rgba(2, 132, 199, 0.22);
@@ -495,11 +520,11 @@ html.light-mode body.pass-page .lookup-input {
   color: #0f172a;
   border-color: rgba(25, 37, 110, 0.22);
 }
-html.light-mode body.pass-page .lookup-input::placeholder { color: rgba(71, 85, 105, 0.55); }
+html.light-mode body.pass-page .lookup-input::placeholder { color: rgba(51, 65, 85, 0.78); }
 html.light-mode body.pass-page .btn-primary {
   color: #ffffff;
-  background: linear-gradient(135deg, #f97316 0%, #ea580c 60%, #c2410c 100%);
-  box-shadow: 0 5px 0 #9a3412, 0 10px 22px rgba(234, 88, 12, 0.24);
+  background: linear-gradient(135deg, #c2410c 0%, #9a3412 100%);
+  box-shadow: 0 5px 0 #7c2d12, 0 10px 22px rgba(154, 52, 18, 0.24);
 }
 html.light-mode body.pass-page .btn-ghost {
   background: rgba(255, 255, 255, 0.92);
@@ -534,12 +559,12 @@ html.light-mode body.pass-page .link-danger { color: #dc2626; }
 html.light-mode body.pass-page .verify-banner--active {
   background: rgba(22, 163, 74, 0.12);
   border-color: rgba(22, 163, 74, 0.42);
-  color: #15803d;
+  color: #14532d;
 }
 html.light-mode body.pass-page .verify-banner--passive {
   background: rgba(220, 38, 38, 0.12);
   border-color: rgba(220, 38, 38, 0.45);
-  color: #b91c1c;
+  color: #991b1b;
 }
 html.light-mode body.pass-page .verify-mode-pill {
   color: #92400e;
@@ -598,6 +623,11 @@ html.light-mode .hub-tags li {
   justify-content: flex-end;
 }
 .footer-legal-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 6px;
+  margin-block: -6px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--muted);
@@ -624,6 +654,10 @@ html.light-mode .hub-tags li {
   line-height: 1.55;
   color: var(--muted);
   opacity: 0.78;
+}
+html.light-mode .footer-disclaimer,
+html.light-mode .hub-disclaimer {
+  opacity: 0.95;
 }
 
 /* Player Pass Satır İçi KVKK Linki & Footer */
@@ -652,6 +686,11 @@ footer.pass-footer,
   color: var(--muted);
 }
 .pass-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 6px;
+  margin-block: -6px;
   color: var(--teal);
   text-decoration: none;
 }
@@ -669,6 +708,9 @@ footer.pass-footer,
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
+  padding: 8px 6px;
+  margin: 0 -6px 18px;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
@@ -676,7 +718,6 @@ footer.pass-footer,
   text-transform: uppercase;
   color: var(--teal);
   text-decoration: none;
-  margin-bottom: 24px;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 .kvkk-back:hover { color: var(--orange); transform: translateX(-3px); }
