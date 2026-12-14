@@ -1515,7 +1515,7 @@ html.light-mode body.theme-winter {
   --bg: #bed5ea;
   --bg-subtle: #abc7e2;
   --teal: #0c4a6e;
-  --orange: #c2410c;
+  --orange: #9a3412;
   --text: #0a192b;
   --muted: #26415e;
   --card-bg: linear-gradient(165deg, rgba(244, 250, 255, 0.9) 0%, rgba(218, 234, 249, 0.88) 100%);
@@ -3490,6 +3490,8 @@ html.light-mode .campus-step-card:hover .campus-step-num {
   .fog-band,
   .ticker-track,
   .tournament-stage-ring,
+  .santa-hat.bounce,
+  .hero-emblem.bounce,
   body.theme-halloween .hero-stage-tool {
     animation: none;
   }

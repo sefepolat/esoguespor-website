@@ -226,17 +226,6 @@ html.js .hero-visual {
   transition: transform 0.5s var(--ease-spring);
 }
 
-/* Teknik Eyebrow Badge */
-.eyebrow-badge {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--font-mono); font-size: .78rem; font-weight: 700;
-  letter-spacing: .08em; color: var(--teal);
-  background: rgba(104, 182, 186, 0.08);
-  border: 1px solid rgba(104, 182, 186, 0.22);
-  padding: 5px 14px; border-radius: 6px; margin-bottom: 22px;
-}
-.eyebrow-sep { color: var(--orange); opacity: .7; }
-
 .hero h1 { font-family: var(--font-clash); font-size: clamp(2.5rem, 5.5vw, 4.3rem); letter-spacing: -0.01em; line-height: 1.18; font-weight: 700; }
 .hero h1 span { color: var(--teal); }
 .hero-sub { color: var(--muted); font-size: 1.18rem; margin: 20px 0 32px; max-width: 520px; line-height: 1.6; }
@@ -431,9 +420,9 @@ html.js .hero-visual {
 /* 3D Tilt ve Magnetic sınıfları */
 .tilt-element {
   transform-style: preserve-3d;
-  will-change: transform;
 }
-.magnetic-btn {
+.tilt-element:hover,
+.magnetic-btn:hover {
   will-change: transform;
 }
 
@@ -444,6 +433,10 @@ html.js .hero-visual {
   background: color-mix(in srgb, var(--bg-subtle) 64%, transparent);
   border-top: 1px solid var(--line-hairline);
   border-bottom: 1px solid var(--line-hairline);
+}
+.section-band + .section-band,
+.section-band + [hidden] + .section-band {
+  border-top: 0;
 }
 body.theme-summer .section-band,
 body.theme-spring .section-band {
@@ -508,11 +501,13 @@ body.theme-spring .section-band {
   pointer-events: none; opacity: 0;
   transition: opacity .3s ease; z-index: 1;
 }
-.spotlight-card:hover::before { opacity: 1; }
-.spotlight-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--card-border-hover);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::before { opacity: 1; }
+  .spotlight-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--card-border-hover);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  }
 }
 .spotlight-card > * { position: relative; z-index: 2; }
 
@@ -525,8 +520,12 @@ body.theme-spring .section-band {
   background: var(--card-bg);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
 }
+.slider:focus-visible {
+  outline-offset: -3px;
+}
 .slider-viewport {
   overflow: hidden;
+  touch-action: pan-y;
 }
 .slides {
   display: flex;
@@ -633,9 +632,10 @@ body.theme-spring .section-band {
 /* Alt Kontrol Barı (Görselleri Kapatmaz, Sayfayı Zıplatmaz) */
 .slider-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px 16px;
   padding: 12px 20px;
   border-top: 1px solid var(--line-hairline);
   background: rgba(6, 9, 20, 0.28);
@@ -714,7 +714,7 @@ body.theme-spring .section-band {
   width: 8px;
   height: 8px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.42);
   transition: width .32s var(--ease-spring), background .25s ease;
 }
 .dots button.active {
@@ -758,33 +758,6 @@ body.theme-spring .section-band {
 .about-lead { color: var(--text); font-size: 1.1rem; line-height: 1.65; max-width: 480px; margin-bottom: 16px; }
 .about-lead strong { color: var(--teal); font-weight: 700; }
 .about-body { color: var(--muted); font-size: 0.98rem; line-height: 1.7; max-width: 480px; margin-bottom: 0; }
-
-.about-pillars {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  max-width: 460px;
-}
-.about-pillars div {
-  padding: 14px 16px;
-  background: rgba(25, 37, 110, 0.28);
-  border: 1px solid var(--card-border);
-  border-radius: 10px;
-}
-.about-pillars dt {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 4px;
-}
-.about-pillars dd {
-  font-family: var(--font-head);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--orange);
-}
 
 .features { list-style: none; }
 .features li {
@@ -849,12 +822,6 @@ body.theme-spring .section-band {
   pointer-events: none;
   z-index: 3;
 }
-.game-card:hover {
-  border-color: var(--game-accent);
-}
-.game-card:hover::after {
-  opacity: 1;
-}
 .game-logo {
   height: 52px; width: auto; max-width: 140px; margin-bottom: 24px;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.48));
@@ -865,17 +832,25 @@ body.theme-spring .section-band {
   margin-top: -9px;
   margin-bottom: 19px;
 }
-.game-card:hover .game-logo {
-  transform: translateY(-4px) scale(1.04);
-  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.48)) drop-shadow(0 0 10px var(--game-glow));
-}
 .game-card h3 {
   font-size: 1.35rem;
   margin-bottom: 10px;
   transition: color 0.25s ease;
 }
-.game-card:hover h3 {
-  color: var(--game-accent);
+@media (hover: hover) and (pointer: fine) {
+  .game-card:hover {
+    border-color: var(--game-accent);
+  }
+  .game-card:hover::after {
+    opacity: 1;
+  }
+  .game-card:hover .game-logo {
+    transform: translateY(-4px) scale(1.04);
+    filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.48)) drop-shadow(0 0 10px var(--game-glow));
+  }
+  .game-card:hover h3 {
+    color: var(--game-accent);
+  }
 }
 .game-card p {
   color: var(--muted);
@@ -1154,8 +1129,10 @@ body.theme-spring .section-band {
 }
 .cal-filter-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px 12px;
   padding-bottom: 6px;
 }
 .cal-filter-label {
@@ -1377,8 +1354,12 @@ body.theme-spring .section-band {
   }
 }
 @media (max-width: 420px) {
-  .calendar-widget { padding: 18px 12px; }
-  .cal-days { gap: 4px; }
+  .slider-controls { padding: 10px 14px; gap: 10px; }
+  .slider-controls .dots { margin-left: auto; }
+  .hero-next-event { padding: 11px 12px; gap: 11px; }
+  .hne-kicker { font-size: 0.68rem; }
+  .calendar-widget { padding: 18px 10px; }
+  .cal-days { gap: 3px; }
   .cal-day { font-size: 0.8rem; }
   .cal-day.has-events { padding-bottom: 6px; }
   .cal-dots { bottom: 2px; gap: 2px; }
@@ -1486,16 +1467,6 @@ body.theme-spring .section-band {
   outline-offset: -3px;
   border-radius: var(--radius);
 }
-.faq-idx {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--teal);
-  letter-spacing: 0.06em;
-  flex-shrink: 0;
-  opacity: 0.9;
-}
-.faq-item.open .faq-idx { color: var(--orange); }
 .faq-q { flex: 1; }
 .faq-icon {
   width: 30px;
@@ -1824,11 +1795,9 @@ footer {
   .hero-sub { margin-inline: auto; }
   .slide { grid-template-columns: 1fr; }
   .slide-media { border-right: 0; border-bottom: 1px solid var(--line-hairline); }
-  .slide-text { padding: 22px 22px 24px; min-height: 220px; justify-content: flex-start; }
+  .slide-text { padding: 22px 22px 24px; justify-content: flex-start; }
   .about-grid, .games2, .duo, .faq-grid { grid-template-columns: 1fr; gap: 24px; }
-  .about-pillars { max-width: none; }
   .faq-panel p { padding: 0 20px 20px 20px; }
-  footer .contact { justify-content: flex-start; }
 }
 @media (max-width: 860px) {
   .menu-btn {
@@ -1878,14 +1847,15 @@ footer {
   }
   .legend-btn,
   .cal-reset-btn,
+  .cal-jump-btn,
   .event-cal-add,
   .copy-email-btn {
-    min-height: 42px;
-    padding-block: 9px;
+    min-height: 44px;
+    padding-block: 10px;
   }
   .copy-email-btn--compact {
-    min-height: 40px;
-    padding: 8px 10px;
+    min-height: 44px;
+    padding: 8px 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1911,5 +1881,26 @@ footer {
   html.js .hero-copy .season-widget,
   html.js .hero-visual {
     animation: none;
+  }
+  .nav,
+  .faq-panel,
+  .faq-panel p,
+  .faq-accent,
+  .back-to-top,
+  .toast {
+    transition: none;
+  }
+  .spotlight-card:hover,
+  .game-card:hover .game-logo,
+  .slide.clickable:hover .slide-img,
+  .cal-day.has-events:hover,
+  .back-to-top:hover {
+    transform: none;
+  }
+  .faq-panel p {
+    transform: none;
+  }
+  .toast {
+    transform: translate(-50%, 0);
   }
 }

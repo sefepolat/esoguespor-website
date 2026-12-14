@@ -2,11 +2,11 @@
  * Site içeriği burada. HTML'e dokunmadan duyuru ve etkinlik ekleyebilirsiniz.
  *
  * DUYURU alanları:
- *   tag      : Küçük etiket (görselsiz slaytta görünür)
+ *   tag      : Küçük etiket rozeti
  *   title    : Başlık
- *   text     : Açıklama (görselsiz slaytta görünür)
- *   image    : (opsiyonel) 1600x640 görsel yolu. Görsel varsa slaytta sadece görsel görünür.
- *   alt      : Görselin metni (ekran okuyucular ve görsel yüklenmezse için; görseldeki yazıyı yazın)
+ *   text     : Açıklama metni
+ *   image    : (opsiyonel) 16:9 (örn. 1920x1080) görsel yolu. Yatay vitrinde solda görsel, sağda metin yer alır.
+ *   alt      : Görselin alternatif metni (ekran okuyucular ve görsel yüklenmezse için)
  *   link     : (opsiyonel) Tıklanınca gidilecek adres
  *   linkText : (opsiyonel) Bağlantı rozetinin yazısı
  *

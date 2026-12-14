@@ -15,19 +15,19 @@
       tagline: "OFFICIAL MEMBER PASS",
       sub: "ESOGÜ AKTİF ÜYE",
       icon:
-        '<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
     },
     player: {
       tagline: "OFFICIAL ROSTER PASS",
       sub: "ESOGÜ TAKIM OYUNCUSU",
       icon:
-        '<svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
     },
     board: {
       tagline: "EXECUTIVE BOARD PASS",
       sub: "ESOGÜ YÖNETİM KURULU",
       icon:
-        '<svg viewBox="0 0 24 24"><path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z"/><path d="M4 21h16"/></svg>',
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z"/><path d="M4 21h16"/></svg>',
     },
   };
 

@@ -37,9 +37,9 @@
   <link rel="preload" href="/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/tokens.css?v=3">
-  <link rel="stylesheet" href="/style.css?v=29">
-  <link rel="stylesheet" href="/theme-core.css?v=8">
-  <script src="/theme-boot.js?v=7"></script>
+  <link rel="stylesheet" href="/style.css?v=30">
+  <link rel="stylesheet" href="/theme-core.css?v=9">
+  <script src="/theme-boot.js?v=8"></script>
 
   <script type="application/ld+json">
   {
@@ -78,7 +78,7 @@
   <canvas class="season-canvas" id="season-canvas" aria-hidden="true" hidden></canvas>
   <!-- Cadılar Bayramı: Köşe Örümcek Ağları & Fener Modu Katmanı -->
   <div class="halloween-webs" aria-hidden="true">
-    <svg class="web-corner web-tl" viewBox="0 0 180 180">
+    <svg class="web-corner web-tl" viewBox="0 0 180 180" aria-hidden="true">
       <g fill="none" stroke="currentColor" stroke-width="1.3">
         <path d="M0 0 L175 18 M0 0 L150 75 M0 0 L110 125 M0 0 L58 162 M0 0 L14 176" />
         <path d="M36 4 Q32 22, 18 32 Q12 36, 3 38" />
@@ -87,7 +87,7 @@
         <path d="M160 16 Q142 90, 96 134 Q60 162, 14 168" />
       </g>
     </svg>
-    <svg class="web-corner web-tr" viewBox="0 0 180 180">
+    <svg class="web-corner web-tr" viewBox="0 0 180 180" aria-hidden="true">
       <g fill="none" stroke="currentColor" stroke-width="1.3">
         <path d="M180 0 L5 18 M180 0 L30 75 M180 0 L70 125 M180 0 L122 162 M180 0 L166 176" />
         <path d="M144 4 Q148 22, 162 32 Q168 36, 177 38" />
@@ -119,7 +119,7 @@
   <!-- Yaz (summer): Açık Modda & Gün Batımında Güneş, Koyu Yaz Gecesinde Hilal Ay -->
   <div class="summer-sun" aria-hidden="true">
     <div class="summer-sun-halo"></div>
-    <svg class="summer-sun-svg" viewBox="0 0 200 200">
+    <svg class="summer-sun-svg" viewBox="0 0 200 200" aria-hidden="true">
       <defs>
         <radialGradient id="summerSunCore" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#fef9c3" />
@@ -139,7 +139,7 @@
       </g>
       <circle cx="100" cy="100" r="52" fill="url(#summerSunCore)" />
     </svg>
-    <svg class="summer-moon-svg" viewBox="0 0 200 200">
+    <svg class="summer-moon-svg" viewBox="0 0 200 200" aria-hidden="true">
       <defs>
         <linearGradient id="summerMoonGrad" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
           <stop offset="0%" stop-color="#fffbeb" />
@@ -162,7 +162,7 @@
   </div>
   <!-- Milli Bayramlar: Anıtsal Ay-Yıldız Filigranı -->
   <div class="national-aura" aria-hidden="true">
-    <svg viewBox="0 0 220 220">
+    <svg viewBox="0 0 220 220" aria-hidden="true">
       <defs>
         <mask id="trCrescentMask">
           <rect width="220" height="220" fill="#ffffff" />
@@ -251,11 +251,6 @@
       <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
         <path d="M7 17 17 7" />
         <path d="M7 7h10v10" />
-      </symbol>
-      <symbol id="i-layers" viewBox="0 0 24 24">
-        <polygon points="12 2 2 7 12 12 22 7 12 2" />
-        <polyline points="2 17 12 22 22 17" />
-        <polyline points="2 12 12 17 22 12" />
       </symbol>
       <symbol id="i-arrow-up" viewBox="0 0 24 24">
         <path d="M12 19V5" />
@@ -709,7 +704,7 @@
             <span class="slider-counter" id="slider-counter"></span>
             <span class="sr-only" id="slider-live" aria-live="polite" aria-atomic="true"></span>
           </div>
-          <div class="dots"></div>
+          <div class="dots" role="group" aria-label="Duyuru sayfaları"></div>
         </div>
       </div>
     </section>
@@ -937,10 +932,10 @@
           <div class="cal-days" id="cal-days"></div>
           <div class="cal-month-empty" id="cal-month-empty" hidden></div>
           <div class="cal-legend" id="cal-legend" role="group" aria-label="Oyuna göre filtrele">
-            <button type="button" class="legend-btn" data-game="lol" aria-pressed="false"><span class="dot dot-lol"></span>LoL</button>
-            <button type="button" class="legend-btn" data-game="val" aria-pressed="false"><span class="dot dot-val"></span>VALORANT</button>
-            <button type="button" class="legend-btn" data-game="tft" aria-pressed="false"><span class="dot dot-tft"></span>TFT</button>
-            <button type="button" class="legend-btn" data-game="gen" aria-pressed="false"><span class="dot dot-gen"></span>Genel</button>
+            <button type="button" class="legend-btn" data-game="lol" aria-pressed="false"><span class="dot dot-lol" aria-hidden="true"></span>LoL</button>
+            <button type="button" class="legend-btn" data-game="val" aria-pressed="false"><span class="dot dot-val" aria-hidden="true"></span>VALORANT</button>
+            <button type="button" class="legend-btn" data-game="tft" aria-pressed="false"><span class="dot dot-tft" aria-hidden="true"></span>TFT</button>
+            <button type="button" class="legend-btn" data-game="gen" aria-pressed="false"><span class="dot dot-gen" aria-hidden="true"></span>Genel</button>
           </div>
         </div>
 
@@ -1050,7 +1045,7 @@
     </svg>
     <!-- Yaz (summer): Dalgalar, Kumsal, Kum Kovası & Plaj Topu -->
     <div class="footer-beach" id="footer-beach" aria-hidden="true">
-      <svg class="footer-beach-waves" viewBox="0 0 1440 104" preserveAspectRatio="none">
+      <svg class="footer-beach-waves" viewBox="0 0 1440 104" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="beachSandGrad" x1="0" y1="0" x2="0" y2="1">
             <stop class="sand-stop-top" offset="0%" />
@@ -1066,7 +1061,7 @@
         <path class="beach-sand-front" fill="url(#beachSandGrad)" d="M0 74 C210 58, 430 82, 680 68 C930 54, 1180 78, 1440 62 L1440 104 L0 104 Z" />
       </svg>
       <!-- Sol Kumsal: Kum Kovası, Kürek & Deniz Yıldızı -->
-      <svg class="beach-props beach-props-left" viewBox="0 0 120 76">
+      <svg class="beach-props beach-props-left" viewBox="0 0 120 76" aria-hidden="true">
         <!-- Kürek (kumun içine saplı) -->
         <g transform="translate(76, 36) rotate(22)">
           <rect x="-2.2" y="-22" width="4.4" height="22" rx="2" fill="#38bdf8" />
@@ -1091,7 +1086,7 @@
         </g>
       </svg>
       <!-- Sağ Kumsal: Tıklanabilir Plaj Topu & Deniz Kabuğu -->
-      <svg class="beach-props beach-props-right" id="footer-beach-ball" viewBox="0 0 110 76">
+      <svg class="beach-props beach-props-right" id="footer-beach-ball" viewBox="0 0 110 76" aria-hidden="true">
         <!-- Deniz kabuğu -->
         <g transform="translate(26, 58) rotate(-14)">
           <path d="M-11 2 C-12 -8, -5 -13, 0 -13 C5 -13, 12 -8, 11 2 L4 6 L-4 6 Z" fill="#fde68a" stroke="#d97706" stroke-width="1" />
@@ -1146,8 +1141,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="/data.js?v=13" defer></script>
-  <script src="/script.js?v=20" defer></script>
-  <script src="/themes.js?v=21" defer></script>
+  <script src="/script.js?v=21" defer></script>
+  <script src="/themes.js?v=22" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 

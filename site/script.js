@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   const SVG_NS = 'http://www.w3.org/2000/svg';
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function el(tag, props, children) {
     const n = document.createElement(tag);
@@ -104,7 +105,6 @@
     document.getElementById('duyurular').hidden = true;
   } else {
     let index = 0, timer;
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let isHoverPaused = false;
     let isUserPaused = reducedMotion;
 
@@ -136,7 +136,6 @@
       }
       pauseBtn.classList.toggle('is-paused', isUserPaused);
       pauseBtn.setAttribute('aria-pressed', String(isUserPaused));
-      pauseBtn.setAttribute('aria-label', isUserPaused ? 'Otomatik geçişi oynat' : 'Otomatik geçişi duraklat');
     };
 
     const pauseSlider = () => {
@@ -203,7 +202,9 @@
     slider.addEventListener('mouseenter', pauseSlider);
     slider.addEventListener('mouseleave', resumeSlider);
     slider.addEventListener('focusin', pauseSlider);
-    slider.addEventListener('focusout', resumeSlider);
+    slider.addEventListener('focusout', e => {
+      if (!slider.contains(e.relatedTarget)) resumeSlider();
+    });
     document.addEventListener('visibilitychange', () => document.hidden ? pauseSlider() : resumeSlider());
 
     let startX = null;
@@ -214,6 +215,10 @@
         if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1), true);
         startX = null;
       }
+      resumeSlider();
+    });
+    slider.addEventListener('touchcancel', () => {
+      startX = null;
       resumeSlider();
     });
     go(0, false); restart();
@@ -422,7 +427,7 @@
         });
 
         if (hasMatch) {
-          const dotsWrap = el('div', { class: 'cal-dots' });
+          const dotsWrap = el('span', { class: 'cal-dots', 'aria-hidden': 'true' });
           dayEvents.forEach(ev => {
             const code = ev.gameCode || 'gen';
             dotsWrap.appendChild(el('span', { class: `dot dot-${code}` }));
@@ -432,6 +437,8 @@
           dayEl.addEventListener('click', () => {
             selectedDateKey = selectedDateKey === dateKey ? null : dateKey;
             refreshView();
+            const restoredBtn = daysContainer.querySelector(`.cal-day[data-date="${dateKey}"]`);
+            if (restoredBtn) restoredBtn.focus();
           });
         }
 
@@ -461,6 +468,7 @@
               viewYear = jumpTarget.getFullYear();
               viewMonth = jumpTarget.getMonth();
               renderCalendar();
+              if (prevBtn) prevBtn.focus();
             });
             monthEmptyEl.appendChild(jumpBtn);
           }
@@ -591,12 +599,14 @@
         selectedGameCode = null;
         syncLegendButtons();
         refreshView();
+        if (legendBtns[0]) legendBtns[0].focus();
       });
     } else {
       resetFilterBtn.addEventListener('click', () => {
         selectedDateKey = null;
         selectedGameCode = null;
         refreshView();
+        if (prevBtn) prevBtn.focus();
       });
     }
 
@@ -716,47 +726,56 @@
       card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
     }, { passive: true });
 
-    // 2. 3D Interactive Tilt (Hero Logo & Oyun Kartları)
-    const tiltElements = document.querySelectorAll('.tilt-element');
-    tiltElements.forEach(el => {
-      const isHeroLogo = el.classList.contains('hero-logo-wrap') || el.classList.contains('hero-logo');
-      const maxRot = isHeroLogo ? 18 : 8;
-      const maxScale = isHeroLogo ? 1.05 : 1.02;
+    // 2. 3D Interactive Tilt (Hero Logo & Oyun Kartları — reduced-motion saygılı)
+    if (!reducedMotion) {
+      const tiltElements = document.querySelectorAll('.tilt-element');
+      tiltElements.forEach(el => {
+        const isHeroLogo = el.classList.contains('hero-logo-wrap') || el.classList.contains('hero-logo');
+        const maxRot = isHeroLogo ? 18 : 8;
+        const maxScale = isHeroLogo ? 1.05 : 1.02;
+        let tiltRaf = 0;
+        let lastEvent = null;
 
-      el.addEventListener('mousemove', e => {
-        const r = el.getBoundingClientRect();
-        const x = e.clientX - r.left - r.width / 2;
-        const y = e.clientY - r.top - r.height / 2;
-        const rotX = -(y / (r.height / 2)) * maxRot;
-        const rotY = (x / (r.width / 2)) * maxRot;
-        el.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(${maxScale}, ${maxScale}, ${maxScale})`;
-        if (isHeroLogo) {
-          el.style.filter = `drop-shadow(${(-rotY * 2).toFixed(1)}px ${(rotX * 2 + 25).toFixed(1)}px 40px rgba(0, 0, 0, 0.75))`;
-        }
+        el.addEventListener('mousemove', e => {
+          lastEvent = e;
+          if (tiltRaf) return;
+          tiltRaf = requestAnimationFrame(() => {
+            tiltRaf = 0;
+            if (!lastEvent) return;
+            const r = el.getBoundingClientRect();
+            const x = lastEvent.clientX - r.left - r.width / 2;
+            const y = lastEvent.clientY - r.top - r.height / 2;
+            const rotX = -(y / (r.height / 2)) * maxRot;
+            const rotY = (x / (r.width / 2)) * maxRot;
+            el.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(${maxScale}, ${maxScale}, ${maxScale})`;
+          });
+        });
+        el.addEventListener('mouseleave', () => {
+          lastEvent = null;
+          if (tiltRaf) {
+            cancelAnimationFrame(tiltRaf);
+            tiltRaf = 0;
+          }
+          el.style.transform = isHeroLogo
+            ? 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)'
+            : '';
+        });
       });
-      el.addEventListener('mouseleave', () => {
-        el.style.transform = isHeroLogo
-          ? 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)'
-          : '';
-        if (isHeroLogo) {
-          el.style.filter = 'drop-shadow(0 20px 40px rgba(0, 0, 0, 0.65))';
-        }
-      });
-    });
 
-    // 3. Magnetic Button (Hero Ana Buton Mıknatıs Çekimi)
-    const magneticBtns = document.querySelectorAll('.magnetic-btn');
-    magneticBtns.forEach(btn => {
-      btn.addEventListener('mousemove', e => {
-        const r = btn.getBoundingClientRect();
-        const x = e.clientX - r.left - r.width / 2;
-        const y = e.clientY - r.top - r.height / 2;
-        btn.style.transform = `translate(${x * 0.28}px, ${y * 0.28}px)`;
+      // 3. Magnetic Button (Hero Ana Buton Mıknatıs Çekimi)
+      const magneticBtns = document.querySelectorAll('.magnetic-btn');
+      magneticBtns.forEach(btn => {
+        btn.addEventListener('mousemove', e => {
+          const r = btn.getBoundingClientRect();
+          const x = e.clientX - r.left - r.width / 2;
+          const y = e.clientY - r.top - r.height / 2;
+          btn.style.transform = `translate(${x * 0.28}px, ${y * 0.28}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = 'translate(0px, 0px)';
+        });
       });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = 'translate(0px, 0px)';
-      });
-    });
+    }
   }
 
   // 5. E-posta Tek Tık Kopyalama + Bildirim (Toast)
@@ -864,7 +883,7 @@
 
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
     });
   }
 
@@ -887,7 +906,7 @@
       }
     }
     // Sonsuz tekrarlı gerçek parallax katman kayması (Asla altı boş kalmaz)
-    if (parallaxGrid) {
+    if (parallaxGrid && !reducedMotion) {
       parallaxGrid.style.backgroundPositionY = `${-(scrollTop * 0.28)}px`;
     }
     // Yukarı çık butonu görünürlüğü

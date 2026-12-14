@@ -34,7 +34,7 @@
       var l = document.createElement('link');
       l.id = 'seasonal-theme-css';
       l.rel = 'stylesheet';
-      l.href = '/themes.css?v=20';
+      l.href = '/themes.css?v=21';
       document.head.appendChild(l);
     }
   } catch (_) {}

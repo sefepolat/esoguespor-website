@@ -27,6 +27,11 @@
   transition: transform 0.5s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
 .hero-logo-wrap:hover .hero-logo { transform: scale(1.02); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-logo-wrap,
+  .hero-logo-wrap .hero-logo { transition: none; }
+  .hero-logo-wrap:hover .hero-logo { transform: none; }
+}
 @media (max-width: 900px) {
   .hero-visual { order: -1; width: min(320px, 100%); }
   .hero-logo-wrap { width: min(240px, 60vw); }
@@ -179,7 +184,7 @@ html.light-mode body {
   --bg-subtle: #cdd8ea;
   --navy: #19256E;
   --teal: #0c5f78;
-  --orange: #c2410c;
+  --orange: #9a3412;
   --text: #0f172a;
   --muted: #334155;
   --card-bg: linear-gradient(165deg, rgba(248, 251, 255, 0.88) 0%, rgba(235, 241, 252, 0.82) 100%);
@@ -322,10 +327,13 @@ html.light-mode .arrow:hover {
   border-color: var(--orange);
   color: #ffffff;
 }
+html.light-mode .slider-pause.is-paused {
+  color: var(--orange);
+}
 html.light-mode .slider-pause.is-paused:hover {
   color: #ffffff;
 }
-html.light-mode .dots button::before { background: rgba(15, 23, 42, 0.22); }
+html.light-mode .dots button::before { background: rgba(15, 23, 42, 0.50); }
 html.light-mode .dots button.active::before { background: rgba(15, 23, 42, 0.16); }
 html.light-mode .hne-date {
   background: rgba(234, 88, 12, 0.1);
@@ -336,12 +344,12 @@ html.light-mode .game-card.game-lol {
   --game-glow: rgba(14, 116, 144, 0.16);
 }
 html.light-mode .game-card.game-val {
-  --game-accent: #dc2626;
-  --game-glow: rgba(220, 38, 38, 0.14);
+  --game-accent: #b91c1c;
+  --game-glow: rgba(185, 28, 28, 0.14);
 }
 html.light-mode .game-card.game-tft {
-  --game-accent: #c2410c;
-  --game-glow: rgba(234, 88, 12, 0.16);
+  --game-accent: #9a3412;
+  --game-glow: rgba(194, 65, 12, 0.16);
 }
 html.light-mode .duo-card--join {
   border-color: rgba(234, 88, 12, 0.34);
@@ -381,7 +389,6 @@ html.light-mode .legend-btn.is-active {
 html.light-mode .cal-jump-btn:hover {
   color: #ffffff;
 }
-html.light-mode .about-pillars div,
 html.light-mode .faq-note {
   background: rgba(255, 255, 255, 0.85);
 }
@@ -432,6 +439,10 @@ html.light-mode .cal-day.has-events {
 }
 html.light-mode .cal-day.is-selected { color: #ffffff !important; }
 html.light-mode .cal-day.is-selected .dot { background: #ffffff !important; }
+html.light-mode .dot.dot-lol { background: #0e7490; box-shadow: 0 0 5px rgba(14, 116, 144, 0.45); }
+html.light-mode .dot.dot-val { background: #b91c1c; box-shadow: 0 0 5px rgba(185, 28, 28, 0.45); }
+html.light-mode .dot.dot-tft { background: #9a3412; box-shadow: 0 0 5px rgba(154, 52, 18, 0.45); }
+html.light-mode .dot.dot-gen { background: #6d28d9; box-shadow: 0 0 5px rgba(109, 40, 217, 0.45); }
 html.light-mode .cal-reset-btn:hover { color: var(--text); }
 html.light-mode .event-date {
   background: rgba(14, 116, 144, 0.08);
@@ -456,6 +467,9 @@ html.light-mode .contact-tile {
   border-color: rgba(15, 23, 42, 0.1);
 }
 html.light-mode .contact-card:hover .contact-tile { background: rgba(15, 23, 42, 0.07); }
+html.light-mode .contact-card.ch-whatsapp { --ch-accent: #15803d; }
+html.light-mode .contact-card.ch-voice { --ch-accent: #4338ca; }
+html.light-mode .contact-card.ch-linkedin { --ch-accent: #0369a1; }
 html.light-mode .contact-card.ch-x { --ch-accent: #0f172a; }
 
 /* Footer, Yukarı Çık, Toast, Geri Sayım */
