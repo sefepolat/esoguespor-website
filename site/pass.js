@@ -295,15 +295,21 @@
     const safeName = String(member.name || "—");
     const safeCode = String(member.code || "—");
 
-    activePassToken = passToken || safeCode;
+    const cleanPassToken = String(passToken || "").trim();
+    const hasPassToken = Boolean(cleanPassToken);
+
+    activePassToken = cleanPassToken;
     lastFailedToken = "";
     lastFailedFromSaved = false;
 
     // İşletme doğrulama modu vs Üye kendi cihazı ayrımı
+    const hideCopyLink = isVerifyMode || !hasPassToken;
+    const savedDeviceToken = !isVerifyMode ? loadDeviceToken() : "";
     els.verifyModePill.hidden = !isVerifyMode;
-    els.copyLinkBtn.hidden = isVerifyMode;
-    els.cardActions.classList.toggle("card-actions--single", isVerifyMode);
-    els.deviceSessionRow.hidden = isVerifyMode || !loadDeviceToken();
+    els.copyLinkBtn.hidden = hideCopyLink;
+    els.cardActions.classList.toggle("card-actions--single", hideCopyLink);
+    els.deviceSessionRow.hidden =
+      isVerifyMode || !hasPassToken || savedDeviceToken !== activePassToken;
 
     // Kademe ve aktiflik attribute'ları
     els.passCard.setAttribute("data-tier", tierKey);
@@ -341,11 +347,15 @@
       (isActive ? "status-pill--active" : "status-pill--passive");
 
     // Yerel SVG QR Kod (?verify=1 ekli — kafe görevlisinin telefonuna kaydetmez)
-    const qrUrl = buildQrVerifyUrl(activePassToken);
-    try {
-      els.qrBox.innerHTML = window.ESOGU_QR.toSvg(qrUrl, 2);
-    } catch {
-      els.qrBox.textContent = safeCode;
+    if (hasPassToken) {
+      const qrUrl = buildQrVerifyUrl(activePassToken);
+      try {
+        els.qrBox.innerHTML = window.ESOGU_QR.toSvg(qrUrl, 2);
+      } catch {
+        els.qrBox.textContent = safeCode;
+      }
+    } else {
+      els.qrBox.textContent = "QR doğrulama bağlantısı henüz tanımlı değil";
     }
 
     document.title = safeName + " | ESOGÜ Player Pass";
@@ -520,11 +530,13 @@
         return;
       }
 
-      const resolvedToken = data.passToken || data.member.code;
+      const passToken = String(data.passToken || "").trim();
 
-      // Üye kendi cihazındaysa otomatik kaydet ve adres çubuğundan gizli token'ı temizle
+      // Üye kendi cihazındaysa yalnızca geçerli token varsa kaydet ve adres çubuğundan gizli token'ı temizle
       if (!isVerifyMode) {
-        saveDeviceToken(resolvedToken);
+        if (passToken) {
+          saveDeviceToken(passToken);
+        }
         if (window.location.pathname !== "/pass" || window.location.search) {
           try {
             window.history.replaceState({}, "", "/pass");
@@ -534,7 +546,7 @@
         }
       }
 
-      renderMemberCard(data.member, resolvedToken);
+      renderMemberCard(data.member, passToken);
     } catch (err) {
       if (mySeq !== reqSeq) return;
       const isTimeout =
@@ -705,7 +717,19 @@
       const savedToken = !isVerifyMode ? loadDeviceToken() : "";
       const isSavedSession = Boolean(savedToken && savedToken === activePassToken);
       fetchByToken(activePassToken, isSavedSession);
+      return;
     }
+    cancelPendingRequest();
+    isVerifyMode = false;
+    const currentCode = ((els.memberCode && els.memberCode.textContent) || "").trim();
+    if (currentCode && currentCode !== "—") {
+      els.lookupInput.value = currentCode;
+    }
+    els.lookupPin.value = "";
+    showInlineLookupError(
+      "Yeniden Doğrulama Gerekli",
+      "Bu kart için özel doğrulama bağlantısı tanımlı değil. Güncel durumu görmek için Üye Kodu ve 4 haneli PIN ile tekrar giriş yap."
+    );
   });
 
   let copyResetTimer = null;

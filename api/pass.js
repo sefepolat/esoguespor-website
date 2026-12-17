@@ -30,8 +30,12 @@ const RATE_LIMIT_MAX_IP = 12;
 const RATE_LIMIT_MAX_CODE = 5;
 const RATE_LIMIT_MAX_ENTRIES = 2000;
 const MAX_BODY_BYTES = 8192;
+const SHEET_CACHE_TTL_MS = 45_000;
 
 const failedAttempts = new Map();
+let cachedRows = null;
+let fetchedAt = 0;
+let inFlightPromise = null;
 
 function sendJson(res, statusCode, payload) {
   res.statusCode = statusCode;
@@ -55,15 +59,20 @@ function timingSafeStringEqual(a, b) {
 }
 
 function getClientIp(req) {
-  const forwarded = req.headers && req.headers["x-forwarded-for"];
-  if (typeof forwarded === "string" && forwarded.trim()) {
-    return forwarded.split(",")[0].trim().slice(0, 64);
+  const headers = req && req.headers ? req.headers : {};
+  const vercelForwarded = headers["x-vercel-forwarded-for"];
+  if (typeof vercelForwarded === "string" && vercelForwarded.trim()) {
+    return vercelForwarded.split(",")[0].trim().slice(0, 64);
   }
-  const realIp = req.headers && req.headers["x-real-ip"];
+  const realIp = headers["x-real-ip"];
   if (typeof realIp === "string" && realIp.trim()) {
     return realIp.trim().slice(0, 64);
   }
-  const remote = req.socket && req.socket.remoteAddress;
+  const forwarded = headers["x-forwarded-for"];
+  if (typeof forwarded === "string" && forwarded.trim()) {
+    return forwarded.split(",")[0].trim().slice(0, 64);
+  }
+  const remote = req && req.socket && req.socket.remoteAddress;
   return typeof remote === "string" && remote ? remote.slice(0, 64) : "unknown";
 }
 
@@ -312,6 +321,66 @@ function appendCacheBuster(rawUrl) {
   }
 }
 
+function isHtmlDocument(text) {
+  const head = String(text || "")
+    .replace(/^\uFEFF/, "")
+    .trimStart()
+    .slice(0, 256)
+    .toLowerCase();
+  return (
+    head.startsWith("<!doctype html") ||
+    head.startsWith("<html") ||
+    head.startsWith("<head") ||
+    head.startsWith("<body") ||
+    head.startsWith("<script")
+  );
+}
+
+async function getSheetRows(sheetUrl) {
+  const now = Date.now();
+  if (cachedRows && now - fetchedAt < SHEET_CACHE_TTL_MS) {
+    return cachedRows;
+  }
+  if (inFlightPromise) {
+    return inFlightPromise;
+  }
+
+  const promise = (async () => {
+    const response = await fetch(appendCacheBuster(sheetUrl), {
+      headers: {
+        "User-Agent": "ESOGU-Espor-PlayerPass/1.2",
+        Accept: "text/csv,text/plain,*/*",
+      },
+      redirect: "follow",
+      signal: AbortSignal.timeout(7000),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Sheet HTTP ${response.status}`);
+    }
+
+    const contentType = String(response.headers.get("content-type") || "").toLowerCase();
+    const csvText = await response.text();
+    if (contentType.includes("text/html") || isHtmlDocument(csvText)) {
+      throw new Error("Upstream returned HTML instead of CSV");
+    }
+
+    const rows = parseCsv(csvText);
+    cachedRows = rows;
+    fetchedAt = Date.now();
+    return rows;
+  })();
+
+  inFlightPromise = promise;
+  try {
+    return await promise;
+  } finally {
+    if (inFlightPromise === promise) {
+      inFlightPromise = null;
+    }
+  }
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -388,22 +457,9 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  let csvText;
+  let rows;
   try {
-    const response = await fetch(appendCacheBuster(sheetUrl), {
-      headers: {
-        "User-Agent": "ESOGU-Espor-PlayerPass/1.2",
-        Accept: "text/csv,text/plain,*/*",
-      },
-      redirect: "follow",
-      signal: AbortSignal.timeout(7000),
-    });
-
-    if (!response.ok) {
-      throw new Error(`Sheet HTTP ${response.status}`);
-    }
-
-    csvText = await response.text();
+    rows = await getSheetRows(sheetUrl);
   } catch {
     sendJson(res, 502, {
       ok: false,
@@ -413,7 +469,6 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  const rows = parseCsv(csvText);
   if (rows.length < 2) {
     sendJson(res, 404, {
       ok: false,
@@ -492,7 +547,7 @@ module.exports = async function handler(req, res) {
     sendJson(res, 500, {
       ok: false,
       error: "INVALID_SHEET_SCHEMA",
-      message: "Tablo başlıklarında en az 'Üye Kodu' ve 'Ad Soyad' sütunları bulunmalıdır.",
+      message: "Üye doğrulama servisinde geçici bir yapılandırma sorunu oluştu. Lütfen daha sonra tekrar deneyin.",
     });
     return;
   }
