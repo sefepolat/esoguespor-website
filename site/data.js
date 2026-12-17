@@ -11,9 +11,13 @@
  *   linkText : (opsiyonel) Bağlantı rozetinin yazısı
  *
  * ETKİNLİK alanları:
- *   date  : "YYYY-AA-GG" ya da "YYYY-AA-GGTSS:DD" (örn. "2026-12-15T19:00")
+ *   date          : "YYYY-AA-GG" ya da "YYYY-AA-GGTSS:DD" (örn. "2026-12-15T19:00")
  *   title, game, place : metin
- *   link  : (opsiyonel) kayıt/bilgi bağlantısı
+ *   link          : (opsiyonel) kayıt/bilgi bağlantısı
+ *   clubOrganized : (opsiyonel, boolean) true ise etkinlik Schema.org Event JSON-LD çıktısına eklenir
+ *   endDate       : (opsiyonel) bitiş tarihi ("YYYY-AA-GG" veya "YYYY-AA-GGTSS:DD", JSON-LD)
+ *   isFree        : (opsiyonel, boolean) true ise ücretsiz katılım bilgisi (JSON-LD offers) eklenir
+ *   image         : (opsiyonel) etkinlik görsel yolu veya tam URL (JSON-LD; boşsa varsayılan görsel kullanılır)
  *   Etkinlik listesi boşsa "Etkinlikler" bölümü ve menü bağlantısı gizlenir.
  *
  * DÖNEMSEL TEMA (SEASONAL_THEME) — Ana site ve Player Pass (/pass) için ortak:
@@ -52,7 +56,7 @@ const ANNOUNCEMENTS = [
     width: 1920,
     height: 1080,
     alt: "ESOGÜ E-Spor Kulübü aktif üye alımları başladı",
-    link: "https://forms.gle/2fVHPdiinXh5jq6TA",
+    link: "/kayit",
     linkText: "Forma Git"
   },
   {

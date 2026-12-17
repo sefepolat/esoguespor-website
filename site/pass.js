@@ -399,7 +399,7 @@
     showOnly(els.viewError);
   }
 
-  async function requestPass(apiQuery, options) {
+  async function requestPass(payload, options) {
     const opts = options || {};
     const reportError = opts.inlineForm
       ? showInlineLookupError
@@ -433,7 +433,13 @@
     showOnly(els.viewLoading);
 
     try {
-      const res = await fetch("/api/pass?" + apiQuery + "&_=" + Date.now(), {
+      const res = await fetch("/api/pass", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
         cache: "no-store",
         signal: fetchSignal,
       });
@@ -449,6 +455,26 @@
         if (opts.fromSavedDevice && isDefinitiveReject) {
           // Yalnızca kesin red yanıtlarında kayıtlı cihaz oturumunu temizle
           clearDeviceToken();
+        }
+        if (res.status === 429 || errCode === "RATE_LIMITED") {
+          const retryHeader = Number(res.headers.get("Retry-After"));
+          const retrySec =
+            Number.isFinite(retryHeader) && retryHeader > 0
+              ? Math.ceil(retryHeader)
+              : data && Number(data.retryAfter) > 0
+                ? Math.ceil(Number(data.retryAfter))
+                : 0;
+          const waitHint =
+            retrySec >= 60
+              ? `Yaklaşık ${Math.ceil(retrySec / 60)} dakika sonra tekrar dene.`
+              : retrySec > 0
+                ? `${retrySec} saniye sonra tekrar dene.`
+                : "Lütfen kısa bir süre bekleyip tekrar dene.";
+          reportError(
+            "Çok Fazla Deneme",
+            "Kısa sürede çok fazla hatalı doğrulama denemesi yapıldı. " + waitHint
+          );
+          return;
         }
         if (errCode === "NOT_CONFIGURED") {
           reportError(
@@ -533,16 +559,19 @@
   }
 
   function fetchByToken(token, fromSavedDevice, inlineForm) {
-    return requestPass("id=" + encodeURIComponent(token), {
-      fromSavedDevice: Boolean(fromSavedDevice),
-      inlineForm: Boolean(inlineForm),
-      retryToken: token,
-    });
+    return requestPass(
+      { token },
+      {
+        fromSavedDevice: Boolean(fromSavedDevice),
+        inlineForm: Boolean(inlineForm),
+        retryToken: token,
+      }
+    );
   }
 
   function fetchByCodeAndPin(code, pin) {
     return requestPass(
-      "code=" + encodeURIComponent(code) + "&pin=" + encodeURIComponent(pin),
+      { code, pin },
       { fromSavedDevice: false, inlineForm: true }
     );
   }
@@ -673,7 +702,9 @@
 
   els.refreshBtn.addEventListener("click", () => {
     if (activePassToken) {
-      fetchByToken(activePassToken, false);
+      const savedToken = !isVerifyMode ? loadDeviceToken() : "";
+      const isSavedSession = Boolean(savedToken && savedToken === activePassToken);
+      fetchByToken(activePassToken, isSavedSession);
     }
   });
 

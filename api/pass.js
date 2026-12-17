@@ -1,9 +1,9 @@
 /**
  * ESOGÜ E-Spor Kulübü — Dijital Player Pass Doğrulama API'si (Vercel Serverless)
  *
- * İki güvenli doğrulama modunu destekler:
- *   1. Özel Token ile:   GET /api/pass?id=<TOKEN>       (Tek tık link & Kafe QR doğrulama)
- *   2. Kod + PIN ile:    GET /api/pass?code=ESOGU-042&pin=4821  (Yedek manuel giriş)
+ * İki güvenli doğrulama modunu destekler (POST JSON gövdesi):
+ *   1. Özel Token ile:   POST /api/pass  { "token": "<TOKEN>" }              (Tek tık link & Kafe QR doğrulama)
+ *   2. Kod + PIN ile:    POST /api/pass  { "code": "ESOGU-042", "pin": "4821" }  (Yedek manuel giriş)
  *
  * Desteklenen Google E-Tablo sütunları:
  *   - Üye Kodu (zorunlu, örn: ESOGU-042)
@@ -16,12 +16,22 @@
  *   - PIN      (4 haneli gizli PIN — yedek manuel giriş için)
  */
 
+const crypto = require("crypto");
+
 const CACHE_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
   Pragma: "no-cache",
   Expires: "0",
 };
+
+const RATE_LIMIT_WINDOW_MS = 3 * 60 * 1000;
+const RATE_LIMIT_MAX_IP = 12;
+const RATE_LIMIT_MAX_CODE = 5;
+const RATE_LIMIT_MAX_ENTRIES = 2000;
+const MAX_BODY_BYTES = 8192;
+
+const failedAttempts = new Map();
 
 function sendJson(res, statusCode, payload) {
   res.statusCode = statusCode;
@@ -33,6 +43,134 @@ function sendJson(res, statusCode, payload) {
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function timingSafeStringEqual(a, b) {
+  const strA = String(a || "");
+  const strB = String(b || "");
+  if (!strA || !strB) return false;
+  const hashA = crypto.createHash("sha256").update(strA, "utf8").digest();
+  const hashB = crypto.createHash("sha256").update(strB, "utf8").digest();
+  return crypto.timingSafeEqual(hashA, hashB);
+}
+
+function getClientIp(req) {
+  const forwarded = req.headers && req.headers["x-forwarded-for"];
+  if (typeof forwarded === "string" && forwarded.trim()) {
+    return forwarded.split(",")[0].trim().slice(0, 64);
+  }
+  const realIp = req.headers && req.headers["x-real-ip"];
+  if (typeof realIp === "string" && realIp.trim()) {
+    return realIp.trim().slice(0, 64);
+  }
+  const remote = req.socket && req.socket.remoteAddress;
+  return typeof remote === "string" && remote ? remote.slice(0, 64) : "unknown";
+}
+
+function pruneRateLimits(now) {
+  if (failedAttempts.size <= RATE_LIMIT_MAX_ENTRIES) return;
+  for (const [key, entry] of failedAttempts) {
+    if (entry.resetAt <= now) {
+      failedAttempts.delete(key);
+    }
+  }
+  if (failedAttempts.size > RATE_LIMIT_MAX_ENTRIES) {
+    const overflow = failedAttempts.size - RATE_LIMIT_MAX_ENTRIES;
+    let removed = 0;
+    for (const key of failedAttempts.keys()) {
+      failedAttempts.delete(key);
+      removed++;
+      if (removed >= overflow) break;
+    }
+  }
+}
+
+function getRateLimitRetryAfter(key, maxAttempts, now) {
+  const entry = failedAttempts.get(key);
+  if (!entry) return 0;
+  if (entry.resetAt <= now) {
+    failedAttempts.delete(key);
+    return 0;
+  }
+  if (entry.count >= maxAttempts) {
+    return Math.max(1, Math.ceil((entry.resetAt - now) / 1000));
+  }
+  return 0;
+}
+
+function recordFailedAttempt(key, now) {
+  pruneRateLimits(now);
+  const existing = failedAttempts.get(key);
+  if (!existing || existing.resetAt <= now) {
+    failedAttempts.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+  } else {
+    existing.count += 1;
+  }
+}
+
+function clearFailedAttempt(key) {
+  if (key) failedAttempts.delete(key);
+}
+
+async function readJsonBody(req) {
+  if (req.body !== undefined && req.body !== null) {
+    if (typeof req.body === "object" && !Buffer.isBuffer(req.body) && !Array.isArray(req.body)) {
+      return { ok: true, body: req.body };
+    }
+    const raw = Buffer.isBuffer(req.body) ? req.body.toString("utf8") : String(req.body);
+    if (Buffer.byteLength(raw, "utf8") > MAX_BODY_BYTES) {
+      return { ok: false, statusCode: 413 };
+    }
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        return { ok: true, body: parsed };
+      }
+      return { ok: false, statusCode: 400 };
+    } catch {
+      return { ok: false, statusCode: 400 };
+    }
+  }
+
+  return new Promise((resolve) => {
+    const chunks = [];
+    let totalBytes = 0;
+    let settled = false;
+
+    const finish = (result) => {
+      if (settled) return;
+      settled = true;
+      resolve(result);
+    };
+
+    req.on("data", (chunk) => {
+      totalBytes += chunk.length;
+      if (totalBytes > MAX_BODY_BYTES) {
+        finish({ ok: false, statusCode: 413 });
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on("end", () => {
+      if (settled) return;
+      const raw = Buffer.concat(chunks).toString("utf8").trim();
+      if (!raw) {
+        finish({ ok: false, statusCode: 400 });
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          finish({ ok: true, body: parsed });
+        } else {
+          finish({ ok: false, statusCode: 400 });
+        }
+      } catch {
+        finish({ ok: false, statusCode: 400 });
+      }
+    });
+    req.on("error", () => finish({ ok: false, statusCode: 400 }));
+  });
 }
 
 function normalizeKey(value) {
@@ -175,8 +313,8 @@ function appendCacheBuster(rawUrl) {
 }
 
 module.exports = async function handler(req, res) {
-  if (req.method !== "GET") {
-    res.setHeader("Allow", "GET");
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST");
     sendJson(res, 405, { ok: false, error: "METHOD_NOT_ALLOWED" });
     return;
   }
@@ -186,28 +324,66 @@ module.exports = async function handler(req, res) {
     sendJson(res, 503, {
       ok: false,
       error: "NOT_CONFIGURED",
-      message: "Player Pass veri kaynağı (PASS_SHEET_CSV_URL) henüz yapılandırılmadı.",
+      message: "Player Pass doğrulama servisi şu an yapılandırılmadı.",
     });
     return;
   }
 
-  const reqUrl = new URL(req.url, "http://localhost");
-  const rawTokenOrId = (
-    reqUrl.searchParams.get("id") ||
-    reqUrl.searchParams.get("t") ||
-    ""
-  ).trim();
-  const rawCode = (reqUrl.searchParams.get("code") || "").trim();
-  const rawPin = (reqUrl.searchParams.get("pin") || "").trim();
-
-  const isPinLogin = Boolean(rawCode && rawPin);
-  const lookupStr = isPinLogin ? rawCode : rawTokenOrId || rawCode;
-
-  if (!lookupStr || lookupStr.length > 64 || rawPin.length > 16) {
-    sendJson(res, 400, {
+  const parsedBody = await readJsonBody(req);
+  if (!parsedBody.ok) {
+    sendJson(res, parsedBody.statusCode, {
       ok: false,
       error: "INVALID_CODE",
       message: "Geçerli bir üye kodu veya doğrulama linki girin.",
+    });
+    return;
+  }
+
+  const body = parsedBody.body;
+  const rawTokenOrId =
+    typeof body.token === "string"
+      ? body.token.trim()
+      : typeof body.id === "string"
+        ? body.id.trim()
+        : typeof body.t === "string"
+          ? body.t.trim()
+          : "";
+  const rawCode = typeof body.code === "string" ? body.code.trim() : "";
+  const rawPin = typeof body.pin === "string" ? body.pin.trim() : "";
+
+  const isPinLogin = Boolean(rawCode && rawPin);
+  const isTokenLogin = !isPinLogin && Boolean(rawTokenOrId);
+
+  if (
+    (!isPinLogin && !isTokenLogin) ||
+    rawTokenOrId.length > 64 ||
+    rawCode.length > 64 ||
+    rawPin.length > 16
+  ) {
+    sendJson(res, 400, {
+      ok: false,
+      error: "INVALID_CODE",
+      message: "Geçerli bir üye kodu + 4 haneli PIN veya doğrulama linki girin.",
+    });
+    return;
+  }
+
+  const now = Date.now();
+  const ipKey = "ip:" + getClientIp(req);
+  const codeNormKey = isPinLogin ? normalizeKey(rawCode) : "";
+  const codeKey = codeNormKey ? "code:" + codeNormKey : "";
+
+  const retryAfter = Math.max(
+    getRateLimitRetryAfter(ipKey, RATE_LIMIT_MAX_IP, now),
+    codeKey ? getRateLimitRetryAfter(codeKey, RATE_LIMIT_MAX_CODE, now) : 0
+  );
+  if (retryAfter > 0) {
+    res.setHeader("Retry-After", String(retryAfter));
+    sendJson(res, 429, {
+      ok: false,
+      error: "RATE_LIMITED",
+      retryAfter,
+      message: "Çok fazla hatalı deneme yapıldı. Lütfen biraz bekleyip tekrar deneyin.",
     });
     return;
   }
@@ -216,10 +392,11 @@ module.exports = async function handler(req, res) {
   try {
     const response = await fetch(appendCacheBuster(sheetUrl), {
       headers: {
-        "User-Agent": "ESOGU-Espor-PlayerPass/1.1",
+        "User-Agent": "ESOGU-Espor-PlayerPass/1.2",
         Accept: "text/csv,text/plain,*/*",
       },
       redirect: "follow",
+      signal: AbortSignal.timeout(7000),
     });
 
     if (!response.ok) {
@@ -320,56 +497,50 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  const queryNorm = lookupStr.toLocaleUpperCase("tr-TR");
-  const queryKey = normalizeKey(lookupStr);
+  const queryNorm = isPinLogin ? rawCode.toLocaleUpperCase("tr-TR") : "";
+  const queryKey = isPinLogin ? normalizeKey(rawCode) : "";
   let match = null;
   let matchedToken = "";
-  let validRowCount = 0;
 
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
     const rowCode = (r[colCode] || "").trim();
     if (!rowCode) continue;
-    validRowCount++;
 
     const rawRowToken = colToken !== -1 ? (r[colToken] || "").trim() : "";
     const rowToken = isPlaceholderValue(rawRowToken) ? "" : rawRowToken;
     const rawRowPin = colPin !== -1 ? (r[colPin] || "").trim() : "";
     const rowPin = isPlaceholderValue(rawRowPin) ? "" : rawRowPin;
 
-    const codeMatches =
-      rowCode.toLocaleUpperCase("tr-TR") === queryNorm ||
-      normalizeKey(rowCode) === queryKey;
+    // Fail-closed: Hem Token hem PIN boşsa kimlik doğrulamasız erişime kesinlikle düşme
+    if (!rowToken && !rowPin) continue;
 
     if (isPinLogin) {
-      // Mod 2: Üye Kodu + 4 Haneli PIN eşleştirmesi
+      // Mod 2: Üye Kodu + 4 Haneli PIN sabit-zamanlı eşleştirmesi
+      const codeMatches =
+        rowCode.toLocaleUpperCase("tr-TR") === queryNorm ||
+        normalizeKey(rowCode) === queryKey;
       if (codeMatches) {
-        if (rowPin && rowPin === rawPin) {
+        if (rowPin && timingSafeStringEqual(rowPin, rawPin)) {
           match = r;
-          matchedToken = rowToken || rowCode;
+          matchedToken = rowToken;
         }
         break;
       }
-    } else if (rowToken) {
-      // Mod 1: Gizli Token ile eşleştirme (UyeKodu tek başına kabul edilmez)
-      if (
-        rowToken === lookupStr ||
-        rowToken.toLocaleUpperCase("tr-TR") === queryNorm ||
-        normalizeKey(rowToken) === queryKey
-      ) {
+    } else if (rowToken && !match) {
+      // Mod 1: Gizli Token ile tam (yalnızca .trim()) sabit-zamanlı eşleştirme
+      if (timingSafeStringEqual(rowToken, rawTokenOrId)) {
         match = r;
         matchedToken = rowToken;
-        break;
       }
-    } else if (!rowPin && codeMatches) {
-      // Ne Token ne PIN tanımlıysa açık kod eşleştirmesi
-      match = r;
-      matchedToken = rowCode;
-      break;
     }
   }
 
   if (!match) {
+    const failNow = Date.now();
+    recordFailedAttempt(ipKey, failNow);
+    if (codeKey) recordFailedAttempt(codeKey, failNow);
+
     if (isPinLogin) {
       // PIN denemelerinde hafif yavaşlatma (kaba kuvvet koruması)
       await sleep(350);
@@ -385,14 +556,17 @@ module.exports = async function handler(req, res) {
       ok: false,
       error: "NOT_FOUND",
       message: "Bu koda ait bir Player Pass kaydı bulunamadı. Üye Kodu + 4 haneli PIN ile giriş yapmayı deneyin.",
-      meta: { rowsLoaded: validRowCount },
     });
     return;
   }
 
+  clearFailedAttempt(codeKey);
+
   const statuText = colStatusRole !== -1 ? (match[colStatusRole] || "").trim() : "Aktif Üye";
   const { tier, label } = resolveTier(statuText);
   const active = colActive !== -1 ? isStatusActive(match[colActive]) : false;
+  const rawNick = colNick !== -1 ? (match[colNick] || "").trim() : "";
+  const nickname = isPlaceholderValue(rawNick) ? "" : rawNick;
 
   sendJson(res, 200, {
     ok: true,
@@ -401,7 +575,7 @@ module.exports = async function handler(req, res) {
     member: {
       code: (match[colCode] || "").trim(),
       name: (match[colName] || "").trim(),
-      nickname: colNick !== -1 ? (match[colNick] || "").trim() : "",
+      nickname,
       role: label,
       tier,
       term: colTerm !== -1 && match[colTerm] ? match[colTerm].trim() : "2026–2027",

@@ -776,14 +776,14 @@ body.theme-winter .panel-box {
     inset 0 2px 0 0 rgba(224, 245, 255, 0.55),
     inset 0 22px 32px -18px rgba(125, 211, 252, 0.42);
 }
-body.theme-winter .spotlight-card::after,
-body.theme-national .spotlight-card::after,
-body.theme-sakura .spotlight-card::after,
-body.theme-spring .spotlight-card::after,
-body.theme-summer .spotlight-card::after,
-body.theme-autumn .spotlight-card::after,
-body.theme-halloween .spotlight-card::after,
-body.theme-tournament .spotlight-card::after,
+body.theme-winter .spotlight-card:not(.game-card)::after,
+body.theme-national .spotlight-card:not(.game-card)::after,
+body.theme-sakura .spotlight-card:not(.game-card)::after,
+body.theme-spring .spotlight-card:not(.game-card)::after,
+body.theme-summer .spotlight-card:not(.game-card)::after,
+body.theme-autumn .spotlight-card:not(.game-card)::after,
+body.theme-halloween .spotlight-card:not(.game-card)::after,
+body.theme-tournament .spotlight-card:not(.game-card)::after,
 body.theme-winter .panel-box::after,
 body.theme-national .panel-box::after,
 body.theme-sakura .panel-box::after,
@@ -801,7 +801,7 @@ body.theme-tournament .panel-box::after {
   pointer-events: none;
   z-index: 3;
 }
-body.theme-winter .spotlight-card::after,
+body.theme-winter .spotlight-card:not(.game-card)::after,
 body.theme-winter .panel-box::after {
   background: linear-gradient(90deg, transparent 4%, rgba(165, 224, 255, 0.65) 22%, rgba(240, 249, 255, 0.95) 50%, rgba(165, 224, 255, 0.65) 78%, transparent 96%);
   box-shadow: 0 0 12px rgba(165, 224, 255, 0.6);
@@ -825,7 +825,7 @@ body.theme-national .panel-box {
     inset 0 2px 0 0 rgba(255, 255, 255, 0.35),
     inset 0 22px 34px -18px rgba(227, 10, 23, 0.45);
 }
-body.theme-national .spotlight-card::after,
+body.theme-national .spotlight-card:not(.game-card)::after,
 body.theme-national .panel-box::after {
   background: linear-gradient(90deg, transparent 4%, rgba(227, 10, 23, 0.9) 24%, rgba(255, 255, 255, 0.96) 50%, rgba(227, 10, 23, 0.9) 76%, transparent 96%);
   box-shadow: 0 0 14px rgba(227, 10, 23, 0.55);
@@ -838,7 +838,7 @@ body.theme-sakura .panel-box {
     inset 0 2px 0 0 rgba(255, 228, 242, 0.5),
     inset 0 22px 34px -18px rgba(244, 114, 182, 0.38);
 }
-body.theme-sakura .spotlight-card::after,
+body.theme-sakura .spotlight-card:not(.game-card)::after,
 body.theme-sakura .panel-box::after {
   background: linear-gradient(90deg, transparent 4%, rgba(244, 114, 182, 0.75) 24%, rgba(255, 241, 248, 0.96) 50%, rgba(244, 114, 182, 0.75) 76%, transparent 96%);
   box-shadow: 0 0 12px rgba(249, 168, 212, 0.55);
@@ -851,7 +851,7 @@ body.theme-spring .panel-box {
     inset 0 2px 0 0 rgba(254, 249, 195, 0.45),
     inset 0 24px 36px -18px rgba(34, 197, 94, 0.34);
 }
-body.theme-spring .spotlight-card::after,
+body.theme-spring .spotlight-card:not(.game-card)::after,
 body.theme-spring .panel-box::after {
   background: linear-gradient(90deg, transparent 4%, rgba(74, 222, 128, 0.85) 24%, rgba(254, 240, 138, 0.96) 50%, rgba(74, 222, 128, 0.85) 76%, transparent 96%);
   box-shadow: 0 0 14px rgba(74, 222, 128, 0.5);
@@ -864,7 +864,7 @@ body.theme-summer .panel-box {
     inset 0 2px 0 0 rgba(254, 240, 138, 0.5),
     inset 0 24px 36px -18px rgba(56, 189, 248, 0.32);
 }
-body.theme-summer .spotlight-card::after,
+body.theme-summer .spotlight-card:not(.game-card)::after,
 body.theme-summer .panel-box::after {
   background: linear-gradient(90deg, transparent 4%, rgba(56, 189, 248, 0.85) 22%, rgba(250, 204, 21, 0.98) 50%, rgba(56, 189, 248, 0.85) 78%, transparent 96%);
   box-shadow: 0 0 14px rgba(250, 204, 21, 0.52);
@@ -877,7 +877,7 @@ body.theme-autumn .panel-box {
     inset 0 2px 0 0 rgba(254, 243, 199, 0.45),
     inset 0 22px 34px -18px rgba(234, 88, 12, 0.42);
 }
-body.theme-autumn .spotlight-card::after,
+body.theme-autumn .spotlight-card:not(.game-card)::after,
 body.theme-autumn .panel-box::after {
   background: linear-gradient(90deg, transparent 4%, rgba(224, 109, 44, 0.85) 24%, rgba(251, 191, 36, 0.96) 50%, rgba(224, 109, 44, 0.85) 76%, transparent 96%);
   box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
@@ -890,7 +890,7 @@ body.theme-halloween .panel-box {
     inset 0 2px 0 0 rgba(244, 162, 97, 0.45),
     inset 0 24px 34px -18px rgba(139, 92, 246, 0.44);
 }
-body.theme-halloween .spotlight-card::after,
+body.theme-halloween .spotlight-card:not(.game-card)::after,
 body.theme-halloween .panel-box::after {
   background: linear-gradient(90deg, transparent 4%, rgba(244, 162, 97, 0.85) 26%, rgba(167, 139, 250, 0.95) 50%, rgba(244, 162, 97, 0.85) 74%, transparent 96%);
   box-shadow: 0 0 14px rgba(167, 139, 250, 0.55);
@@ -904,7 +904,7 @@ body.theme-tournament .panel-box {
     inset 3px 0 0 0 rgba(251, 191, 36, 0.72),
     inset 0 18px 28px -20px rgba(251, 191, 36, 0.28);
 }
-body.theme-tournament .spotlight-card::after,
+body.theme-tournament .spotlight-card:not(.game-card)::after,
 body.theme-tournament .panel-box::after {
   height: 100%;
   background:
@@ -1542,12 +1542,6 @@ body.pass-page.theme-tournament .btn-ghost {
   .hero-emblem-halloween { top: -22px; right: 4px; }
   .countdown-card { margin-inline: auto; }
 }
-@media (max-width: 480px) {
-  .countdown-card { width: 100%; padding: 12px; }
-  .countdown-units { justify-content: center; gap: 5px; }
-  .cd-box { min-width: 52px; padding: 7px 6px; }
-  .cd-val { font-size: 1.2rem; }
-}
 @media (prefers-reduced-motion: reduce) {
   .season-bulb,
   .season-flag,
@@ -1603,7 +1597,7 @@ html.light-mode body.theme-winter .panel-box {
     inset 0 18px 26px -14px rgba(14, 116, 144, 0.24),
     0 12px 28px rgba(12, 74, 110, 0.15);
 }
-html.light-mode body.theme-winter .spotlight-card::after,
+html.light-mode body.theme-winter .spotlight-card:not(.game-card)::after,
 html.light-mode body.theme-winter .panel-box::after {
   height: 4px;
   background: linear-gradient(90deg, rgba(224, 242, 254, 0.7) 0%, #ffffff 22%, #ffffff 78%, rgba(224, 242, 254, 0.7) 100%);
@@ -1902,7 +1896,7 @@ html.light-mode body.theme-summer .panel-box {
     inset 0 2px 0 0 rgba(255, 255, 255, 0.9),
     0 12px 28px rgba(12, 74, 110, 0.11);
 }
-html.light-mode body.theme-summer .spotlight-card::after,
+html.light-mode body.theme-summer .spotlight-card:not(.game-card)::after,
 html.light-mode body.theme-summer .panel-box::after {
   background: linear-gradient(90deg, transparent 4%, rgba(2, 132, 199, 0.78) 22%, rgba(234, 179, 8, 0.96) 50%, rgba(2, 132, 199, 0.78) 78%, transparent 96%);
   box-shadow: none;
@@ -2123,7 +2117,7 @@ html.light-mode body.theme-halloween .panel-box {
     inset 0 18px 26px -18px rgba(88, 28, 135, 0.18),
     0 12px 28px rgba(88, 28, 18, 0.12);
 }
-html.light-mode body.theme-halloween .spotlight-card::after,
+html.light-mode body.theme-halloween .spotlight-card:not(.game-card)::after,
 html.light-mode body.theme-halloween .panel-box::after {
   background: linear-gradient(90deg, transparent 4%, rgba(154, 52, 18, 0.78) 24%, rgba(88, 28, 135, 0.88) 50%, rgba(217, 83, 8, 0.82) 76%, transparent 96%);
   box-shadow: none;
@@ -2288,7 +2282,7 @@ html.light-mode body.theme-tournament .panel-box {
     inset 3px 0 0 0 #181715,
     0 12px 28px rgba(18, 17, 15, 0.1);
 }
-html.light-mode body.theme-tournament .spotlight-card::after,
+html.light-mode body.theme-tournament .spotlight-card:not(.game-card)::after,
 html.light-mode body.theme-tournament .panel-box::after {
   background:
     linear-gradient(#c99210, #c99210) top right / 18px 2px no-repeat,
@@ -3226,13 +3220,21 @@ body.theme-nov10 .season-widget.sw-monumental {
   transform: translateY(-1px);
   background: var(--orange);
   border-color: var(--orange);
-  color: #ffffff;
+  color: #090c19;
 }
 @media (hover: hover) and (pointer: fine) {
   .sw-btn:hover {
     transform: translateY(-1px);
     background: var(--orange);
     border-color: var(--orange);
+    color: #090c19;
+  }
+}
+body.theme-national .sw-btn.is-active {
+  color: #ffffff;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.theme-national .sw-btn:hover {
     color: #ffffff;
   }
 }
@@ -3328,14 +3330,14 @@ html.light-mode body.theme-finals .hero-stage-tool {
 .dock-btn.is-active {
   background: var(--orange);
   border-color: var(--orange);
-  color: #ffffff;
+  color: #090c19;
   transform: translateY(-1px);
 }
 @media (hover: hover) and (pointer: fine) {
   .dock-btn:hover {
     background: var(--orange);
     border-color: var(--orange);
-    color: #ffffff;
+    color: #090c19;
     transform: translateY(-1px);
   }
 }
