@@ -835,9 +835,11 @@
         ])
       ]);
 
+      const heading = el('h3', { class: 'faq-heading' }, [btn]);
+
       const card = el('article', { class: 'faq-item spotlight-card' }, [
         el('span', { class: 'faq-accent', 'aria-hidden': 'true' }),
-        btn,
+        heading,
         panel
       ]);
 
@@ -1157,41 +1159,42 @@
   }, { passive: true });
   updateOnScroll();
 
-  // 7. Zengin Google Sonuçları: Dinamik FAQPage & Event JSON-LD (data.js ile otomatik senkron)
+  // 7. Yapısal Veri: Yalnızca kulüp organizasyonu işaretli yaklaşan etkinlikler için Event JSON-LD
   function injectJsonLd(data) {
     try {
       const s = document.createElement('script');
       s.type = 'application/ld+json';
-      s.textContent = JSON.stringify(data);
+      s.textContent = JSON.stringify(data).replace(/</g, '\\u003c');
       document.head.appendChild(s);
     } catch (_) {}
   }
 
-  if (typeof FAQS !== 'undefined' && Array.isArray(FAQS) && FAQS.length) {
-    injectJsonLd({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: FAQS.filter(f => f && f.q && f.a).map(f => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a }
-      }))
-    });
+  function formatEventIso(raw) {
+    const str = String(raw || '').trim();
+    if (!str) return null;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(str)) return `${str}:00+03:00`;
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(str)) return `${str}+03:00`;
+    return Number.isNaN(new Date(str).getTime()) ? null : str;
   }
 
   if (typeof EVENTS !== 'undefined' && Array.isArray(EVENTS) && EVENTS.length) {
     const nowMs = Date.now() - 86400000;
     const validEvents = EVENTS.filter(ev => {
-      if (!ev || !ev.date || !ev.title) return false;
-      const t = new Date(ev.date).getTime();
+      if (!ev || ev.clubOrganized !== true || !ev.date || !ev.title) return false;
+      const startIso = formatEventIso(ev.date);
+      if (!startIso) return false;
+      const t = new Date(startIso).getTime();
       return !Number.isNaN(t) && t >= nowMs;
     });
     if (validEvents.length) {
       const eventNodes = validEvents.map(ev => {
-        const startIso = ev.date.includes('T')
-          ? (ev.date.length === 16 ? `${ev.date}:00+03:00` : ev.date)
-          : `${ev.date}T12:00:00+03:00`;
+        const startIso = formatEventIso(ev.date);
+        const endIso = ev.endDate ? formatEventIso(ev.endDate) : null;
         const isOnline = /online|çevrimiçi|sesli/i.test(ev.place || '');
+        const imageUrl = ev.image
+          ? (/^https?:\/\//i.test(ev.image) ? ev.image : `https://esoguespor.org/${String(ev.image).replace(/^\/+/, '')}`)
+          : 'https://esoguespor.org/img/og-image.jpg?v=2';
         const node = {
           '@type': 'Event',
           name: ev.title,
@@ -1207,22 +1210,25 @@
               name: ev.place || 'Eskişehir',
               address: { '@type': 'PostalAddress', addressLocality: 'Eskişehir', addressCountry: 'TR' }
             },
-          image: 'https://esoguespor.org/img/og-image.jpg',
+          image: imageUrl,
           description: [ev.game, ev.prize].filter(Boolean).join(' — ') || 'ESOGÜ E-Spor Kulübü turnuva ve topluluk etkinliği.',
           organizer: {
-            '@type': 'Organization',
-            name: 'ESOGÜ E-Spor Kulübü',
-            url: 'https://esoguespor.org/'
+            '@id': 'https://esoguespor.org/#organization'
           }
         };
+        if (endIso) {
+          node.endDate = endIso;
+        }
         if (ev.link) {
           node.url = ev.link;
+        }
+        if (ev.isFree === true) {
           node.offers = {
             '@type': 'Offer',
             price: '0',
             priceCurrency: 'TRY',
             availability: 'https://schema.org/InStock',
-            url: ev.link
+            url: ev.link || 'https://esoguespor.org/#etkinlikler'
           };
         }
         return node;

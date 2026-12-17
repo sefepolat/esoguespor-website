@@ -6,13 +6,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Player Pass | ESOGÜ E-Spor Kulübü</title>
   <meta name="description" content="ESOGÜ E-Spor Kulübü QR doğrulamalı dijital üye kartı.">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090c19">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#dce4f0">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ESOGÜ Pass">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="ESOGÜ E-Spor Kulübü">
+  <meta property="og:title" content="ESOGÜ Player Pass | Dijital Üye Kartı">
+  <meta property="og:description" content="ESOGÜ E-Spor Kulübü QR doğrulamalı resmi dijital üye kartı ve etkinlik doğrulama ekranı.">
+  <meta property="og:url" content="https://esoguespor.org/pass">
+  <meta property="og:image" content="https://esoguespor.org/img/og-image.jpg?v=2">
+  <meta property="og:image:secure_url" content="https://esoguespor.org/img/og-image.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ESOGÜ E-Spor Kulübü">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ESOGÜ Player Pass | Dijital Üye Kartı">
+  <meta name="twitter:description" content="ESOGÜ E-Spor Kulübü QR doğrulamalı resmi dijital üye kartı ve etkinlik doğrulama ekranı.">
+  <meta name="twitter:image" content="https://esoguespor.org/img/og-image.jpg?v=2">
+  <meta name="twitter:image:alt" content="ESOGÜ E-Spor Kulübü">
 
   <link rel="manifest" href="/pass-manifest.json">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -38,7 +56,7 @@
 
   <header class="pass-topbar">
     <a class="back-link" href="/">
-      <img src="/img/logo-400.webp" alt="" width="34" height="34">
+      <img src="/img/logo-96.webp" alt="" width="34" height="34">
       <span>ESOGÜ E-SPOR</span>
     </a>
     <div class="topbar-right">
@@ -130,7 +148,7 @@
     <!-- 3. Hata / Bulunamadı Ekranı (Yalnızca doğrudan token/QR hatalarında) -->
     <section id="viewError" class="panel-box" role="alert" hidden>
       <div class="error-badge">Doğrulanamadı</div>
-      <h1 id="errorTitle" class="panel-title">Kart Bulunamadı</h1>
+      <h2 id="errorTitle" class="panel-title">Kart Bulunamadı</h2>
       <p id="errorDesc" class="panel-desc">Bu koda ait bir Player Pass kaydı bulunamadı.</p>
       <div class="error-actions">
         <button id="errorRefreshBtn" type="button" class="btn-primary" hidden>Tekrar Dene</button>
@@ -165,7 +183,7 @@
         <div class="card-body">
           <div class="card-header">
             <div class="club-brand">
-              <img src="/img/logo-400.webp" alt="" width="44" height="44">
+              <img src="/img/logo-96.webp" alt="" width="44" height="44">
               <div>
                 <div class="club-brand__name">ESOGÜ E-SPOR</div>
                 <div id="tierTagline" class="club-brand__sub">OFFICIAL MEMBER PASS</div>
@@ -180,7 +198,7 @@
 
           <div class="member-identity">
             <div class="identity-kicker">AD SOYAD</div>
-            <h1 id="memberName" class="member-name">—</h1>
+            <h2 id="memberName" class="member-name">—</h2>
             <div class="member-nick-row">
               <span id="memberNickWrap" class="member-nick">
                 <span>IGN:</span>

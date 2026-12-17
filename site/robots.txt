@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /kayit
+Disallow: /whatsapp
+Disallow: /sesli-kanal
+Disallow: /instagram
+Disallow: /x
+Disallow: /linkedin
+Disallow: /turnuva
 
 Sitemap: https://esoguespor.org/sitemap.xml
