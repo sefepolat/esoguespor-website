@@ -95,6 +95,7 @@
     verifyBannerText: document.getElementById("verifyBannerText"),
     bannerClock: document.getElementById("bannerClock"),
     passCard: document.getElementById("passCard"),
+    cardHolo: document.getElementById("cardHolo"),
     passiveWatermark: document.getElementById("passiveWatermark"),
     tierTagline: document.getElementById("tierTagline"),
     tierIcon: document.getElementById("tierIcon"),
@@ -151,11 +152,17 @@
   }
 
   function showOnly(targetEl) {
+    const wasHidden = targetEl.hidden;
     els.viewLookup.hidden = true;
     els.viewLoading.hidden = true;
     els.viewError.hidden = true;
     els.viewCard.hidden = true;
     targetEl.hidden = false;
+    if (wasHidden) {
+      targetEl.classList.remove("pass-view-enter");
+      void targetEl.offsetWidth;
+      targetEl.classList.add("pass-view-enter");
+    }
   }
 
   function extractTokenFromUrl() {
@@ -392,31 +399,57 @@
     );
   }
 
-  // 3D Tilt + Hologram Parlama Efekti (prefers-reduced-motion saygılı)
+  // 3D Tilt + Hologram Parlama Efekti (prefers-reduced-motion saygılı, mouse + rAF izoleli)
   function initCardEffects() {
     const card = els.passCard;
+    const holo = els.cardHolo;
     if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    function updateTilt(clientX, clientY) {
+    let tiltRaf = 0;
+    let lastClientX = 0;
+    let lastClientY = 0;
+    let orientRaf = 0;
+    let lastGamma = null;
+    let lastBeta = null;
+
+    function setHoloPos(px, py) {
+      const target = holo || card;
+      target.style.setProperty("--mx", px);
+      target.style.setProperty("--my", py);
+    }
+
+    function applyTilt() {
+      tiltRaf = 0;
       const rect = card.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-      const y = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+      const x = Math.max(0, Math.min(1, (lastClientX - rect.left) / rect.width));
+      const y = Math.max(0, Math.min(1, (lastClientY - rect.top) / rect.height));
       const rotY = (x - 0.5) * 14;
       const rotX = (0.5 - y) * 14;
       card.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-      card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
-      card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      setHoloPos((x * 100).toFixed(1) + "%", (y * 100).toFixed(1) + "%");
     }
 
     function resetTilt() {
-      card.style.transform = "rotateX(0deg) rotateY(0deg)";
-      card.style.setProperty("--mx", "50%");
-      card.style.setProperty("--my", "20%");
+      if (tiltRaf) {
+        cancelAnimationFrame(tiltRaf);
+        tiltRaf = 0;
+      }
+      card.classList.remove("is-tilting");
+      card.style.transform = "";
+      setHoloPos("50%", "20%");
     }
 
+    card.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return;
+      card.classList.add("is-tilting");
+    });
     card.addEventListener("pointermove", (e) => {
-      updateTilt(e.clientX, e.clientY);
+      if (e.pointerType !== "mouse") return;
+      if (!card.classList.contains("is-tilting")) card.classList.add("is-tilting");
+      lastClientX = e.clientX;
+      lastClientY = e.clientY;
+      if (!tiltRaf) tiltRaf = requestAnimationFrame(applyTilt);
     });
     card.addEventListener("pointerleave", resetTilt);
     card.addEventListener("pointercancel", resetTilt);
@@ -425,10 +458,16 @@
       "deviceorientation",
       (e) => {
         if (els.viewCard.hidden || e.gamma == null || e.beta == null) return;
-        const nx = Math.max(0, Math.min(1, (e.gamma + 35) / 70));
-        const ny = Math.max(0, Math.min(1, (e.beta - 20) / 70));
-        card.style.setProperty("--mx", (nx * 100).toFixed(1) + "%");
-        card.style.setProperty("--my", (ny * 100).toFixed(1) + "%");
+        lastGamma = e.gamma;
+        lastBeta = e.beta;
+        if (orientRaf) return;
+        orientRaf = requestAnimationFrame(() => {
+          orientRaf = 0;
+          if (lastGamma == null || lastBeta == null) return;
+          const nx = Math.max(0, Math.min(1, (lastGamma + 35) / 70));
+          const ny = Math.max(0, Math.min(1, (lastBeta - 20) / 70));
+          setHoloPos((nx * 100).toFixed(1) + "%", (ny * 100).toFixed(1) + "%");
+        });
       },
       { passive: true }
     );
@@ -480,15 +519,26 @@
     }
   });
 
+  let copyResetTimer = null;
+  const copyIconEl = els.copyLinkBtn ? els.copyLinkBtn.querySelector("svg") : null;
+  const defaultCopySvg = copyIconEl ? copyIconEl.innerHTML : "";
+
   els.copyLinkBtn.addEventListener("click", async () => {
     const url = activePassToken
       ? buildMemberLink(activePassToken)
       : window.location.href;
     try {
       await navigator.clipboard.writeText(url);
+      clearTimeout(copyResetTimer);
       els.copyLinkLabel.textContent = "Link Kopyalandı";
-      setTimeout(() => {
+      els.copyLinkBtn.classList.add("is-copied");
+      if (copyIconEl) {
+        copyIconEl.innerHTML = '<polyline points="20 6 9 17 4 12"/>';
+      }
+      copyResetTimer = setTimeout(() => {
         els.copyLinkLabel.textContent = "Kart Linkini Kopyala";
+        els.copyLinkBtn.classList.remove("is-copied");
+        if (copyIconEl) copyIconEl.innerHTML = defaultCopySvg;
       }, 2000);
     } catch {
       window.prompt("Özel kart bağlantınız:", url);

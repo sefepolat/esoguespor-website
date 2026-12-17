@@ -86,11 +86,21 @@
   --font-head: "Syne", system-ui, sans-serif;
   --font-clash: "Clash Display", system-ui, sans-serif;
   --font-mono: "Space Mono", monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
+
+a,
+button,
+summary,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
 
 /* Mobilde taşan dekoratif elemanlara karşı yatay kaydırma koruması (sticky uyumlu) */
 html, body {

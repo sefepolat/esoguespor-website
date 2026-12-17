@@ -109,8 +109,10 @@
     let isUserPaused = reducedMotion;
 
     const dots = announcements.map((_, i) => {
-      const b = el('button', { type: 'button', 'aria-label': `Duyuru ${i + 1}` });
-      b.addEventListener('click', () => { go(i, true); restart(); });
+      const b = el('button', { type: 'button', 'aria-label': `Duyuru ${i + 1}` }, [
+        el('span', { class: 'dot-track', 'aria-hidden': 'true' })
+      ]);
+      b.addEventListener('click', () => { go(i, true, 'click'); restart(); });
       dotsEl.appendChild(b);
       return b;
     });
@@ -151,9 +153,10 @@
       }
     };
 
-    const go = (i, manual = false) => {
+    const go = (i, manual = false, source = 'auto') => {
       index = (i + count) % count;
-      track.style.transform = `translateX(-${index * 100}%)`;
+      track.classList.toggle('is-keyboard', source === 'keyboard');
+      track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
       dots.forEach((d, n) => {
         const isCurrent = n === index;
         d.classList.toggle('active', isCurrent);
@@ -171,7 +174,7 @@
       clearInterval(timer);
       if (count > 1 && !isPausedNow() && !reducedMotion) {
         triggerDotFill();
-        timer = setInterval(() => go(index + 1, false), 6000);
+        timer = setInterval(() => go(index + 1, false, 'auto'), 6000);
       }
     };
     if (count < 2 && controlsEl) controlsEl.hidden = true;
@@ -192,12 +195,12 @@
       });
     }
 
-    slider.querySelector('.prev').addEventListener('click', () => { go(index - 1, true); restart(); });
-    slider.querySelector('.next').addEventListener('click', () => { go(index + 1, true); restart(); });
+    slider.querySelector('.prev').addEventListener('click', () => { go(index - 1, true, 'click'); restart(); });
+    slider.querySelector('.next').addEventListener('click', () => { go(index + 1, true, 'click'); restart(); });
     slider.setAttribute('tabindex', '0');
     slider.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1, true); restart(); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1, true); restart(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1, true, 'keyboard'); restart(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1, true, 'keyboard'); restart(); }
     });
     slider.addEventListener('mouseenter', pauseSlider);
     slider.addEventListener('mouseleave', resumeSlider);
@@ -207,21 +210,87 @@
     });
     document.addEventListener('visibilitychange', () => document.hidden ? pauseSlider() : resumeSlider());
 
+    // 1:1 Dokunmatik Sürükleme (Eksen Kilidi, Uç Sürtünmesi, Hız Bazlı Geçiş)
+    const viewportEl = slider.querySelector('.slider-viewport') || slider;
     let startX = null;
-    slider.addEventListener('touchstart', e => { startX = e.touches[0].clientX; pauseSlider(); }, { passive: true });
-    slider.addEventListener('touchend', e => {
-      if (startX !== null) {
-        const dx = e.changedTouches[0].clientX - startX;
-        if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1), true);
-        startX = null;
+    let startY = null;
+    let startTime = 0;
+    let lastDx = 0;
+    let dragAxis = null;
+    let suppressClickUntil = 0;
+
+    viewportEl.addEventListener('click', e => {
+      if (performance.now() < suppressClickUntil) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+
+    viewportEl.addEventListener('touchstart', e => {
+      if (count < 2 || e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      startTime = performance.now();
+      lastDx = 0;
+      dragAxis = null;
+      pauseSlider();
+    }, { passive: true });
+
+    viewportEl.addEventListener('touchmove', e => {
+      if (startX === null || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - startX;
+      const dy = e.touches[0].clientY - startY;
+
+      if (dragAxis === null) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        if (Math.abs(dx) > Math.abs(dy)) {
+          dragAxis = 'x';
+          track.classList.remove('is-keyboard');
+          track.classList.add('is-dragging');
+        } else {
+          dragAxis = 'y';
+          return;
+        }
+      }
+      if (dragAxis !== 'x') return;
+
+      e.preventDefault();
+      lastDx = dx;
+      const atEdge = (index === 0 && dx > 0) || (index === count - 1 && dx < 0);
+      const effectiveDx = atEdge ? dx * 0.28 : dx;
+      track.style.transform = `translate3d(calc(-${index * 100}% + ${effectiveDx.toFixed(1)}px), 0, 0)`;
+    }, { passive: false });
+
+    const finishDrag = (cancelled) => {
+      if (startX === null) return;
+      const wasHorizontal = dragAxis === 'x';
+      const dx = lastDx;
+      const elapsed = Math.max(1, performance.now() - startTime);
+      const velocity = Math.abs(dx) / elapsed;
+
+      track.classList.remove('is-dragging');
+      startX = null;
+      startY = null;
+      dragAxis = null;
+      lastDx = 0;
+
+      if (wasHorizontal) {
+        if (Math.abs(dx) > 10) suppressClickUntil = performance.now() + 140;
+        const shouldAdvance = !cancelled && (Math.abs(dx) > 48 || velocity > 0.3);
+        if (shouldAdvance && dx < 0 && index < count - 1) {
+          go(index + 1, true, 'touch');
+        } else if (shouldAdvance && dx > 0 && index > 0) {
+          go(index - 1, true, 'touch');
+        } else {
+          track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
+        }
       }
       resumeSlider();
-    });
-    slider.addEventListener('touchcancel', () => {
-      startX = null;
-      resumeSlider();
-    });
-    go(0, false); restart();
+    };
+
+    viewportEl.addEventListener('touchend', () => finishDrag(false));
+    viewportEl.addEventListener('touchcancel', () => finishDrag(true));
+    go(0, false, 'auto'); restart();
   }
 
   // ==========================================================================
@@ -368,9 +437,17 @@
       return selectedGameCode ? `${gamePart}Turnuva & Etkinlikleri` : 'Tüm Yaklaşan Turnuvalar';
     }
 
-    function refreshView() {
+    function syncCalendarSelection() {
+      daysContainer.querySelectorAll('button.cal-day[data-date]').forEach(btn => {
+        const active = btn.getAttribute('data-date') === selectedDateKey;
+        btn.classList.toggle('is-selected', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    function refreshView(animateCards = false) {
       renderCalendar();
-      renderEventCards(getFilteredEvents(), getFilterTitle());
+      renderEventCards(getFilteredEvents(), getFilterTitle(), animateCards);
     }
 
     // Takvim Izgarasını Çiz
@@ -436,9 +513,8 @@
 
           dayEl.addEventListener('click', () => {
             selectedDateKey = selectedDateKey === dateKey ? null : dateKey;
-            refreshView();
-            const restoredBtn = daysContainer.querySelector(`.cal-day[data-date="${dateKey}"]`);
-            if (restoredBtn) restoredBtn.focus();
+            syncCalendarSelection();
+            renderEventCards(getFilteredEvents(), getFilterTitle(), true);
           });
         }
 
@@ -506,7 +582,8 @@
     }
 
     // Turnuva Kartlarını Listele
-    function renderEventCards(items, label) {
+    function renderEventCards(items, label, animate = false) {
+      eventsList.classList.toggle('is-filtering', Boolean(animate));
       eventsList.innerHTML = '';
       filterLabel.textContent = `${label} (${items.length})`;
       resetFilterBtn.hidden = !(selectedDateKey || selectedGameCode);
@@ -590,22 +667,29 @@
           selectedGameCode = selectedGameCode === code ? null : code;
           selectedDateKey = null;
           syncLegendButtons();
-          refreshView();
+          refreshView(true);
         });
       });
 
       resetFilterBtn.addEventListener('click', () => {
+        const hadGameFilter = Boolean(selectedGameCode);
         selectedDateKey = null;
         selectedGameCode = null;
         syncLegendButtons();
-        refreshView();
+        if (hadGameFilter) {
+          refreshView(true);
+        } else {
+          syncCalendarSelection();
+          renderEventCards(getFilteredEvents(), getFilterTitle(), true);
+        }
         if (legendBtns[0]) legendBtns[0].focus();
       });
     } else {
       resetFilterBtn.addEventListener('click', () => {
         selectedDateKey = null;
         selectedGameCode = null;
-        refreshView();
+        syncCalendarSelection();
+        renderEventCards(getFilteredEvents(), getFilterTitle(), true);
         if (prevBtn) prevBtn.focus();
       });
     }
@@ -726,16 +810,19 @@
       card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
     }, { passive: true });
 
-    // 2. 3D Interactive Tilt (Hero Logo & Oyun Kartları — reduced-motion saygılı)
+    // 2. 3D Interactive Tilt (Hero Logo & Oyun Kartları — takip/bırakış transition ayrıştırılmış)
     if (!reducedMotion) {
       const tiltElements = document.querySelectorAll('.tilt-element');
       tiltElements.forEach(el => {
         const isHeroLogo = el.classList.contains('hero-logo-wrap') || el.classList.contains('hero-logo');
-        const maxRot = isHeroLogo ? 18 : 8;
-        const maxScale = isHeroLogo ? 1.05 : 1.02;
+        const maxRot = isHeroLogo ? 18 : 5;
+        const maxScale = isHeroLogo ? 1.05 : 1.015;
         let tiltRaf = 0;
         let lastEvent = null;
 
+        el.addEventListener('mouseenter', () => {
+          el.classList.add('is-tilting');
+        });
         el.addEventListener('mousemove', e => {
           lastEvent = e;
           if (tiltRaf) return;
@@ -747,7 +834,9 @@
             const y = lastEvent.clientY - r.top - r.height / 2;
             const rotX = -(y / (r.height / 2)) * maxRot;
             const rotY = (x / (r.width / 2)) * maxRot;
-            el.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(${maxScale}, ${maxScale}, ${maxScale})`;
+            el.style.transform = isHeroLogo
+              ? `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(${maxScale}, ${maxScale}, ${maxScale})`
+              : `perspective(900px) translateY(-4px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(${maxScale}, ${maxScale}, ${maxScale})`;
           });
         });
         el.addEventListener('mouseleave', () => {
@@ -756,23 +845,42 @@
             cancelAnimationFrame(tiltRaf);
             tiltRaf = 0;
           }
-          el.style.transform = isHeroLogo
-            ? 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)'
-            : '';
+          el.classList.remove('is-tilting');
+          el.style.transform = '';
         });
       });
 
-      // 3. Magnetic Button (Hero Ana Buton Mıknatıs Çekimi)
+      // 3. Magnetic Button (Hero Ana Buton — rAF + maks ±6px sınır)
       const magneticBtns = document.querySelectorAll('.magnetic-btn');
       magneticBtns.forEach(btn => {
+        let magRaf = 0;
+        let lastEvent = null;
+
+        btn.addEventListener('mouseenter', () => {
+          btn.classList.add('is-magnet');
+        });
         btn.addEventListener('mousemove', e => {
-          const r = btn.getBoundingClientRect();
-          const x = e.clientX - r.left - r.width / 2;
-          const y = e.clientY - r.top - r.height / 2;
-          btn.style.transform = `translate(${x * 0.28}px, ${y * 0.28}px)`;
+          lastEvent = e;
+          if (magRaf) return;
+          magRaf = requestAnimationFrame(() => {
+            magRaf = 0;
+            if (!lastEvent) return;
+            const r = btn.getBoundingClientRect();
+            const x = lastEvent.clientX - r.left - r.width / 2;
+            const y = lastEvent.clientY - r.top - r.height / 2;
+            const tx = Math.max(-6, Math.min(6, x * 0.14));
+            const ty = Math.max(-6, Math.min(6, y * 0.14));
+            btn.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
+          });
         });
         btn.addEventListener('mouseleave', () => {
-          btn.style.transform = 'translate(0px, 0px)';
+          lastEvent = null;
+          if (magRaf) {
+            cancelAnimationFrame(magRaf);
+            magRaf = 0;
+          }
+          btn.classList.remove('is-magnet');
+          btn.style.transform = '';
         });
       });
     }
@@ -781,17 +889,19 @@
   // 5. E-posta Tek Tık Kopyalama + Bildirim (Toast)
   const toastEl = document.getElementById('toast');
   let toastTimer;
+  let toastHideTimer;
   function showToast(msg) {
     if (!toastEl) return;
+    clearTimeout(toastTimer);
+    clearTimeout(toastHideTimer);
     toastEl.innerHTML = '';
     toastEl.appendChild(icon('check'));
     toastEl.appendChild(document.createTextNode(msg));
     toastEl.hidden = false;
     requestAnimationFrame(() => toastEl.classList.add('show'));
-    clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toastEl.classList.remove('show');
-      setTimeout(() => { toastEl.hidden = true; }, 260);
+      toastHideTimer = setTimeout(() => { toastEl.hidden = true; }, 190);
     }, 2800);
   }
   window.showEsoguToast = showToast;
@@ -868,8 +978,14 @@
       navPill.classList.remove('is-visible');
       return;
     }
+    const wasVisible = navPill.classList.contains('is-visible');
+    if (!wasVisible) navPill.style.transition = 'none';
     navPill.style.width = `${targetLink.offsetWidth}px`;
     navPill.style.transform = `translate3d(${targetLink.offsetLeft}px, -50%, 0)`;
+    if (!wasVisible) {
+      void navPill.offsetWidth;
+      navPill.style.transition = '';
+    }
     navPill.classList.add('is-visible');
   }
   window.addEventListener('resize', () => positionNavPill(hoveredNavLink || currentActiveSpyLink));
@@ -887,6 +1003,19 @@
     });
   }
 
+  function getParallaxTileY() {
+    const cl = document.body.classList;
+    if (cl.contains('theme-winter')) return 76;
+    if (cl.contains('theme-sakura')) return 36;
+    if (cl.contains('theme-spring')) return 56;
+    if (cl.contains('theme-halloween')) return 84;
+    if (cl.contains('theme-autumn')) return 72;
+    if (cl.contains('theme-finals')) return 32;
+    if (cl.contains('theme-tournament')) return 99;
+    if (cl.contains('theme-summer') || cl.contains('theme-national')) return 0;
+    return 52;
+  }
+
   function updateOnScroll() {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -899,15 +1028,19 @@
     if (docHeight > 0) {
       const ratio = Math.min(1, Math.max(0, scrollTop / docHeight));
       if (progressBar) {
-        progressBar.style.width = `${ratio * 100}%`;
+        progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
       }
       if (bttRingProgress) {
         bttRingProgress.style.strokeDashoffset = `${(BTT_RING_CIRC * (1 - ratio)).toFixed(2)}`;
       }
     }
-    // Sonsuz tekrarlı gerçek parallax katman kayması (Asla altı boş kalmaz)
+    // Sonsuz tekrarlı GPU hızlandırmalı parallax katman kayması (translate3d)
     if (parallaxGrid && !reducedMotion) {
-      parallaxGrid.style.backgroundPositionY = `${-(scrollTop * 0.28)}px`;
+      const tileY = getParallaxTileY();
+      if (tileY > 0) {
+        const offsetY = -((scrollTop * 0.28) % tileY);
+        parallaxGrid.style.transform = `translate3d(0, ${offsetY.toFixed(2)}px, 0)`;
+      }
     }
     // Yukarı çık butonu görünürlüğü
     if (backToTopBtn) {

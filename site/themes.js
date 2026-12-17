@@ -72,6 +72,7 @@
 
   // Toast bildirimi: ana sayfada script.js'teki showEsoguToast'u, Player Pass'te yerleşik #toast'u kullanır
   let localToastTimer;
+  let localToastHideTimer;
   function showThemeToast(msg) {
     if (typeof window.showEsoguToast === 'function') {
       window.showEsoguToast(msg);
@@ -79,6 +80,8 @@
     }
     const toastEl = document.getElementById('toast');
     if (!toastEl) return;
+    clearTimeout(localToastTimer);
+    clearTimeout(localToastHideTimer);
     toastEl.innerHTML = '';
     const checkSvg = document.createElementNS(SVG_NS, 'svg');
     checkSvg.setAttribute('class', 'icon');
@@ -89,10 +92,9 @@
     toastEl.appendChild(document.createTextNode(msg));
     toastEl.hidden = false;
     requestAnimationFrame(() => toastEl.classList.add('show'));
-    clearTimeout(localToastTimer);
     localToastTimer = setTimeout(() => {
       toastEl.classList.remove('show');
-      setTimeout(() => { toastEl.hidden = true; }, 260);
+      localToastHideTimer = setTimeout(() => { toastEl.hidden = true; }, 190);
     }, 2800);
   }
 

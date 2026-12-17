@@ -135,13 +135,18 @@ body.has-season .links-main {
   background: var(--card-bg);
   border: 1px solid rgba(244, 162, 97, 0.4);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
-  transition: transform 0.18s var(--ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 140ms var(--ease-out), border-color 180ms ease, box-shadow 200ms ease;
 }
 .hub-next-event[hidden] { display: none; }
-.hub-next-event:hover {
-  transform: translateY(-2px);
-  border-color: var(--orange);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
+.hub-next-event:active {
+  transform: scale(0.985);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hub-next-event:hover {
+    transform: translateY(-2px);
+    border-color: var(--orange);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
+  }
 }
 .hub-ne-date {
   flex: none;
@@ -222,10 +227,12 @@ body.has-season .links-main {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: transform 0.18s var(--ease-spring);
+  transition: transform 180ms var(--ease-out);
 }
-.hub-next-event:hover .hub-ne-arrow {
-  transform: translate(2px, -2px);
+@media (hover: hover) and (pointer: fine) {
+  .hub-next-event:hover .hub-ne-arrow {
+    transform: translate(2px, -2px);
+  }
 }
 html.light-mode .hub-next-event {
   box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
@@ -264,16 +271,18 @@ html.light-mode .hub-ne-date {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-  transition: transform 0.18s var(--ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 140ms var(--ease-out), border-color 180ms ease, box-shadow 200ms ease;
   overflow: hidden;
 }
-.hub-btn:hover {
-  transform: translateY(-2px);
-  border-color: var(--teal);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
-}
 .hub-btn:active {
-  transform: translateY(0);
+  transform: scale(0.985);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hub-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--teal);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+  }
 }
 
 /* Birincil Öne Çıkan Kart (Üye Kaydı) */
@@ -283,9 +292,11 @@ html.light-mode .hub-ne-date {
   border-color: rgba(255, 255, 255, 0.22);
   box-shadow: 0 12px 30px rgba(244, 162, 97, 0.28);
 }
-.hub-btn--primary:hover {
-  border-color: #ffffff;
-  box-shadow: 0 16px 36px rgba(244, 162, 97, 0.38);
+@media (hover: hover) and (pointer: fine) {
+  .hub-btn--primary:hover {
+    border-color: #ffffff;
+    box-shadow: 0 16px 36px rgba(244, 162, 97, 0.38);
+  }
 }
 .hub-btn--primary .hub-btn__sub {
   color: rgba(9, 12, 25, 0.78);
@@ -362,14 +373,16 @@ body.theme-national .hub-btn--primary .hub-btn__arrow { color: #ffffff; }
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: transform 0.2s var(--ease-spring), color 0.2s ease;
+  transition: transform 180ms var(--ease-out), color 180ms ease;
 }
-.hub-btn:hover .hub-btn__arrow {
-  transform: translate(2px, -2px);
-  color: var(--teal);
-}
-.hub-btn--primary:hover .hub-btn__arrow {
-  color: currentColor;
+@media (hover: hover) and (pointer: fine) {
+  .hub-btn:hover .hub-btn__arrow {
+    transform: translate(2px, -2px);
+    color: var(--teal);
+  }
+  .hub-btn--primary:hover .hub-btn__arrow {
+    color: currentColor;
+  }
 }
 
 /* Sosyal İkon Satırı */
@@ -390,12 +403,17 @@ body.theme-national .hub-btn--primary .hub-btn__arrow { color: #ffffff; }
   display: grid;
   place-items: center;
   text-decoration: none;
-  transition: transform 0.18s var(--ease-spring), border-color 0.2s ease, color 0.2s ease;
+  transition: transform 140ms var(--ease-out), border-color 180ms ease, color 180ms ease;
 }
-.hub-social:hover {
-  transform: translateY(-2px);
-  border-color: var(--orange);
-  color: var(--orange);
+.hub-social:active {
+  transform: scale(0.96);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hub-social:hover {
+    transform: translateY(-2px);
+    border-color: var(--orange);
+    color: var(--orange);
+  }
 }
 .hub-social svg {
   width: 20px;
@@ -432,8 +450,10 @@ body.theme-national .hub-btn--primary .hub-btn__arrow { color: #ffffff; }
   color: var(--teal);
   text-decoration: none;
 }
-.hub-footer a:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .hub-footer a:hover {
+    text-decoration: underline;
+  }
 }
 
 /* Bildirim (Toast) */
@@ -454,15 +474,16 @@ body.theme-national .hub-btn--primary .hub-btn__arrow { color: #ffffff; }
   font-family: var(--font-mono);
   font-size: 0.78rem;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-  transform: translate(-50%, 16px);
+  transform: translate(-50%, 10px) scale(0.97);
   opacity: 0;
   pointer-events: none;
-  transition: opacity .25s ease, transform .25s var(--ease-spring);
+  transition: opacity 150ms ease, transform 180ms var(--ease-in-out);
   max-width: calc(100vw - 32px);
 }
 .toast.show {
   opacity: 1;
-  transform: translate(-50%, 0);
+  transform: translate(-50%, 0) scale(1);
+  transition: opacity 200ms ease, transform 240ms var(--ease-out);
 }
 .toast .icon {
   width: 16px;
@@ -486,8 +507,39 @@ body.theme-national .hub-btn--primary .hub-btn__arrow { color: #ffffff; }
   margin-inline: auto;
 }
 
+@media (pointer: coarse), (max-width: 860px) {
+  .hub-footer a {
+    min-height: 44px;
+  }
+}
 @media (max-width: 420px) {
   .links-main { padding: 22px 14px 34px; }
   .hub-title { font-size: 1.48rem; }
   .hub-btn { padding: 13px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-next-event,
+  .hub-btn,
+  .hub-social {
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  }
+  .hub-ne-arrow,
+  .hub-btn__arrow {
+    transition: color 150ms ease;
+  }
+  .toast,
+  .toast.show {
+    transform: translate(-50%, 0);
+    transition: opacity 150ms ease;
+  }
+  .hub-next-event:hover,
+  .hub-next-event:active,
+  .hub-next-event:hover .hub-ne-arrow,
+  .hub-btn:hover,
+  .hub-btn:active,
+  .hub-btn:hover .hub-btn__arrow,
+  .hub-social:hover,
+  .hub-social:active {
+    transform: none;
+  }
 }
