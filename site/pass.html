@@ -3,11 +3,13 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Player Pass | ESOGÜ E-Spor Kulübü</title>
   <meta name="description" content="ESOGÜ E-Spor Kulübü QR doğrulamalı dijital üye kartı.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#090c19">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090c19">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#dce4f0">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ESOGÜ Pass">
@@ -22,10 +24,10 @@
   <link rel="preload" href="/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/tokens.css?v=4">
-  <link rel="stylesheet" href="/pass.css?v=7">
-  <link rel="stylesheet" href="/theme-core.css?v=10">
-  <script src="/theme-boot.js?v=8"></script>
+  <link rel="stylesheet" href="/tokens.css?v=5">
+  <link rel="stylesheet" href="/pass.css?v=8">
+  <link rel="stylesheet" href="/theme-core.css?v=11">
+  <script src="/theme-boot.js?v=9"></script>
 </head>
 
 <body class="pass-page">
@@ -68,11 +70,8 @@
     <section id="viewLookup" class="panel-box" hidden>
       <p class="panel-eyebrow">Dijital Üyelik Doğrulama</p>
       <h1 class="panel-title">ESOGÜ Player Pass</h1>
-      <p class="panel-benefit">
-        Anlaşmalı kafe ve partner işletmelerde kulüp indirimlerinden yararlanmanı, etkinliklerde üyeliğini anında doğrulamanı sağlayan resmi dijital üye kartın.
-      </p>
       <p class="panel-desc">
-        Kartını açmak için <strong>Üye Kodunu</strong> ve <strong>4 haneli PIN</strong>'ini gir ya da sana gönderilen özel kart linkine tıkla.
+        Partner indirimleri ve etkinlik doğrulaması için <strong>Üye Kodunu</strong> ve <strong>4 haneli PIN</strong>'ini gir ya da özel kart linkinle aç.
       </p>
       <div id="lookupError" class="lookup-error" role="alert" hidden>
         <strong id="lookupErrorTitle"></strong>
@@ -86,7 +85,9 @@
             class="lookup-input"
             type="text"
             autocomplete="username"
+            autocorrect="off"
             spellcheck="false"
+            enterkeyhint="next"
             maxlength="64"
             placeholder="Örn: ESOGU-042"
             required
@@ -101,6 +102,7 @@
             inputmode="numeric"
             pattern="[0-9]*"
             autocomplete="current-password"
+            enterkeyhint="go"
             maxlength="8"
             placeholder="••••"
           >
@@ -130,7 +132,10 @@
       <div class="error-badge">Doğrulanamadı</div>
       <h1 id="errorTitle" class="panel-title">Kart Bulunamadı</h1>
       <p id="errorDesc" class="panel-desc">Bu koda ait bir Player Pass kaydı bulunamadı.</p>
-      <button id="errorRetryBtn" type="button" class="btn-primary">Üye Kodu ile Giriş Yap</button>
+      <div class="error-actions">
+        <button id="errorRefreshBtn" type="button" class="btn-primary" hidden>Tekrar Dene</button>
+        <button id="errorRetryBtn" type="button" class="btn-primary">Üye Kodu ile Giriş Yap</button>
+      </div>
     </section>
 
     <!-- 4. Player Pass Kart Ekranı -->
@@ -258,9 +263,9 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="/data.js?v=13" defer></script>
-  <script src="/themes.js?v=23" defer></script>
+  <script src="/themes.js?v=24" defer></script>
   <script src="/qr.js?v=2" defer></script>
-  <script src="/pass.js?v=6" defer></script>
+  <script src="/pass.js?v=7" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 

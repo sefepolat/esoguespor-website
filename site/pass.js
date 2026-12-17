@@ -82,6 +82,7 @@
     viewError: document.getElementById("viewError"),
     viewCard: document.getElementById("viewCard"),
     lookupForm: document.getElementById("lookupForm"),
+    lookupSubmitBtn: document.querySelector('#lookupForm button[type="submit"]'),
     lookupInput: document.getElementById("lookupInput"),
     lookupPin: document.getElementById("lookupPin"),
     lookupError: document.getElementById("lookupError"),
@@ -89,6 +90,7 @@
     lookupErrorDesc: document.getElementById("lookupErrorDesc"),
     errorTitle: document.getElementById("errorTitle"),
     errorDesc: document.getElementById("errorDesc"),
+    errorRefreshBtn: document.getElementById("errorRefreshBtn"),
     errorRetryBtn: document.getElementById("errorRetryBtn"),
     verifyModePill: document.getElementById("verifyModePill"),
     verifyBanner: document.getElementById("verifyBanner"),
@@ -121,10 +123,60 @@
     window.location.hostname === "localhost" ||
     window.location.hostname === "127.0.0.1";
 
+  const DEFINITIVE_REJECT_ERRORS = new Set([
+    "NOT_FOUND",
+    "INVALID_CREDENTIALS",
+    "INVALID_CODE",
+  ]);
+  const FORGET_DEFAULT_LABEL = "Çıkış Yap / Farklı Kart";
+  const FORGET_CONFIRM_LABEL = "Emin misin? Tekrar dokun";
+
   const urlParams = new URLSearchParams(window.location.search);
   let isVerifyMode = urlParams.get("verify") === "1";
   let activePassToken = "";
+  let lastFailedToken = "";
+  let lastFailedFromSaved = false;
   let clockTimer = null;
+  let activeController = null;
+  let activeTimeoutId = null;
+  let reqSeq = 0;
+  let forgetConfirmArmed = false;
+  let forgetConfirmTimer = null;
+
+  function setLookupSubmitting(submitting) {
+    if (els.lookupSubmitBtn) {
+      els.lookupSubmitBtn.disabled = Boolean(submitting);
+    }
+  }
+
+  function cancelPendingRequest() {
+    reqSeq++;
+    if (activeTimeoutId) {
+      clearTimeout(activeTimeoutId);
+      activeTimeoutId = null;
+    }
+    if (activeController) {
+      try {
+        activeController.abort();
+      } catch {
+        // Sessizce geç
+      }
+      activeController = null;
+    }
+    setLookupSubmitting(false);
+  }
+
+  function resetForgetConfirm() {
+    forgetConfirmArmed = false;
+    if (forgetConfirmTimer) {
+      clearTimeout(forgetConfirmTimer);
+      forgetConfirmTimer = null;
+    }
+    if (els.forgetDeviceBtn) {
+      els.forgetDeviceBtn.textContent = FORGET_DEFAULT_LABEL;
+      els.forgetDeviceBtn.classList.remove("is-confirming");
+    }
+  }
 
   function saveDeviceToken(token) {
     if (!token || isVerifyMode) return;
@@ -153,6 +205,13 @@
 
   function showOnly(targetEl) {
     const wasHidden = targetEl.hidden;
+    if (targetEl !== els.viewCard) {
+      if (clockTimer) {
+        clearInterval(clockTimer);
+        clockTimer = null;
+      }
+      resetForgetConfirm();
+    }
     els.viewLookup.hidden = true;
     els.viewLoading.hidden = true;
     els.viewError.hidden = true;
@@ -232,8 +291,13 @@
     const tierKey = TIER_META[member.tier] ? member.tier : "member";
     const meta = TIER_META[tierKey];
     const isActive = Boolean(member.active);
+    const safeRole = String(member.role || "Aktif Üye");
+    const safeName = String(member.name || "—");
+    const safeCode = String(member.code || "—");
 
-    activePassToken = passToken || member.code;
+    activePassToken = passToken || safeCode;
+    lastFailedToken = "";
+    lastFailedFromSaved = false;
 
     // İşletme doğrulama modu vs Üye kendi cihazı ayrımı
     els.verifyModePill.hidden = !isVerifyMode;
@@ -251,14 +315,15 @@
       "verify-banner " +
       (isActive ? "verify-banner--active" : "verify-banner--passive");
     els.verifyBannerText.textContent = isActive
-      ? member.role.toLocaleUpperCase("tr-TR") + " DOĞRULANDI"
+      ? safeRole.toLocaleUpperCase("tr-TR") + " DOĞRULANDI"
       : "PASİF / GEÇERSİZ KART";
 
     // Kart bilgileri
     els.tierTagline.textContent = meta.tagline;
     els.tierIcon.innerHTML = meta.icon;
-    els.memberRole.textContent = member.role;
-    els.memberName.textContent = member.name;
+    els.memberRole.textContent = safeRole;
+    els.memberRole.title = safeRole;
+    els.memberName.textContent = safeName;
     els.memberTierSub.textContent = meta.sub;
 
     if (member.nickname) {
@@ -268,7 +333,7 @@
       els.memberNickWrap.hidden = true;
     }
 
-    els.memberCode.textContent = member.code;
+    els.memberCode.textContent = safeCode;
     els.memberTerm.textContent = member.term || "2026–2027";
     els.memberStatus.textContent = isActive ? "AKTİF" : "PASİF";
     els.memberStatus.className =
@@ -280,10 +345,10 @@
     try {
       els.qrBox.innerHTML = window.ESOGU_QR.toSvg(qrUrl, 2);
     } catch {
-      els.qrBox.textContent = member.code;
+      els.qrBox.textContent = safeCode;
     }
 
-    document.title = member.name + " | ESOGÜ Player Pass";
+    document.title = safeName + " | ESOGÜ Player Pass";
     showOnly(els.viewCard);
     startClock();
   }
@@ -317,40 +382,99 @@
     showError(title, desc);
   }
 
-  function showError(title, desc) {
+  function showError(title, desc, retryToken, fromSavedDevice) {
     els.errorTitle.textContent = title;
     els.errorDesc.textContent = desc;
+    const candidateToken =
+      retryToken || activePassToken || (!isVerifyMode ? loadDeviceToken() : "");
+    lastFailedToken = candidateToken;
+    lastFailedFromSaved = Boolean(fromSavedDevice);
+    if (els.errorRefreshBtn) {
+      const canRetry = Boolean(candidateToken);
+      els.errorRefreshBtn.hidden = !canRetry;
+      if (els.errorRetryBtn) {
+        els.errorRetryBtn.className = canRetry ? "btn-ghost" : "btn-primary";
+      }
+    }
     showOnly(els.viewError);
   }
 
   async function requestPass(apiQuery, options) {
     const opts = options || {};
-    const reportError = opts.inlineForm ? showInlineLookupError : showError;
+    const reportError = opts.inlineForm
+      ? showInlineLookupError
+      : (title, desc) => showError(title, desc, opts.retryToken, opts.fromSavedDevice);
+
+    cancelPendingRequest();
+    const mySeq = reqSeq;
+    const controller = new AbortController();
+    activeController = controller;
+    let didTimeout = false;
+
+    let fetchSignal = controller.signal;
+    if (
+      typeof AbortSignal !== "undefined" &&
+      typeof AbortSignal.timeout === "function" &&
+      typeof AbortSignal.any === "function"
+    ) {
+      fetchSignal = AbortSignal.any([
+        controller.signal,
+        AbortSignal.timeout(10000),
+      ]);
+    } else {
+      activeTimeoutId = setTimeout(() => {
+        didTimeout = true;
+        controller.abort();
+      }, 10000);
+    }
+
+    setLookupSubmitting(true);
     clearLookupError();
     showOnly(els.viewLoading);
 
     try {
       const res = await fetch("/api/pass?" + apiQuery + "&_=" + Date.now(), {
         cache: "no-store",
+        signal: fetchSignal,
       });
+      if (mySeq !== reqSeq) return;
+
       const data = await res.json().catch(() => null);
+      if (mySeq !== reqSeq) return;
 
       if (!res.ok || !data || !data.ok) {
-        if (opts.fromSavedDevice) {
-          // Kayıtlı token artık geçersizse cihaz hafızasından temizle
+        const errCode = data && data.error ? String(data.error) : "";
+        const isDefinitiveReject = DEFINITIVE_REJECT_ERRORS.has(errCode);
+
+        if (opts.fromSavedDevice && isDefinitiveReject) {
+          // Yalnızca kesin red yanıtlarında kayıtlı cihaz oturumunu temizle
           clearDeviceToken();
         }
-        if (data && data.error === "NOT_CONFIGURED") {
+        if (errCode === "NOT_CONFIGURED") {
           reportError(
-            "Doğrulama Servisi Geçici Olarak Kullanılamıyor",
-            "Üye doğrulama servisi şu an bakımda. Lütfen kısa süre sonra tekrar deneyin veya kulüp yönetimiyle iletişime geçin."
+            "Doğrulama Servisi Hatası",
+            "Üye doğrulama servisi şu an bakımda. Lütfen kısa süre sonra tekrar dene veya kulüp yönetimiyle iletişime geç."
           );
           return;
         }
-        if (data && data.error === "INVALID_CREDENTIALS") {
+        if (errCode === "INVALID_CREDENTIALS") {
           reportError(
             "Giriş Başarısız",
-            data.message || "Üye kodu veya 4 haneli PIN hatalı. Bilgilerini kontrol edip tekrar dene."
+            (data && data.message) ||
+              "Üye kodu veya 4 haneli PIN hatalı. Bilgilerini kontrol edip tekrar dene."
+          );
+          return;
+        }
+        if (
+          res.status >= 500 ||
+          errCode === "UPSTREAM_ERROR" ||
+          errCode === "INVALID_SHEET_SCHEMA" ||
+          !data
+        ) {
+          reportError(
+            "Doğrulama Servisi Hatası",
+            (data && data.message) ||
+              "Doğrulama servisine şu an ulaşılamıyor. Lütfen kısa süre sonra tekrar dene."
           );
           return;
         }
@@ -358,6 +482,14 @@
           "Kart Bulunamadı",
           (data && data.message) ||
             "Bu koda ait kayıtlı bir Player Pass bulunamadı. Üye Kodu ve 4 haneli PIN ile tekrar dene."
+        );
+        return;
+      }
+
+      if (!data.member) {
+        reportError(
+          "Doğrulama Servisi Hatası",
+          "Sunucudan beklenen üye bilgisi alınamadı. Lütfen tekrar dene."
         );
         return;
       }
@@ -377,11 +509,26 @@
       }
 
       renderMemberCard(data.member, resolvedToken);
-    } catch {
+    } catch (err) {
+      if (mySeq !== reqSeq) return;
+      const isTimeout =
+        didTimeout || (err && err.name === "TimeoutError");
+      if (err && err.name === "AbortError" && !isTimeout) return;
       reportError(
-        "Bağlantı Hatası",
-        "Doğrulama sunucusuna şu an ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene."
+        "Doğrulama Servisi Hatası",
+        isTimeout
+          ? "Doğrulama sunucusu zaman aşımına uğradı. İnternet bağlantını kontrol edip tekrar dene."
+          : "Doğrulama sunucusuna şu an ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene."
       );
+    } finally {
+      if (mySeq === reqSeq) {
+        if (activeTimeoutId) {
+          clearTimeout(activeTimeoutId);
+          activeTimeoutId = null;
+        }
+        activeController = null;
+        setLookupSubmitting(false);
+      }
     }
   }
 
@@ -389,6 +536,7 @@
     return requestPass("id=" + encodeURIComponent(token), {
       fromSavedDevice: Boolean(fromSavedDevice),
       inlineForm: Boolean(inlineForm),
+      retryToken: token,
     });
   }
 
@@ -501,7 +649,17 @@
     }
   });
 
+  if (els.errorRefreshBtn) {
+    els.errorRefreshBtn.addEventListener("click", () => {
+      const retryToken = lastFailedToken || activePassToken || loadDeviceToken();
+      if (retryToken) {
+        fetchByToken(retryToken, lastFailedFromSaved);
+      }
+    });
+  }
+
   els.errorRetryBtn.addEventListener("click", () => {
+    cancelPendingRequest();
     isVerifyMode = false;
     try {
       window.history.replaceState({}, "", "/pass");
@@ -546,8 +704,19 @@
   });
 
   els.forgetDeviceBtn.addEventListener("click", () => {
+    if (!forgetConfirmArmed) {
+      forgetConfirmArmed = true;
+      els.forgetDeviceBtn.textContent = FORGET_CONFIRM_LABEL;
+      els.forgetDeviceBtn.classList.add("is-confirming");
+      forgetConfirmTimer = setTimeout(resetForgetConfirm, 3000);
+      return;
+    }
+
+    resetForgetConfirm();
+    cancelPendingRequest();
     clearDeviceToken();
     activePassToken = "";
+    lastFailedToken = "";
     isVerifyMode = false;
     els.lookupInput.value = "";
     els.lookupPin.value = "";
@@ -566,6 +735,7 @@
     els.localPreviewBar.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-demo]");
       if (!btn) return;
+      cancelPendingRequest();
       const mode = btn.getAttribute("data-demo");
       if (mode === "lookup") {
         showOnly(els.viewLookup);

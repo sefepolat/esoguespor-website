@@ -57,6 +57,9 @@
   .hero-visual { order: -1; width: min(320px, 100%); }
   .hero-logo-wrap { width: min(240px, 60vw); }
 }
+@media (max-width: 640px) {
+  .hero-logo-wrap { width: min(168px, 44vw); }
+}
 
 /* Dönemsel tema yokken gizli kalan atmosfer katmanları */
 .santa-hat,
@@ -84,7 +87,7 @@
 body.pass-page .toast {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   z-index: 40;
   display: inline-flex;
   align-items: center;
@@ -131,7 +134,7 @@ body.pass-page .toast .icon {
   align-items: center;
   gap: 10px;
 }
-@media (min-width: 861px) {
+@media (min-width: 1025px) {
   .nav nav {
     margin-left: auto;
     margin-right: 16px;
@@ -176,15 +179,13 @@ body.pass-page .toast .icon {
 html.light-mode .mode-toggle .icon-sun { display: none; }
 html.light-mode .mode-toggle .icon-moon { display: block; }
 
-/* /linkler sayfasında profil başlığı yanında sağ üst tema butonu (kaydırırken kartları örtmez) */
+/* /linkler sayfasında üst şerit akışı içinde sağ üst tema butonu */
 .mode-toggle--floating {
-  position: absolute;
-  top: calc(16px + env(safe-area-inset-top, 0px));
-  right: calc(16px + env(safe-area-inset-right, 0px));
+  position: static;
   z-index: 30;
   backdrop-filter: blur(10px);
 }
-@media (pointer: coarse), (max-width: 860px) {
+@media (pointer: coarse), (max-width: 1024px) {
   .mode-toggle {
     min-width: 44px;
     min-height: 44px;
@@ -293,7 +294,7 @@ html.light-mode body:not(.has-season) .nav nav .nav-cta {
     filter: none;
   }
 }
-@media (max-width: 860px) {
+@media (max-width: 1024px) {
   html.light-mode .nav nav {
     background: var(--bg);
     box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
@@ -717,6 +718,8 @@ html.light-mode .hub-disclaimer {
 
 /* Player Pass Satır İçi KVKK Linki & Footer */
 .inline-legal-link {
+  display: inline-block;
+  padding-block: 6px;
   color: var(--teal);
   margin-left: 5px;
   text-decoration: underline;
@@ -733,9 +736,9 @@ footer.pass-footer,
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 8px 14px;
   text-align: center;
-  padding: 18px 20px 28px;
+  padding: 18px 20px calc(28px + env(safe-area-inset-bottom, 0px));
   background: transparent;
   border-top: none;
   font-family: var(--font-mono);
@@ -747,7 +750,6 @@ footer.pass-footer,
   align-items: center;
   min-height: 40px;
   padding: 8px 6px;
-  margin-block: -6px;
   color: var(--teal);
   text-decoration: none;
 }

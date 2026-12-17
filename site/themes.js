@@ -145,14 +145,14 @@
   const activeTheme = resolveSeasonalTheme();
 
   // Açık / Koyu Tema Kontrolü (Temasız günlerde de tüm sayfalarda çalışır)
-  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const metaThemes = Array.from(document.querySelectorAll('meta[name="theme-color"]'));
   function syncMetaThemeColor() {
-    if (!metaTheme) return;
+    if (!metaThemes.length) return;
     const key = activeTheme && activeTheme !== 'none' ? activeTheme : 'none';
     const color = isLightMode()
       ? (THEME_META_COLORS_LIGHT[key] || '#f4f7fc')
       : (THEME_META_COLORS[key] || '#090c19');
-    metaTheme.setAttribute('content', color);
+    metaThemes.forEach(m => m.setAttribute('content', color));
   }
 
   const modeToggleBtn = document.getElementById('mode-toggle');
@@ -179,9 +179,11 @@
   syncMetaThemeColor();
 
   if (modeToggleBtn && activeTheme !== 'nov10') {
+    let activeColorTransition = null;
+
     modeToggleBtn.addEventListener('click', () => {
-      const nextLight = !document.documentElement.classList.contains('light-mode');
       const applyMode = () => {
+        const nextLight = !document.documentElement.classList.contains('light-mode');
         document.documentElement.classList.toggle('light-mode', nextLight);
         try {
           localStorage.setItem(COLOR_MODE_KEY, nextLight ? 'light' : 'dark');
@@ -193,6 +195,9 @@
 
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (typeof document.startViewTransition === 'function' && !reduceMotion) {
+        if (activeColorTransition && typeof activeColorTransition.skipTransition === 'function') {
+          try { activeColorTransition.skipTransition(); } catch (_) {}
+        }
         const rect = modeToggleBtn.getBoundingClientRect();
         const x = rect.left + rect.width / 2;
         const y = rect.top + rect.height / 2;
@@ -201,7 +206,9 @@
           Math.max(y, window.innerHeight - y)
         );
         const vt = document.startViewTransition(applyMode);
+        activeColorTransition = vt;
         vt.ready.then(() => {
+          if (activeColorTransition !== vt) return;
           document.documentElement.animate(
             {
               clipPath: [
@@ -216,6 +223,11 @@
             }
           );
         }).catch(() => {});
+        if (vt.finished && typeof vt.finished.finally === 'function') {
+          vt.finished.finally(() => {
+            if (activeColorTransition === vt) activeColorTransition = null;
+          });
+        }
       } else {
         applyMode();
       }
@@ -243,7 +255,7 @@
     const seasonalLink = document.createElement('link');
     seasonalLink.id = 'seasonal-theme-css';
     seasonalLink.rel = 'stylesheet';
-    seasonalLink.href = '/themes.css?v=21';
+    seasonalLink.href = '/themes.css?v=22';
     document.head.appendChild(seasonalLink);
   }
 

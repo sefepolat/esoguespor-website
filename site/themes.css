@@ -212,40 +212,46 @@ body.theme-national .btn-3d.secondary {
   --btn-text: #ffffff;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
-body.theme-national .btn-3d.secondary:hover .btn-top {
-  background: #3d1622;
-  border-color: #ffffff;
+@media (hover: hover) and (pointer: fine) {
+  body.theme-national .btn-3d.secondary:hover .btn-top {
+    background: #3d1622;
+    border-color: #ffffff;
+  }
 }
 body.theme-national .nav nav .nav-pass {
   color: #ffd7da;
   border-color: rgba(255, 255, 255, 0.36);
   background: rgba(227, 10, 23, 0.16);
 }
-body.theme-national .nav nav .nav-pass:hover {
-  background: #E30A17;
-  border-color: #ffffff;
-  color: #ffffff;
-}
 body.theme-national .footer-pass-link {
   color: #ffd7da;
   border-color: rgba(255, 110, 120, 0.38);
   background: rgba(227, 10, 23, 0.14);
 }
-body.theme-national .footer-pass-link:hover {
-  background: rgba(227, 10, 23, 0.32);
-  border-color: #ff6b76;
-  color: #ffffff;
-}
-body.theme-national .back-to-top:hover .btt-ring-track { stroke: rgba(255, 255, 255, 0.28); }
-body.theme-national .back-to-top:hover .btt-ring-progress { stroke: #ffffff; }
 body.theme-national .tag,
 body.theme-national .nav nav .nav-cta,
-body.theme-national .nav nav .nav-cta:hover,
-body.theme-national .back-to-top:hover,
-body.theme-national .arrow:hover,
-body.theme-national .cal-nav:hover,
 body.theme-national .cal-day.is-selected {
   color: #ffffff !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.theme-national .nav nav .nav-pass:hover {
+    background: #E30A17;
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+  body.theme-national .footer-pass-link:hover {
+    background: rgba(227, 10, 23, 0.32);
+    border-color: #ff6b76;
+    color: #ffffff;
+  }
+  body.theme-national .back-to-top:hover .btt-ring-track { stroke: rgba(255, 255, 255, 0.28); }
+  body.theme-national .back-to-top:hover .btt-ring-progress { stroke: #ffffff; }
+  body.theme-national .nav nav .nav-cta:hover,
+  body.theme-national .back-to-top:hover,
+  body.theme-national .arrow:hover,
+  body.theme-national .cal-nav:hover {
+    color: #ffffff !important;
+  }
 }
 body.theme-national .tile {
   background: rgba(227, 10, 23, 0.16);
@@ -292,9 +298,11 @@ body.theme-sakura .btn-3d.secondary {
   --btn-text: #fce7f3;
   box-shadow: 0 0 0 1px rgba(249, 168, 212, 0.35);
 }
-body.theme-sakura .btn-3d.secondary:hover .btn-top {
-  background: #3f1d50;
-  border-color: #f9a8d4;
+@media (hover: hover) and (pointer: fine) {
+  body.theme-sakura .btn-3d.secondary:hover .btn-top {
+    background: #3f1d50;
+    border-color: #f9a8d4;
+  }
 }
 body.theme-sakura .nav nav .nav-pass,
 body.theme-sakura .footer-pass-link {
@@ -350,8 +358,10 @@ body.theme-spring .btn-3d.primary {
   --btn-border: #15803d;
   --btn-text: #05120b;
 }
-body.theme-spring .btn-3d.primary:hover .btn-top {
-  background: #6ee7a0;
+@media (hover: hover) and (pointer: fine) {
+  body.theme-spring .btn-3d.primary:hover .btn-top {
+    background: #6ee7a0;
+  }
 }
 body.theme-spring .btn-3d.secondary {
   --btn-color: #143f2d;
@@ -360,9 +370,11 @@ body.theme-spring .btn-3d.secondary {
   --btn-text: #ecfdf5;
   box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.38);
 }
-body.theme-spring .btn-3d.secondary:hover .btn-top {
-  background: #1a523b;
-  border-color: #fde047;
+@media (hover: hover) and (pointer: fine) {
+  body.theme-spring .btn-3d.secondary:hover .btn-top {
+    background: #1a523b;
+    border-color: #fde047;
+  }
 }
 body.theme-spring .nav nav .nav-pass,
 body.theme-spring .footer-pass-link {
@@ -421,8 +433,10 @@ body.theme-summer .btn-3d.primary {
   --btn-border: #ca8a04;
   --btn-text: #041522;
 }
-body.theme-summer .btn-3d.primary:hover .btn-top {
-  background: #fde047;
+@media (hover: hover) and (pointer: fine) {
+  body.theme-summer .btn-3d.primary:hover .btn-top {
+    background: #fde047;
+  }
 }
 body.theme-summer .btn-3d.secondary {
   --btn-color: #092c44;
@@ -431,9 +445,11 @@ body.theme-summer .btn-3d.secondary {
   --btn-text: #e0f2fe;
   box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.36);
 }
-body.theme-summer .btn-3d.secondary:hover .btn-top {
-  background: #0f3f5e;
-  border-color: #facc15;
+@media (hover: hover) and (pointer: fine) {
+  body.theme-summer .btn-3d.secondary:hover .btn-top {
+    background: #0f3f5e;
+    border-color: #facc15;
+  }
 }
 body.theme-summer .nav nav .nav-pass,
 body.theme-summer .footer-pass-link {
@@ -505,9 +521,11 @@ body.theme-halloween .btn-3d.secondary {
   --btn-text: #ede9fe;
   box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.4);
 }
-body.theme-halloween .btn-3d.secondary:hover .btn-top {
-  background: #331863;
-  border-color: #ff7a18;
+@media (hover: hover) and (pointer: fine) {
+  body.theme-halloween .btn-3d.secondary:hover .btn-top {
+    background: #331863;
+    border-color: #ff7a18;
+  }
 }
 body.theme-halloween .nav nav .nav-pass,
 body.theme-halloween .footer-pass-link {
@@ -552,9 +570,11 @@ body.theme-autumn .btn-3d.secondary {
   --btn-text: #fef3c7;
   box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
 }
-body.theme-autumn .btn-3d.secondary:hover .btn-top {
-  background: #402312;
-  border-color: #f59e0b;
+@media (hover: hover) and (pointer: fine) {
+  body.theme-autumn .btn-3d.secondary:hover .btn-top {
+    background: #402312;
+    border-color: #f59e0b;
+  }
 }
 body.theme-autumn .nav nav .nav-pass,
 body.theme-autumn .footer-pass-link {
@@ -638,22 +658,28 @@ body.theme-nov10 .bg-grid-parallax {
   background-size: auto;
 }
 
-/* Tüm koyu temalarda Player Pass & Katıl butonlarının hover okunurluğu garantisi */
-html:not(.light-mode) body.has-season:not(.theme-national) .nav nav .nav-pass:hover,
-html:not(.light-mode) body.has-season:not(.theme-national) .footer-pass-link:hover {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: #090c19;
-}
-html:not(.light-mode) body.has-season:not(.theme-national) .nav nav .nav-cta,
-html:not(.light-mode) body.has-season:not(.theme-national) .nav nav .nav-cta:hover {
+/* Tüm koyu temalarda Player Pass & Katıl butonlarının okunurluğu garantisi */
+html:not(.light-mode) body.has-season:not(.theme-national) .nav nav .nav-cta {
   background: var(--orange);
   border-color: var(--orange);
   color: #090c19;
 }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.light-mode) body.has-season:not(.theme-national) .nav nav .nav-pass:hover,
+  html:not(.light-mode) body.has-season:not(.theme-national) .footer-pass-link:hover {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #090c19;
+  }
+  html:not(.light-mode) body.has-season:not(.theme-national) .nav nav .nav-cta:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #090c19;
+  }
+}
 
 /* Mobil menü arka planı aktif tema ile uyumlu */
-@media (max-width: 860px) {
+@media (max-width: 1024px) {
   body.has-season .nav nav {
     background: var(--bg);
   }
@@ -780,12 +806,14 @@ body.theme-winter .panel-box::after {
   background: linear-gradient(90deg, transparent 4%, rgba(165, 224, 255, 0.65) 22%, rgba(240, 249, 255, 0.95) 50%, rgba(165, 224, 255, 0.65) 78%, transparent 96%);
   box-shadow: 0 0 12px rgba(165, 224, 255, 0.6);
 }
-body.theme-winter .spotlight-card:hover {
-  border-color: rgba(244, 162, 97, 0.5);
-  box-shadow:
-    inset 0 2px 0 0 rgba(240, 249, 255, 0.7),
-    inset 0 24px 36px -16px rgba(125, 211, 252, 0.48),
-    0 16px 36px rgba(0, 0, 0, 0.45);
+@media (hover: hover) and (pointer: fine) {
+  body.theme-winter .spotlight-card:hover {
+    border-color: rgba(244, 162, 97, 0.5);
+    box-shadow:
+      inset 0 2px 0 0 rgba(240, 249, 255, 0.7),
+      inset 0 24px 36px -16px rgba(125, 211, 252, 0.48),
+      0 16px 36px rgba(0, 0, 0, 0.45);
+  }
 }
 body.theme-national .spotlight-card,
 body.theme-national .panel-box {
@@ -1021,10 +1049,12 @@ body.theme-winter .season-badge {
   cursor: pointer;
   user-select: none;
 }
-body.theme-winter .season-badge:hover {
-  transform: translateY(-2px);
-  border-color: rgba(244, 162, 97, 0.65);
-  box-shadow: 0 6px 22px rgba(244, 162, 97, 0.22);
+@media (hover: hover) and (pointer: fine) {
+  body.theme-winter .season-badge:hover {
+    transform: translateY(-2px);
+    border-color: rgba(244, 162, 97, 0.65);
+    box-shadow: 0 6px 22px rgba(244, 162, 97, 0.22);
+  }
 }
 body.theme-winter .season-badge .season-accent { color: var(--orange); }
 
@@ -1045,10 +1075,12 @@ body.theme-national .season-badge {
   box-shadow: 0 4px 18px rgba(227, 10, 23, 0.18);
 }
 body.theme-national .season-badge .season-accent { color: #fecaca; }
-body.theme-national .season-badge:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.75);
-  box-shadow: 0 6px 22px rgba(227, 10, 23, 0.35);
+@media (hover: hover) and (pointer: fine) {
+  body.theme-national .season-badge:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 6px 22px rgba(227, 10, 23, 0.35);
+  }
 }
 
 body.theme-nov10 .season-badge {
@@ -1068,10 +1100,12 @@ body.theme-sakura .season-badge {
   border: 1px solid rgba(249, 168, 212, 0.4);
 }
 body.theme-sakura .season-badge .season-accent { color: #f9a8d4; }
-body.theme-sakura .season-badge:hover {
-  transform: translateY(-2px);
-  border-color: rgba(249, 168, 212, 0.75);
-  box-shadow: 0 6px 22px rgba(244, 114, 182, 0.28);
+@media (hover: hover) and (pointer: fine) {
+  body.theme-sakura .season-badge:hover {
+    transform: translateY(-2px);
+    border-color: rgba(249, 168, 212, 0.75);
+    box-shadow: 0 6px 22px rgba(244, 114, 182, 0.28);
+  }
 }
 
 body.theme-spring .season-badge {
@@ -1080,10 +1114,12 @@ body.theme-spring .season-badge {
   border: 1px solid rgba(74, 222, 128, 0.44);
 }
 body.theme-spring .season-badge .season-accent { color: #fde047; }
-body.theme-spring .season-badge:hover {
-  transform: translateY(-2px);
-  border-color: rgba(250, 204, 21, 0.78);
-  box-shadow: 0 6px 22px rgba(74, 222, 128, 0.28);
+@media (hover: hover) and (pointer: fine) {
+  body.theme-spring .season-badge:hover {
+    transform: translateY(-2px);
+    border-color: rgba(250, 204, 21, 0.78);
+    box-shadow: 0 6px 22px rgba(74, 222, 128, 0.28);
+  }
 }
 
 body.theme-autumn .season-badge {
@@ -1092,10 +1128,12 @@ body.theme-autumn .season-badge {
   border: 1px solid rgba(245, 158, 11, 0.45);
 }
 body.theme-autumn .season-badge .season-accent { color: #fbbf24; }
-body.theme-autumn .season-badge:hover {
-  transform: translateY(-2px);
-  border-color: rgba(251, 191, 36, 0.8);
-  box-shadow: 0 6px 22px rgba(224, 109, 44, 0.3);
+@media (hover: hover) and (pointer: fine) {
+  body.theme-autumn .season-badge:hover {
+    transform: translateY(-2px);
+    border-color: rgba(251, 191, 36, 0.8);
+    box-shadow: 0 6px 22px rgba(224, 109, 44, 0.3);
+  }
 }
 
 body.theme-campus .season-badge {
@@ -1105,10 +1143,12 @@ body.theme-campus .season-badge {
   box-shadow: 0 4px 18px rgba(94, 234, 212, 0.16);
 }
 body.theme-campus .season-badge .season-accent { color: var(--orange); }
-body.theme-campus .season-badge:hover {
-  transform: translateY(-2px);
-  border-color: rgba(251, 146, 60, 0.78);
-  box-shadow: 0 6px 22px rgba(94, 234, 212, 0.26);
+@media (hover: hover) and (pointer: fine) {
+  body.theme-campus .season-badge:hover {
+    transform: translateY(-2px);
+    border-color: rgba(251, 146, 60, 0.78);
+    box-shadow: 0 6px 22px rgba(94, 234, 212, 0.26);
+  }
 }
 
 body.theme-halloween .season-badge {
@@ -1117,10 +1157,12 @@ body.theme-halloween .season-badge {
   border: 1px solid rgba(244, 162, 97, 0.38);
 }
 body.theme-halloween .season-badge .season-accent { color: #c4b5fd; }
-body.theme-halloween .season-badge:hover {
-  transform: translateY(-2px);
-  border-color: rgba(244, 162, 97, 0.75);
-  box-shadow: 0 6px 22px rgba(167, 139, 250, 0.32);
+@media (hover: hover) and (pointer: fine) {
+  body.theme-halloween .season-badge:hover {
+    transform: translateY(-2px);
+    border-color: rgba(244, 162, 97, 0.75);
+    box-shadow: 0 6px 22px rgba(167, 139, 250, 0.32);
+  }
 }
 
 body.theme-finals .season-badge {
@@ -1161,9 +1203,11 @@ body.theme-tournament .season-badge .season-accent { color: #fbbf24; }
   user-select: none;
   transition: transform .2s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)), border-color .2s ease;
 }
-.countdown-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(244, 162, 97, 0.55);
+@media (hover: hover) and (pointer: fine) {
+  .countdown-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(244, 162, 97, 0.55);
+  }
 }
 .countdown-title {
   font-family: var(--font-body);
@@ -1304,12 +1348,14 @@ body.pass-page.theme-national .btn-ghost {
   border-color: rgba(255, 110, 120, 0.32);
   background: rgba(28, 11, 17, 0.86);
 }
-body.pass-page.theme-national .btn-ghost:hover {
-  border-color: #ff4d5a;
-  background: rgba(138, 14, 28, 0.42);
-}
 body.pass-page.theme-national .join-promo a { color: #ff8a93; }
-body.pass-page.theme-national .join-promo a:hover { color: #ffffff; }
+@media (hover: hover) and (pointer: fine) {
+  body.pass-page.theme-national .btn-ghost:hover {
+    border-color: #ff4d5a;
+    background: rgba(138, 14, 28, 0.42);
+  }
+  body.pass-page.theme-national .join-promo a:hover { color: #ffffff; }
+}
 
 body.pass-page.theme-sakura .topbar-tag {
   border-color: rgba(249, 168, 212, 0.4);
@@ -1335,9 +1381,11 @@ body.pass-page.theme-sakura .btn-ghost {
   border-color: rgba(249, 168, 212, 0.3);
   background: rgba(26, 14, 36, 0.86);
 }
-body.pass-page.theme-sakura .btn-ghost:hover {
-  border-color: #f9a8d4;
-  background: rgba(96, 32, 86, 0.45);
+@media (hover: hover) and (pointer: fine) {
+  body.pass-page.theme-sakura .btn-ghost:hover {
+    border-color: #f9a8d4;
+    background: rgba(96, 32, 86, 0.45);
+  }
 }
 
 body.pass-page.theme-spring .topbar-tag {
@@ -1364,9 +1412,11 @@ body.pass-page.theme-spring .btn-ghost {
   border-color: rgba(74, 222, 128, 0.32);
   background: rgba(12, 29, 22, 0.86);
 }
-body.pass-page.theme-spring .btn-ghost:hover {
-  border-color: #4ade80;
-  background: rgba(22, 92, 62, 0.45);
+@media (hover: hover) and (pointer: fine) {
+  body.pass-page.theme-spring .btn-ghost:hover {
+    border-color: #4ade80;
+    background: rgba(22, 92, 62, 0.45);
+  }
 }
 
 body.pass-page.theme-summer .topbar-tag {
@@ -1393,9 +1443,11 @@ body.pass-page.theme-summer .btn-ghost {
   border-color: rgba(56, 189, 248, 0.32);
   background: rgba(11, 35, 52, 0.86);
 }
-body.pass-page.theme-summer .btn-ghost:hover {
-  border-color: #facc15;
-  background: rgba(14, 82, 118, 0.48);
+@media (hover: hover) and (pointer: fine) {
+  body.pass-page.theme-summer .btn-ghost:hover {
+    border-color: #facc15;
+    background: rgba(14, 82, 118, 0.48);
+  }
 }
 
 body.pass-page.theme-autumn .topbar-tag {
@@ -1422,9 +1474,11 @@ body.pass-page.theme-autumn .btn-ghost {
   border-color: rgba(245, 158, 11, 0.32);
   background: rgba(28, 18, 11, 0.86);
 }
-body.pass-page.theme-autumn .btn-ghost:hover {
-  border-color: #f59e0b;
-  background: rgba(120, 53, 15, 0.45);
+@media (hover: hover) and (pointer: fine) {
+  body.pass-page.theme-autumn .btn-ghost:hover {
+    border-color: #f59e0b;
+    background: rgba(120, 53, 15, 0.45);
+  }
 }
 
 body.pass-page.theme-halloween .topbar-tag {
@@ -1451,9 +1505,11 @@ body.pass-page.theme-halloween .btn-ghost {
   border-color: rgba(167, 139, 250, 0.32);
   background: rgba(21, 12, 38, 0.86);
 }
-body.pass-page.theme-halloween .btn-ghost:hover {
-  border-color: #a78bfa;
-  background: rgba(64, 20, 118, 0.45);
+@media (hover: hover) and (pointer: fine) {
+  body.pass-page.theme-halloween .btn-ghost:hover {
+    border-color: #a78bfa;
+    background: rgba(64, 20, 118, 0.45);
+  }
 }
 
 body.pass-page.theme-tournament .topbar-tag {
@@ -1605,10 +1661,12 @@ html.light-mode body.theme-national .btn-3d.secondary {
   --btn-text: #880b13;
   box-shadow: 0 4px 14px rgba(185, 28, 28, 0.14);
 }
-html.light-mode body.theme-national .btn-3d.secondary:hover .btn-top {
-  background: #fde8e8;
-  border-color: #991b1b;
-  color: #7f1d1d;
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-national .btn-3d.secondary:hover .btn-top {
+    background: #fde8e8;
+    border-color: #991b1b;
+    color: #7f1d1d;
+  }
 }
 html.light-mode body.theme-national .nav nav .nav-pass,
 html.light-mode body.theme-national .footer-pass-link {
@@ -1616,11 +1674,13 @@ html.light-mode body.theme-national .footer-pass-link {
   border-color: rgba(185, 28, 28, 0.4);
   background: rgba(227, 10, 23, 0.1);
 }
-html.light-mode body.theme-national .nav nav .nav-pass:hover,
-html.light-mode body.theme-national .footer-pass-link:hover {
-  background: #E30A17;
-  border-color: #E30A17;
-  color: #ffffff;
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-national .nav nav .nav-pass:hover,
+  html.light-mode body.theme-national .footer-pass-link:hover {
+    background: #E30A17;
+    border-color: #E30A17;
+    color: #ffffff;
+  }
 }
 html.light-mode body.theme-national .spotlight-card,
 html.light-mode body.theme-national .panel-box {
@@ -1683,7 +1743,9 @@ html.light-mode body.theme-spring .btn-3d.primary {
   --btn-border: #166534;
   --btn-text: #ffffff;
 }
-html.light-mode body.theme-spring .btn-3d.primary:hover .btn-top { background: #16a34a; }
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-spring .btn-3d.primary:hover .btn-top { background: #16a34a; }
+}
 html.light-mode body.theme-spring .btn-3d.secondary {
   --btn-color: #effbf2;
   --btn-shadow: #98cfa9;
@@ -1691,10 +1753,12 @@ html.light-mode body.theme-spring .btn-3d.secondary {
   --btn-text: #14532d;
   box-shadow: 0 4px 14px rgba(21, 128, 61, 0.14);
 }
-html.light-mode body.theme-spring .btn-3d.secondary:hover .btn-top {
-  background: #dcf5e3;
-  border-color: #b45309;
-  color: #92400e;
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-spring .btn-3d.secondary:hover .btn-top {
+    background: #dcf5e3;
+    border-color: #b45309;
+    color: #92400e;
+  }
 }
 html.light-mode body.theme-spring .spotlight-card,
 html.light-mode body.theme-spring .panel-box {
@@ -1787,7 +1851,9 @@ html.light-mode body.theme-summer .btn-3d.primary {
   --btn-border: #ca8a04;
   --btn-text: #0c2233;
 }
-html.light-mode body.theme-summer .btn-3d.primary:hover .btn-top { background: #fde047; }
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-summer .btn-3d.primary:hover .btn-top { background: #fde047; }
+}
 html.light-mode body.theme-summer .btn-3d.secondary {
   --btn-color: #fffdf5;
   --btn-shadow: #cbb17a;
@@ -1795,10 +1861,12 @@ html.light-mode body.theme-summer .btn-3d.secondary {
   --btn-text: #0c4a6e;
   box-shadow: 0 4px 14px rgba(12, 74, 110, 0.12);
 }
-html.light-mode body.theme-summer .btn-3d.secondary:hover .btn-top {
-  background: #fef9c3;
-  border-color: #d97706;
-  color: #92400e;
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-summer .btn-3d.secondary:hover .btn-top {
+    background: #fef9c3;
+    border-color: #d97706;
+    color: #92400e;
+  }
 }
 html.light-mode body.theme-summer .nav nav .nav-pass,
 html.light-mode body.theme-summer .footer-pass-link {
@@ -1806,22 +1874,26 @@ html.light-mode body.theme-summer .footer-pass-link {
   border-color: rgba(7, 71, 112, 0.36);
   background: rgba(255, 253, 244, 0.8);
 }
-html.light-mode body.theme-summer .nav nav .nav-pass:hover,
-html.light-mode body.theme-summer .footer-pass-link:hover {
-  background: #0369a1;
-  border-color: #0369a1;
-  color: #ffffff;
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-summer .nav nav .nav-pass:hover,
+  html.light-mode body.theme-summer .footer-pass-link:hover {
+    background: #0369a1;
+    border-color: #0369a1;
+    color: #ffffff;
+  }
 }
 html.light-mode body.theme-summer .nav nav .nav-cta {
   color: #ffffff;
   border-color: #b45309;
   background: #c25e04;
 }
-html.light-mode body.theme-summer .nav nav .nav-cta:hover {
-  background: #9a3412;
-  border-color: #9a3412;
-  color: #ffffff;
-  filter: none;
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-summer .nav nav .nav-cta:hover {
+    background: #9a3412;
+    border-color: #9a3412;
+    color: #ffffff;
+    filter: none;
+  }
 }
 html.light-mode body.theme-summer .spotlight-card,
 html.light-mode body.theme-summer .panel-box {
@@ -1999,7 +2071,9 @@ html.light-mode body.theme-halloween .btn-3d.primary {
   --btn-border: #9a3412;
   --btn-text: #ffffff;
 }
-html.light-mode body.theme-halloween .btn-3d.primary:hover .btn-top { background: #ea580c; }
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-halloween .btn-3d.primary:hover .btn-top { background: #ea580c; }
+}
 html.light-mode body.theme-halloween .btn-3d.secondary {
   --btn-color: #f3ead9;
   --btn-shadow: #c2ae90;
@@ -2007,10 +2081,12 @@ html.light-mode body.theme-halloween .btn-3d.secondary {
   --btn-text: #3b0764;
   box-shadow: 0 4px 14px rgba(124, 45, 18, 0.14);
 }
-html.light-mode body.theme-halloween .btn-3d.secondary:hover .btn-top {
-  background: #faf4e8;
-  border-color: #9a3412;
-  color: #9a3412;
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-halloween .btn-3d.secondary:hover .btn-top {
+    background: #faf4e8;
+    border-color: #9a3412;
+    color: #9a3412;
+  }
 }
 html.light-mode body.theme-halloween .nav nav .nav-pass,
 html.light-mode body.theme-halloween .footer-pass-link {
@@ -2018,22 +2094,26 @@ html.light-mode body.theme-halloween .footer-pass-link {
   border-color: rgba(88, 28, 135, 0.36);
   background: rgba(88, 28, 135, 0.08);
 }
-html.light-mode body.theme-halloween .nav nav .nav-pass:hover,
-html.light-mode body.theme-halloween .footer-pass-link:hover {
-  background: #4c1d95;
-  border-color: #4c1d95;
-  color: #ffffff;
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-halloween .nav nav .nav-pass:hover,
+  html.light-mode body.theme-halloween .footer-pass-link:hover {
+    background: #4c1d95;
+    border-color: #4c1d95;
+    color: #ffffff;
+  }
 }
 html.light-mode body.theme-halloween .nav nav .nav-cta {
   background: #b84306;
   border-color: #b84306;
   color: #ffffff;
 }
-html.light-mode body.theme-halloween .nav nav .nav-cta:hover {
-  background: #9a3412;
-  border-color: #9a3412;
-  color: #ffffff;
-  filter: none;
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-halloween .nav nav .nav-cta:hover {
+    background: #9a3412;
+    border-color: #9a3412;
+    color: #ffffff;
+    filter: none;
+  }
 }
 html.light-mode body.theme-halloween .spotlight-card,
 html.light-mode body.theme-halloween .panel-box {
@@ -2088,11 +2168,13 @@ html.light-mode body.theme-campus .nav nav .nav-cta {
   border-color: #c2410c;
   color: #ffffff;
 }
-html.light-mode body.theme-campus .nav nav .nav-cta:hover {
-  background: #9a3412;
-  border-color: #9a3412;
-  color: #ffffff;
-  filter: none;
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-campus .nav nav .nav-cta:hover {
+    background: #9a3412;
+    border-color: #9a3412;
+    color: #ffffff;
+    filter: none;
+  }
 }
 html.light-mode body.theme-campus footer { background: #b4dbd6; }
 
@@ -2124,7 +2206,9 @@ html.light-mode body.theme-finals .btn-3d.primary {
   --btn-border: #1e5754;
   --btn-text: #ffffff;
 }
-html.light-mode body.theme-finals .btn-3d.primary:hover .btn-top { background: #33817c; }
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-finals .btn-3d.primary:hover .btn-top { background: #33817c; }
+}
 html.light-mode body.theme-finals .btn-3d.secondary {
   --btn-color: #f4f7f7;
   --btn-shadow: #c2d0d0;
@@ -2148,11 +2232,13 @@ html.light-mode body.theme-finals .nav nav .nav-cta {
   border-color: #2a6f6b;
   color: #ffffff;
 }
-html.light-mode body.theme-finals .nav nav .nav-cta:hover {
-  background: #1f5754;
-  border-color: #1f5754;
-  color: #ffffff;
-  filter: none;
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-finals .nav nav .nav-cta:hover {
+    background: #1f5754;
+    border-color: #1f5754;
+    color: #ffffff;
+    filter: none;
+  }
 }
 html.light-mode body.theme-finals footer { background: #d6e0e0; }
 html.light-mode body.pass-page.theme-finals .btn-primary {
@@ -2216,9 +2302,11 @@ html.light-mode body.theme-tournament .btn-3d.primary {
   --btn-border: #c99210;
   --btn-text: #fde047;
 }
-html.light-mode body.theme-tournament .btn-3d.primary:hover .btn-top {
-  background: #24221e;
-  color: #fef08a;
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-tournament .btn-3d.primary:hover .btn-top {
+    background: #24221e;
+    color: #fef08a;
+  }
 }
 html.light-mode body.theme-tournament .btn-3d.secondary {
   --btn-color: #f6f5f1;
@@ -2226,10 +2314,12 @@ html.light-mode body.theme-tournament .btn-3d.secondary {
   --btn-border: #181715;
   --btn-text: #161513;
 }
-html.light-mode body.theme-tournament .btn-3d.secondary:hover .btn-top {
-  background: #ffffff;
-  border-color: #c99210;
-  color: #8f6506;
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-tournament .btn-3d.secondary:hover .btn-top {
+    background: #ffffff;
+    border-color: #c99210;
+    color: #8f6506;
+  }
 }
 html.light-mode body.theme-tournament .nav nav .nav-pass,
 html.light-mode body.theme-tournament .footer-pass-link {
@@ -2237,32 +2327,36 @@ html.light-mode body.theme-tournament .footer-pass-link {
   border-color: rgba(20, 19, 17, 0.34);
   background: rgba(201, 146, 16, 0.14);
 }
-html.light-mode body.theme-tournament .nav nav .nav-pass:hover,
-html.light-mode body.theme-tournament .footer-pass-link:hover {
-  background: #161513;
-  border-color: #c99210;
-  color: #fde047;
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-tournament .nav nav .nav-pass:hover,
+  html.light-mode body.theme-tournament .footer-pass-link:hover {
+    background: #161513;
+    border-color: #c99210;
+    color: #fde047;
+  }
 }
 html.light-mode body.theme-tournament .nav nav .nav-cta {
   background: #161513;
   border-color: #c99210;
   color: #fde047;
 }
-html.light-mode body.theme-tournament .nav nav .nav-cta:hover {
-  background: #292621;
-  border-color: #eab308;
-  color: #fef08a;
-  filter: none;
-}
-html.light-mode body.theme-tournament .back-to-top:hover,
-html.light-mode body.theme-tournament .arrow:hover,
-html.light-mode body.theme-tournament .cal-nav:hover {
-  background: #161513;
-  border-color: #c99210;
-  color: #fde047;
-}
-html.light-mode body.theme-tournament .back-to-top:hover .btt-ring-progress {
-  stroke: #fde047;
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode body.theme-tournament .nav nav .nav-cta:hover {
+    background: #292621;
+    border-color: #eab308;
+    color: #fef08a;
+    filter: none;
+  }
+  html.light-mode body.theme-tournament .back-to-top:hover,
+  html.light-mode body.theme-tournament .arrow:hover,
+  html.light-mode body.theme-tournament .cal-nav:hover {
+    background: #161513;
+    border-color: #c99210;
+    color: #fde047;
+  }
+  html.light-mode body.theme-tournament .back-to-top:hover .btt-ring-progress {
+    stroke: #fde047;
+  }
 }
 html.light-mode body.theme-tournament footer { background: #cac8c0; }
 html.light-mode body.pass-page.theme-tournament .btn-primary {
@@ -2340,7 +2434,7 @@ body.theme-tournament .arena-spotlights { display: block; }
   top: -12%;
   width: 34vw;
   min-width: 240px;
-  height: 120vh;
+  height: 120svh;
   background: linear-gradient(180deg, rgba(251, 191, 36, 0.2) 0%, rgba(251, 191, 36, 0.05) 55%, transparent 88%);
   clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%);
   transform-origin: top center;
@@ -2408,7 +2502,7 @@ html.light-mode body.theme-spring .sun-orb {
   right: -6%;
   width: 19vw;
   min-width: 150px;
-  height: 125vh;
+  height: 125svh;
   background: linear-gradient(180deg, rgba(254, 249, 195, 0.24) 0%, rgba(134, 239, 172, 0.12) 52%, transparent 88%);
   clip-path: polygon(38% 0%, 62% 0%, 100% 100%, 0% 100%);
   transform-origin: top right;
@@ -2541,10 +2635,10 @@ html.light-mode body.theme-summer.summer-sunset .sea-caustics-a {
 /* Güneşin / Ayın suya düşen yumuşak eliptik yakamozu (keskin kenarsız) */
 .sea-yakamoz {
   position: absolute;
-  top: 8vh;
+  top: 8svh;
   right: clamp(8px, 3.5vw, 56px);
   width: clamp(160px, 24vw, 310px);
-  height: 56vh;
+  height: 56svh;
   border-radius: 50%;
   background: radial-gradient(ellipse 52% 68% at 50% 30%, rgba(224, 242, 254, 0.28), rgba(254, 243, 199, 0.14) 44%, rgba(56, 189, 248, 0.08) 64%, transparent 80%);
   filter: blur(16px);
@@ -2560,7 +2654,7 @@ html.light-mode body.theme-summer .sea-yakamoz {
   background: radial-gradient(ellipse 55% 68% at 50% 30%, rgba(254, 249, 195, 0.56), rgba(250, 204, 21, 0.16) 52%, transparent 78%);
 }
 html.light-mode body.theme-summer.summer-sunset .sea-yakamoz {
-  transform: translateY(10vh) scale(1.18);
+  transform: translateY(10svh) scale(1.18);
   background: radial-gradient(ellipse 58% 72% at 50% 34%, rgba(251, 146, 60, 0.44), rgba(244, 63, 94, 0.16) 52%, transparent 80%);
 }
 @keyframes yakamoz-shimmer {
@@ -2581,7 +2675,7 @@ html.light-mode body.theme-summer.summer-sunset .sea-yakamoz {
 }
 body.theme-summer .summer-sun { display: block; }
 html.light-mode body.theme-summer.summer-sunset .summer-sun {
-  transform: translateY(13vh) scale(1.14);
+  transform: translateY(13svh) scale(1.14);
   filter: hue-rotate(-24deg) saturate(1.45);
 }
 .summer-sun-halo {
@@ -2803,8 +2897,10 @@ html.light-mode .beach-props {
   transform-origin: center;
   transition: transform 0.35s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
-.beach-props-right:hover .sand-ball {
-  transform: translateY(-4px) rotate(18deg);
+@media (hover: hover) and (pointer: fine) {
+  .beach-props-right:hover .sand-ball {
+    transform: translateY(-4px) rotate(18deg);
+  }
 }
 .beach-props-right.is-bouncing .sand-ball {
   animation: sand-ball-kick 0.65s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
@@ -3126,21 +3222,33 @@ body.theme-nov10 .season-widget.sw-monumental {
   white-space: nowrap;
   transition: transform 0.16s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)), background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
-.sw-btn:hover,
 .sw-btn.is-active {
   transform: translateY(-1px);
   background: var(--orange);
   border-color: var(--orange);
   color: #ffffff;
 }
+@media (hover: hover) and (pointer: fine) {
+  .sw-btn:hover {
+    transform: translateY(-1px);
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #ffffff;
+  }
+}
 html.light-mode .sw-btn {
   background: rgba(255, 255, 255, 0.72);
   color: var(--text);
 }
-html.light-mode .sw-btn:hover,
 html.light-mode .sw-btn.is-active {
   background: var(--orange);
   color: #ffffff;
+}
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode .sw-btn:hover {
+    background: var(--orange);
+    color: #ffffff;
+  }
 }
 
 /* Göz Hizasında Temaya Özgü Etkileşimli Araç (Final: Pomodoro, Halloween: Fener Modu) */
@@ -3217,20 +3325,32 @@ html.light-mode body.theme-finals .hero-stage-tool {
   white-space: nowrap;
   transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease, box-shadow 0.2s ease;
 }
-.dock-btn:hover,
 .dock-btn.is-active {
   background: var(--orange);
   border-color: var(--orange);
   color: #ffffff;
   transform: translateY(-1px);
 }
+@media (hover: hover) and (pointer: fine) {
+  .dock-btn:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+}
 html.light-mode .dock-btn {
   background: rgba(255, 255, 255, 0.8);
 }
-html.light-mode .dock-btn:hover,
 html.light-mode .dock-btn.is-active {
   background: var(--orange);
   color: #ffffff;
+}
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode .dock-btn:hover {
+    background: var(--orange);
+    color: #ffffff;
+  }
 }
 /* Cadılar Bayramı: Dikkat Çeken Parlayan Fener Anahtarı */
 body.theme-halloween .hero-stage-tool {
@@ -3256,11 +3376,17 @@ html.light-mode body.theme-halloween .hero-stage-tool .dock-btn {
   border-color: rgba(88, 28, 135, 0.42);
   color: #3b0764;
 }
-body.theme-halloween .hero-stage-tool .dock-btn:hover,
 body.theme-halloween .hero-stage-tool .dock-btn.is-active {
   background: #ea580c;
   border-color: #fb923c;
   color: #ffffff;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.theme-halloween .hero-stage-tool .dock-btn:hover {
+    background: #ea580c;
+    border-color: #fb923c;
+    color: #ffffff;
+  }
 }
 @keyframes lantern-pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(255, 122, 24, 0.36), 0 12px 28px rgba(0, 0, 0, 0.42); }
@@ -3290,11 +3416,13 @@ body.theme-halloween .hero-stage-tool .dock-btn.is-active {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
   transition: transform 0.18s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)), background 0.2s ease, border-color 0.2s ease;
 }
-.meadow-plant-btn:hover {
-  transform: translateY(-2px);
-  background: #15803d;
-  border-color: #fde047;
-  color: #ffffff;
+@media (hover: hover) and (pointer: fine) {
+  .meadow-plant-btn:hover {
+    transform: translateY(-2px);
+    background: #15803d;
+    border-color: #fde047;
+    color: #ffffff;
+  }
 }
 html.light-mode .meadow-plant-btn {
   background: rgba(246, 253, 248, 0.95);
@@ -3302,9 +3430,11 @@ html.light-mode .meadow-plant-btn {
   color: #14532d;
   box-shadow: 0 6px 16px rgba(20, 83, 45, 0.14);
 }
-html.light-mode .meadow-plant-btn:hover {
-  background: #15803d;
-  color: #ffffff;
+@media (hover: hover) and (pointer: fine) {
+  html.light-mode .meadow-plant-btn:hover {
+    background: #15803d;
+    color: #ffffff;
+  }
 }
 
 /* Hoş Geldin Kampüs: Sade 4 Adımlı ESOGÜ Hızlı Başlangıç Kartı */
@@ -3370,14 +3500,16 @@ html.light-mode .campus-step-card {
   background: rgba(255, 255, 255, 0.78);
   border-color: rgba(15, 118, 110, 0.22);
 }
-.campus-step-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--orange);
-  background: rgba(251, 146, 60, 0.1);
-}
-html.light-mode .campus-step-card:hover {
-  background: #ffffff;
-  border-color: var(--orange);
+@media (hover: hover) and (pointer: fine) {
+  .campus-step-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--orange);
+    background: rgba(251, 146, 60, 0.1);
+  }
+  html.light-mode .campus-step-card:hover {
+    background: #ffffff;
+    border-color: var(--orange);
+  }
 }
 .campus-step-num {
   flex-shrink: 0;
@@ -3395,13 +3527,15 @@ html.light-mode .campus-step-card:hover {
   justify-content: center;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
-.campus-step-card:hover .campus-step-num {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: #090c19;
-}
-html.light-mode .campus-step-card:hover .campus-step-num {
-  color: #ffffff;
+@media (hover: hover) and (pointer: fine) {
+  .campus-step-card:hover .campus-step-num {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #090c19;
+  }
+  html.light-mode .campus-step-card:hover .campus-step-num {
+    color: #ffffff;
+  }
 }
 .campus-step-body {
   flex: 1;
@@ -3436,8 +3570,10 @@ html.light-mode .campus-step-card:hover .campus-step-num {
   flex-shrink: 0;
   transition: transform 0.18s ease;
 }
-.campus-step-card:hover .campus-step-arrow {
-  transform: translate(2px, -2px);
+@media (hover: hover) and (pointer: fine) {
+  .campus-step-card:hover .campus-step-arrow {
+    transform: translate(2px, -2px);
+  }
 }
 @media (max-width: 560px) {
   .campus-grid {

@@ -30,14 +30,19 @@
   function closeMenu(restoreFocus = false) {
     if (!navEl.classList.contains('open')) return;
     navEl.classList.remove('open');
+    document.body.classList.remove('menu-open');
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-label', 'Menüyü aç');
     if (restoreFocus) menuBtn.focus();
   }
   menuBtn.addEventListener('click', () => {
     const open = navEl.classList.toggle('open');
+    document.body.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1024 && navEl.classList.contains('open')) closeMenu(false);
   });
   navEl.addEventListener('click', () => closeMenu(false));
   document.addEventListener('click', e => {
@@ -64,6 +69,7 @@
   announcements.forEach((a, i) => {
     const hasLink = Boolean(a.link);
     const hasImg = Boolean(a.image);
+    const slideTitle = a.title || 'Duyuru';
     const slide = el('div', {
       class: 'slide' + (hasLink ? ' clickable' : '') + (hasImg ? '' : ' slide--no-media'),
       role: 'group',
@@ -72,24 +78,29 @@
     });
 
     if (hasImg) {
-      const imgAttrs = { class: 'slide-img', src: a.image, alt: a.alt || a.title };
+      const imgAttrs = { class: 'slide-img', src: a.image, alt: a.alt || slideTitle };
       if (a.width) imgAttrs.width = a.width;
       if (a.height) imgAttrs.height = a.height;
       const img = el('img', imgAttrs);
       if (i > 0) img.loading = 'lazy';
+      img.addEventListener('error', () => {
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = '1';
+        img.src = 'img/genelduyuru.webp';
+      });
       slide.appendChild(el('div', { class: 'slide-media' }, [img]));
     }
     const ctaText = a.linkText || 'Detaylar';
     slide.appendChild(el('div', { class: 'slide-text' }, [
       a.tag ? el('span', { class: 'tag', text: a.tag }) : null,
-      el('h3', { text: a.title }),
-      a.text ? el('p', { text: a.text }) : null,
+      el('h3', { text: slideTitle, title: slideTitle }),
+      a.text ? el('p', { text: a.text, title: a.text }) : null,
       hasLink ? el('a', {
         class: 'btn-3d primary slide-cta',
         href: a.link,
         target: '_blank',
         rel: 'noopener',
-        'aria-label': `${a.title} — ${ctaText}`
+        'aria-label': `${slideTitle} — ${ctaText}`
       }, [
         el('span', { class: 'btn-top' }, [
           document.createTextNode(ctaText),
@@ -103,21 +114,27 @@
   const count = announcements.length;
   if (count === 0) {
     document.getElementById('duyurular').hidden = true;
+    const navAnnouncements = document.querySelector('#menu a[href="#duyurular"]');
+    if (navAnnouncements) navAnnouncements.hidden = true;
   } else {
     let index = 0, timer;
     let isHoverPaused = false;
+    let isFocusPaused = false;
+    let isHiddenPaused = false;
+    let isTouchPaused = false;
     let isUserPaused = reducedMotion;
 
     const dots = announcements.map((_, i) => {
       const b = el('button', { type: 'button', 'aria-label': `Duyuru ${i + 1}` }, [
         el('span', { class: 'dot-track', 'aria-hidden': 'true' })
       ]);
-      b.addEventListener('click', () => { go(i, true, 'click'); restart(); });
+      b.addEventListener('click', () => { go(i, true, 'click'); restart(false); });
       dotsEl.appendChild(b);
       return b;
     });
 
-    const isPausedNow = () => isUserPaused || isHoverPaused;
+    const isPausedNow = () =>
+      isUserPaused || isHoverPaused || isFocusPaused || isHiddenPaused || isTouchPaused;
 
     const triggerDotFill = () => {
       dots.forEach(d => d.classList.remove('is-filling'));
@@ -140,19 +157,6 @@
       pauseBtn.setAttribute('aria-pressed', String(isUserPaused));
     };
 
-    const pauseSlider = () => {
-      isHoverPaused = true;
-      clearInterval(timer);
-      slider.classList.add('is-paused');
-    };
-    const resumeSlider = () => {
-      isHoverPaused = false;
-      if (!isUserPaused) {
-        slider.classList.remove('is-paused');
-        restart();
-      }
-    };
-
     const go = (i, manual = false, source = 'auto') => {
       index = (i + count) % count;
       track.classList.toggle('is-keyboard', source === 'keyboard');
@@ -166,17 +170,31 @@
       Array.from(track.children).forEach((s, n) => s.toggleAttribute('inert', n !== index));
       if (counterEl) counterEl.textContent = `${index + 1} / ${count}`;
       if (manual && liveEl && announcements[index]) {
-        liveEl.textContent = `Duyuru ${index + 1} / ${count}: ${announcements[index].title}`;
+        liveEl.textContent = `Duyuru ${index + 1} / ${count}: ${announcements[index].title || 'Duyuru'}`;
       }
       triggerDotFill();
     };
-    const restart = () => {
+
+    const restart = (retriggerFill = false) => {
       clearInterval(timer);
+      timer = null;
       if (count > 1 && !isPausedNow() && !reducedMotion) {
-        triggerDotFill();
+        if (retriggerFill) triggerDotFill();
         timer = setInterval(() => go(index + 1, false, 'auto'), 6000);
       }
     };
+
+    const syncPauseState = (retriggerOnResume = true) => {
+      const paused = isPausedNow();
+      slider.classList.toggle('is-paused', paused);
+      if (paused) {
+        clearInterval(timer);
+        timer = null;
+      } else {
+        restart(retriggerOnResume);
+      }
+    };
+
     if (count < 2 && controlsEl) controlsEl.hidden = true;
 
     if (pauseBtn) {
@@ -186,31 +204,39 @@
         syncPauseBtn();
         if (isUserPaused) {
           clearInterval(timer);
+          timer = null;
           slider.classList.add('is-paused');
           dots.forEach(d => d.classList.remove('is-filling'));
         } else {
-          slider.classList.toggle('is-paused', isHoverPaused);
-          restart();
+          // Kullanıcı açıkça oynat'a bastığında buton odağının slaytı kilitlemesini önle
+          isFocusPaused = false;
+          syncPauseState(true);
         }
       });
     }
 
-    slider.querySelector('.prev').addEventListener('click', () => { go(index - 1, true, 'click'); restart(); });
-    slider.querySelector('.next').addEventListener('click', () => { go(index + 1, true, 'click'); restart(); });
+    slider.querySelector('.prev').addEventListener('click', () => { go(index - 1, true, 'click'); restart(false); });
+    slider.querySelector('.next').addEventListener('click', () => { go(index + 1, true, 'click'); restart(false); });
     slider.setAttribute('tabindex', '0');
     slider.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1, true, 'keyboard'); restart(); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1, true, 'keyboard'); restart(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1, true, 'keyboard'); restart(false); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1, true, 'keyboard'); restart(false); }
     });
-    slider.addEventListener('mouseenter', pauseSlider);
-    slider.addEventListener('mouseleave', resumeSlider);
-    slider.addEventListener('focusin', pauseSlider);
+    slider.addEventListener('mouseenter', () => { isHoverPaused = true; syncPauseState(false); });
+    slider.addEventListener('mouseleave', () => { isHoverPaused = false; syncPauseState(true); });
+    slider.addEventListener('focusin', () => { isFocusPaused = true; syncPauseState(false); });
     slider.addEventListener('focusout', e => {
-      if (!slider.contains(e.relatedTarget)) resumeSlider();
+      if (!slider.contains(e.relatedTarget)) {
+        isFocusPaused = false;
+        syncPauseState(true);
+      }
     });
-    document.addEventListener('visibilitychange', () => document.hidden ? pauseSlider() : resumeSlider());
+    document.addEventListener('visibilitychange', () => {
+      isHiddenPaused = document.hidden;
+      syncPauseState(!document.hidden);
+    });
 
-    // 1:1 Dokunmatik Sürükleme (Eksen Kilidi, Uç Sürtünmesi, Hız Bazlı Geçiş)
+    // 1:1 Dokunmatik Sürükleme (Kenar Koruması, Net Eksen Kilidi, Uç Sürtünmesi, Hız Bazlı Geçiş)
     const viewportEl = slider.querySelector('.slider-viewport') || slider;
     let startX = null;
     let startY = null;
@@ -228,12 +254,15 @@
 
     viewportEl.addEventListener('touchstart', e => {
       if (count < 2 || e.touches.length !== 1) return;
-      startX = e.touches[0].clientX;
+      const touchX = e.touches[0].clientX;
+      if (touchX < 20 || touchX > window.innerWidth - 20) return;
+      startX = touchX;
       startY = e.touches[0].clientY;
       startTime = performance.now();
       lastDx = 0;
       dragAxis = null;
-      pauseSlider();
+      isTouchPaused = true;
+      syncPauseState(false);
     }, { passive: true });
 
     viewportEl.addEventListener('touchmove', e => {
@@ -242,13 +271,15 @@
       const dy = e.touches[0].clientY - startY;
 
       if (dragAxis === null) {
-        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-        if (Math.abs(dx) > Math.abs(dy)) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.25) {
           dragAxis = 'x';
           track.classList.remove('is-keyboard');
           track.classList.add('is-dragging');
-        } else {
+        } else if (Math.abs(dy) >= 10) {
           dragAxis = 'y';
+          return;
+        } else {
           return;
         }
       }
@@ -267,6 +298,7 @@
       const dx = lastDx;
       const elapsed = Math.max(1, performance.now() - startTime);
       const velocity = Math.abs(dx) / elapsed;
+      let didNavigate = false;
 
       track.classList.remove('is-dragging');
       startX = null;
@@ -279,25 +311,45 @@
         const shouldAdvance = !cancelled && (Math.abs(dx) > 48 || velocity > 0.3);
         if (shouldAdvance && dx < 0 && index < count - 1) {
           go(index + 1, true, 'touch');
+          didNavigate = true;
         } else if (shouldAdvance && dx > 0 && index > 0) {
           go(index - 1, true, 'touch');
+          didNavigate = true;
         } else {
           track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
         }
       }
-      resumeSlider();
+      isTouchPaused = false;
+      syncPauseState(!didNavigate);
     };
 
     viewportEl.addEventListener('touchend', () => finishDrag(false));
     viewportEl.addEventListener('touchcancel', () => finishDrag(true));
-    go(0, false, 'auto'); restart();
+    go(0, false, 'auto');
+    restart(false);
   }
 
   // ==========================================================================
   // Turnuva & Etkinlik Takvimi + Hero Sıradaki Etkinlik Kartı
   // ==========================================================================
-  const events = (typeof EVENTS !== 'undefined' ? EVENTS : []).slice()
-    .sort((a, b) => new Date(a.date) - new Date(b.date));
+  function parseEventDate(raw) {
+    const str = String(raw || '').trim();
+    if (!str) return null;
+    const hasTime = str.includes('T');
+    let d;
+    if (!hasTime) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+      d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 23, 59, 59, 999) : new Date(str);
+    } else {
+      d = new Date(str);
+    }
+    if (Number.isNaN(d.getTime())) return null;
+    return { date: d, hasTime };
+  }
+
+  const events = (typeof EVENTS !== 'undefined' && Array.isArray(EVENTS) ? EVENTS : [])
+    .filter(ev => ev && !Number.isNaN(new Date(ev.date).getTime()) && parseEventDate(ev.date) !== null)
+    .sort((a, b) => parseEventDate(a.date).date - parseEventDate(b.date).date);
 
   if (events.length) {
     const calEl = document.getElementById('etkinlikler');
@@ -314,9 +366,6 @@
     const eventsList = document.getElementById('calendar-events-list');
 
     const GAME_LABELS = { lol: 'LoL', val: 'VALORANT', tft: 'TFT', gen: 'Genel' };
-    const firstDate = new Date(events[0].date);
-    let viewYear = firstDate.getFullYear();
-    let viewMonth = firstDate.getMonth();
     let selectedDateKey = null;
     let selectedGameCode = null;
 
@@ -346,12 +395,20 @@
       const now = new Date();
       const diffMs = d.getTime() - now.getTime();
       if (Number.isNaN(diffMs)) return null;
-      if (diffMs < -3 * 3600000) return { cls: 'cd-past', text: 'Tamamlandı', isPast: true };
-      if (diffMs <= 0) return { cls: 'cd-live', text: 'Canlı', isPast: false };
 
       const startDay = new Date(d.getFullYear(), d.getMonth(), d.getDate());
       const todayDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const dayDiff = Math.round((startDay - todayDay) / 86400000);
+
+      if (!hasTime) {
+        if (dayDiff < 0) return { cls: 'cd-past', text: 'Tamamlandı', isPast: true };
+        if (dayDiff === 0) return { cls: 'cd-soon', text: 'Bugün', isPast: false };
+        if (dayDiff === 1) return { cls: 'cd-soon', text: 'Yarın', isPast: false };
+        return { cls: 'cd-upcoming', text: `${dayDiff} gün kaldı`, isPast: false };
+      }
+
+      if (diffMs < -3 * 3600000) return { cls: 'cd-past', text: 'Tamamlandı', isPast: true };
+      if (diffMs <= 0) return { cls: 'cd-live', text: 'Canlı', isPast: false };
 
       if (dayDiff === 0) {
         const hrs = Math.floor(diffMs / 3600000);
@@ -365,53 +422,58 @@
       if (dayDiff === 1) {
         return {
           cls: 'cd-soon',
-          text: hasTime ? `Yarın, ${fmtTime.format(d)}` : 'Yarın',
+          text: `Yarın, ${fmtTime.format(d)}`,
           isPast: false
         };
       }
       return { cls: 'cd-upcoming', text: `${dayDiff} gün kaldı`, isPast: false };
     }
 
-    // Hero içinde yumuşak, tema uyumlu "Sıradaki Etkinlik" kartını doldur
-    if (heroNextEl) {
-      const upcoming = events.find(ev => {
-        const meta = getCountdownMeta(new Date(ev.date), String(ev.date).includes('T'));
-        return meta && !meta.isPast;
-      });
-      if (upcoming) {
-        const ud = new Date(upcoming.date);
-        const hasTime = String(upcoming.date).includes('T');
-        const meta = getCountdownMeta(ud, hasTime);
-        const kickerText = meta ? `Sıradaki etkinlik (${meta.text})` : 'Sıradaki etkinlik';
-        const subParts = [
-          hasTime ? fmtTime.format(ud) : null,
-          upcoming.place || null
-        ].filter(Boolean);
+    const upcoming = events.find(ev => {
+      const parsed = parseEventDate(ev.date);
+      const meta = parsed ? getCountdownMeta(parsed.date, parsed.hasTime) : null;
+      return meta && !meta.isPast;
+    });
+    const firstDate = parseEventDate((upcoming || events[0]).date).date;
+    let viewYear = firstDate.getFullYear();
+    let viewMonth = firstDate.getMonth();
 
-        heroNextEl.innerHTML = '';
-        heroNextEl.appendChild(el('span', { class: 'hne-date' }, [
-          el('b', { text: String(ud.getDate()) }),
-          el('span', { text: fmtMonthShort.format(ud) })
-        ]));
-        heroNextEl.appendChild(el('span', { class: 'hne-body' }, [
-          el('span', { class: 'hne-kicker' }, [
-            el('span', { class: 'hne-dot', 'aria-hidden': 'true' }),
-            document.createTextNode(kickerText)
-          ]),
-          el('span', { class: 'hne-title', text: upcoming.title }),
-          subParts.length ? el('span', { class: 'hne-place', text: subParts.join(' — ') }) : null
-        ]));
-        const arrowIcon = icon('arrow');
-        arrowIcon.classList.add('hne-arrow');
-        heroNextEl.appendChild(arrowIcon);
-        heroNextEl.hidden = false;
-      }
+    // Hero içinde yumuşak, tema uyumlu "Sıradaki Etkinlik" kartını doldur
+    if (heroNextEl && upcoming) {
+      const parsedUp = parseEventDate(upcoming.date);
+      const ud = parsedUp.date;
+      const hasTime = parsedUp.hasTime;
+      const meta = getCountdownMeta(ud, hasTime);
+      const kickerText = meta ? `Sıradaki etkinlik (${meta.text})` : 'Sıradaki etkinlik';
+      const subParts = [
+        hasTime ? fmtTime.format(ud) : null,
+        upcoming.place || null
+      ].filter(Boolean);
+      const placeSummary = subParts.join(' — ');
+
+      heroNextEl.innerHTML = '';
+      heroNextEl.appendChild(el('span', { class: 'hne-date' }, [
+        el('b', { text: String(ud.getDate()) }),
+        el('span', { text: fmtMonthShort.format(ud) })
+      ]));
+      heroNextEl.appendChild(el('span', { class: 'hne-body' }, [
+        el('span', { class: 'hne-kicker' }, [
+          el('span', { class: 'hne-dot', 'aria-hidden': 'true' }),
+          document.createTextNode(kickerText)
+        ]),
+        el('span', { class: 'hne-title', text: upcoming.title, title: upcoming.title }),
+        placeSummary ? el('span', { class: 'hne-place', text: placeSummary, title: placeSummary }) : null
+      ]));
+      const arrowIcon = icon('arrow');
+      arrowIcon.classList.add('hne-arrow');
+      heroNextEl.appendChild(arrowIcon);
+      heroNextEl.hidden = false;
     }
 
     // Etkinlikleri tarihlere göre haritala
     const eventsByDate = {};
     events.forEach(ev => {
-      const key = toKey(new Date(ev.date));
+      const key = toKey(parseEventDate(ev.date).date);
       if (!eventsByDate[key]) eventsByDate[key] = [];
       eventsByDate[key].push(ev);
     });
@@ -422,7 +484,7 @@
         list = list.filter(ev => (ev.gameCode || 'gen') === selectedGameCode);
       }
       if (selectedDateKey) {
-        list = list.filter(ev => toKey(new Date(ev.date)) === selectedDateKey);
+        list = list.filter(ev => toKey(parseEventDate(ev.date).date) === selectedDateKey);
       }
       return list;
     }
@@ -505,7 +567,7 @@
 
         if (hasMatch) {
           const dotsWrap = el('span', { class: 'cal-dots', 'aria-hidden': 'true' });
-          dayEvents.forEach(ev => {
+          dayEvents.slice(0, 3).forEach(ev => {
             const code = ev.gameCode || 'gen';
             dotsWrap.appendChild(el('span', { class: `dot dot-${code}` }));
           });
@@ -527,7 +589,12 @@
           const pool = selectedGameCode
             ? events.filter(ev => (ev.gameCode || 'gen') === selectedGameCode)
             : events;
-          const jumpTarget = pool.length ? new Date(pool[0].date) : firstDate;
+          const poolUpcoming = pool.find(ev => {
+            const p = parseEventDate(ev.date);
+            const m = p ? getCountdownMeta(p.date, p.hasTime) : null;
+            return m && !m.isPast;
+          });
+          const jumpTarget = pool.length ? parseEventDate((poolUpcoming || pool[0]).date).date : firstDate;
           monthEmptyEl.innerHTML = '';
           monthEmptyEl.appendChild(el('span', {
             text: selectedGameCode && pool.length === 0
@@ -555,11 +622,22 @@
       }
     }
 
-    // Google Takvim bağlantısı üretici (UTC biçimi: YYYYMMDDTHHMMSSZ)
+    // Google Takvim bağlantısı üretici (saatli: UTC, saatsiz: tüm gün YYYYMMDD/YYYYMMDD+1)
     function buildGoogleCalUrl(ev) {
-      const start = new Date(ev.date);
-      const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
-      const fmtUtc = dt => dt.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+      const parsed = parseEventDate(ev.date);
+      if (!parsed) return '#etkinlikler';
+      let datesParam;
+      if (!parsed.hasTime) {
+        const startDay = new Date(parsed.date.getFullYear(), parsed.date.getMonth(), parsed.date.getDate());
+        const nextDay = new Date(startDay.getFullYear(), startDay.getMonth(), startDay.getDate() + 1);
+        const fmtAllDay = dt => `${dt.getFullYear()}${String(dt.getMonth() + 1).padStart(2, '0')}${String(dt.getDate()).padStart(2, '0')}`;
+        datesParam = `${fmtAllDay(startDay)}/${fmtAllDay(nextDay)}`;
+      } else {
+        const start = parsed.date;
+        const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
+        const fmtUtc = dt => dt.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+        datesParam = `${fmtUtc(start)}/${fmtUtc(end)}`;
+      }
       const detailsParts = [];
       if (ev.game) detailsParts.push(`Oyun: ${ev.game}`);
       if (ev.prize) detailsParts.push(`Ödül: ${ev.prize}`);
@@ -568,7 +646,7 @@
       const params = new URLSearchParams({
         action: 'TEMPLATE',
         text: ev.title,
-        dates: `${fmtUtc(start)}/${fmtUtc(end)}`,
+        dates: datesParam,
         details: detailsParts.join('\n'),
         location: ev.place || ''
       });
@@ -597,8 +675,10 @@
       }
 
       items.forEach(ev => {
-        const d = new Date(ev.date);
-        const hasTime = String(ev.date).includes('T');
+        const parsed = parseEventDate(ev.date);
+        if (!parsed) return;
+        const d = parsed.date;
+        const hasTime = parsed.hasTime;
         const code = ev.gameCode || 'gen';
 
         const placeEl = ev.place
@@ -723,11 +803,10 @@
   // ==========================================================================
   // Sıkça Sorulan Sorular (SSS Akordeon)
   // ==========================================================================
-  const faqs = typeof FAQS !== 'undefined' ? FAQS : [];
+  const faqs = typeof FAQS !== 'undefined' && Array.isArray(FAQS) ? FAQS : [];
   const faqSection = document.getElementById('sss');
   const faqList = document.getElementById('faq-list');
   if (faqSection && faqList && faqs.length) {
-    const faqItems = [];
     faqs.forEach((item, i) => {
       const btnId = `faq-btn-${i}`;
       const panelId = `faq-panel-${i}`;
@@ -762,21 +841,17 @@
 
       btn.addEventListener('click', () => {
         const willOpen = !card.classList.contains('open');
-        faqItems.forEach(({ card: c, btn: b }) => {
-          c.classList.remove('open');
-          b.setAttribute('aria-expanded', 'false');
-        });
-        if (willOpen) {
-          card.classList.add('open');
-          btn.setAttribute('aria-expanded', 'true');
-        }
+        card.classList.toggle('open', willOpen);
+        btn.setAttribute('aria-expanded', String(willOpen));
       });
 
-      faqItems.push({ card, btn });
       faqList.appendChild(card);
     });
 
     faqSection.hidden = false;
+  } else {
+    const navFaq = document.querySelector('#menu a[href="#sss"]');
+    if (navFaq) navFaq.hidden = true;
   }
 
   // ==========================================================================
@@ -974,7 +1049,7 @@
 
   function positionNavPill(targetLink) {
     if (!navPill || !navEl) return;
-    if (window.innerWidth <= 860 || !targetLink || targetLink.hidden || targetLink.offsetWidth === 0) {
+    if (window.innerWidth <= 1024 || !targetLink || targetLink.hidden || targetLink.offsetWidth === 0) {
       navPill.classList.remove('is-visible');
       return;
     }

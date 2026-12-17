@@ -94,12 +94,28 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
 
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
 a,
 button,
 summary,
 [role="button"] {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
+}
+
+button,
+[role="button"],
+.nav nav a,
+.hub-btn,
+.slide-cta,
+.hero-next-event {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 /* Mobilde taşan dekoratif elemanlara karşı yatay kaydırma koruması (sticky uyumlu) */

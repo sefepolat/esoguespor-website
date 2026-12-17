@@ -20,6 +20,11 @@ body {
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
 }
+body.pass-page {
+  overscroll-behavior-y: none;
+  min-height: 100svh;
+  min-height: 100dvh;
+}
 
 .bg-grid-parallax {
   position: fixed;
@@ -322,7 +327,8 @@ html.light-mode .lookup-error strong {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   padding: 8px 12px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.03);
@@ -355,6 +361,10 @@ html.light-mode .lookup-error strong {
 }
 .link-danger:active {
   transform: scale(0.96);
+}
+.link-danger.is-confirming {
+  color: #fecaca;
+  font-weight: 700;
 }
 @media (hover: hover) and (pointer: fine) {
   .link-danger:hover {
@@ -408,6 +418,17 @@ html.light-mode .lookup-error strong {
 .btn-primary:active {
   transform: translateY(3px);
   box-shadow: 0 2px 0 #a3541d, 0 6px 14px rgba(244, 162, 97, 0.2);
+}
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+.error-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 /* Yükleniyor */
@@ -688,7 +709,7 @@ html.light-mode .lookup-error strong {
 }
 .passive-watermark span {
   font-family: var(--font-clash);
-  font-size: 2.1rem;
+  font-size: clamp(1.2rem, 6vw, 2.1rem);
   font-weight: 700;
   letter-spacing: 0.14em;
   color: rgba(239, 68, 68, 0.28);
@@ -698,6 +719,8 @@ html.light-mode .lookup-error strong {
   transform: rotate(-16deg);
   background: rgba(12, 8, 11, 0.45);
   backdrop-filter: blur(1px);
+  max-width: 92%;
+  text-align: center;
 }
 
 /* Kart İçerik Alanı */
@@ -711,7 +734,8 @@ html.light-mode .lookup-error strong {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px 12px;
   margin-bottom: 20px;
 }
 
@@ -746,6 +770,7 @@ html.light-mode .lookup-error strong {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  max-width: 100%;
   padding: 6px 11px;
   border-radius: 999px;
   background: var(--badge-bg);
@@ -757,6 +782,17 @@ html.light-mode .lookup-error strong {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#tierIcon {
+  display: inline-flex;
+  flex: none;
+}
+#memberRole {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .tier-badge svg {
   width: 14px;
@@ -807,6 +843,8 @@ html.light-mode .lookup-error strong {
 .member-nick {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
+  max-width: 100%;
   gap: 6px;
   font-family: var(--font-mono);
   font-size: 0.85rem;
@@ -816,6 +854,10 @@ html.light-mode .lookup-error strong {
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   padding: 4px 10px;
   border-radius: 8px;
+}
+#memberNick {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .member-tier-sub {
@@ -853,10 +895,11 @@ html.light-mode .lookup-error strong {
 
 .meta-cell__value {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: clamp(0.68rem, 2.6vw, 0.82rem);
   font-weight: 700;
+  line-height: 1.25;
   color: var(--text);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .status-pill--active,
@@ -884,7 +927,8 @@ html.light-mode .lookup-error strong {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 6px 10px;
   padding: 9px 12px;
   border-radius: 11px;
   background: rgba(var(--accent-rgb), 0.09);
@@ -963,6 +1007,11 @@ html.light-mode .lookup-error strong {
   padding: 8px;
   border-radius: 14px;
   background: #ffffff;
+  color: #090c19;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-align: center;
+  word-break: break-all;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   display: flex;
   align-items: center;
@@ -1060,19 +1109,30 @@ html.light-mode .lookup-error strong {
 
 @media (max-width: 420px) {
   .pass-topbar {
-    padding: calc(14px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) 14px calc(16px + env(safe-area-inset-left, 0px));
+    padding: calc(12px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) 10px calc(16px + env(safe-area-inset-left, 0px));
   }
-  .card-header { flex-wrap: wrap; row-gap: 10px; }
-  .card-body { padding: 18px 16px 14px; }
-  .card-qr-section { padding: 10px 16px 18px; gap: 12px; }
+  .pass-main {
+    padding: 8px 14px 32px;
+    gap: 12px;
+  }
+  .panel-box {
+    padding: 18px 16px;
+  }
+  .panel-desc {
+    margin-bottom: 14px;
+  }
+  .card-header { margin-bottom: 14px; }
+  .card-body { padding: 15px 16px 14px; }
+  .member-identity { padding: 13px 14px; margin-bottom: 12px; }
+  .meta-grid { margin-bottom: 12px; }
+  .card-qr-section { padding: 10px 16px 16px; gap: 12px; }
   .qr-frame { width: 102px; height: 102px; padding: 7px; }
   .member-name { font-size: 1.42rem; }
-  .meta-cell__value { font-size: 0.74rem; }
 }
 @media (max-width: 380px) {
   .pass-topbar {
     gap: 8px;
-    padding: calc(12px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) 12px calc(12px + env(safe-area-inset-left, 0px));
+    padding: calc(12px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) 10px calc(12px + env(safe-area-inset-left, 0px));
   }
   .back-link { gap: 7px; font-size: 0.84rem; min-width: 0; }
   .back-link img { width: 28px; height: 28px; flex: none; }
@@ -1081,6 +1141,13 @@ html.light-mode .lookup-error strong {
     font-size: 0.64rem;
     letter-spacing: 0.06em;
     padding: 5px 8px;
+  }
+  .card-actions {
+    grid-template-columns: 1fr;
+  }
+  .card-qr-section {
+    flex-direction: column;
+    text-align: center;
   }
 }
 @media (max-width: 360px) {
