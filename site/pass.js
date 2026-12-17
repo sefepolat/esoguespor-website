@@ -130,6 +130,8 @@
   ]);
   const FORGET_DEFAULT_LABEL = "Çıkış Yap / Farklı Kart";
   const FORGET_CONFIRM_LABEL = "Emin misin? Tekrar dokun";
+  const LOOKUP_SUBMIT_DEFAULT_LABEL = "Kartımı Aç";
+  const LOOKUP_SUBMIT_LOADING_LABEL = "Kontrol Ediliyor…";
 
   const urlParams = new URLSearchParams(window.location.search);
   let isVerifyMode = urlParams.get("verify") === "1";
@@ -142,10 +144,15 @@
   let reqSeq = 0;
   let forgetConfirmArmed = false;
   let forgetConfirmTimer = null;
+  let lookupErrorAnim = null;
 
   function setLookupSubmitting(submitting) {
     if (els.lookupSubmitBtn) {
-      els.lookupSubmitBtn.disabled = Boolean(submitting);
+      const busy = Boolean(submitting);
+      els.lookupSubmitBtn.disabled = busy;
+      els.lookupSubmitBtn.textContent = busy
+        ? LOOKUP_SUBMIT_LOADING_LABEL
+        : LOOKUP_SUBMIT_DEFAULT_LABEL;
     }
   }
 
@@ -364,6 +371,10 @@
   }
 
   function clearLookupError() {
+    if (lookupErrorAnim) {
+      lookupErrorAnim.cancel();
+      lookupErrorAnim = null;
+    }
     if (els.lookupError) els.lookupError.hidden = true;
     [els.lookupInput, els.lookupPin].forEach((input) => {
       if (!input) return;
@@ -374,6 +385,7 @@
 
   function showInlineLookupError(title, desc) {
     if (els.lookupError && els.lookupErrorTitle && els.lookupErrorDesc) {
+      const wasVisible = !els.viewLookup.hidden && !els.lookupError.hidden;
       els.lookupErrorTitle.textContent = title;
       els.lookupErrorDesc.textContent = desc;
       els.lookupError.hidden = false;
@@ -386,6 +398,38 @@
         els.lookupPin.setAttribute("aria-describedby", "lookupError");
       }
       showOnly(els.viewLookup);
+      if (lookupErrorAnim) {
+        lookupErrorAnim.cancel();
+        lookupErrorAnim = null;
+      }
+      if (typeof els.lookupError.animate === "function") {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced) {
+          lookupErrorAnim = els.lookupError.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { duration: 150, easing: "ease" }
+          );
+        } else if (wasVisible) {
+          lookupErrorAnim = els.lookupError.animate(
+            [
+              { transform: "translateX(0)" },
+              { transform: "translateX(-5px)" },
+              { transform: "translateX(4px)" },
+              { transform: "translateX(-2px)" },
+              { transform: "translateX(0)" },
+            ],
+            { duration: 260, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+          );
+        } else {
+          lookupErrorAnim = els.lookupError.animate(
+            [
+              { opacity: 0, transform: "translateY(-4px) scale(0.98)" },
+              { opacity: 1, transform: "translateY(0) scale(1)" },
+            ],
+            { duration: 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+          );
+        }
+      }
       els.lookupInput.focus();
       return;
     }
@@ -439,8 +483,10 @@
     }
 
     setLookupSubmitting(true);
-    clearLookupError();
-    showOnly(els.viewLoading);
+    if (!opts.inlineForm) {
+      clearLookupError();
+      showOnly(els.viewLoading);
+    }
 
     try {
       const res = await fetch("/api/pass", {
@@ -546,6 +592,7 @@
         }
       }
 
+      clearLookupError();
       renderMemberCard(data.member, passToken);
     } catch (err) {
       if (mySeq !== reqSeq) return;
@@ -733,8 +780,6 @@
   });
 
   let copyResetTimer = null;
-  const copyIconEl = els.copyLinkBtn ? els.copyLinkBtn.querySelector("svg") : null;
-  const defaultCopySvg = copyIconEl ? copyIconEl.innerHTML : "";
 
   els.copyLinkBtn.addEventListener("click", async () => {
     const url = activePassToken
@@ -745,13 +790,9 @@
       clearTimeout(copyResetTimer);
       els.copyLinkLabel.textContent = "Link Kopyalandı";
       els.copyLinkBtn.classList.add("is-copied");
-      if (copyIconEl) {
-        copyIconEl.innerHTML = '<polyline points="20 6 9 17 4 12"/>';
-      }
       copyResetTimer = setTimeout(() => {
         els.copyLinkLabel.textContent = "Kart Linkini Kopyala";
         els.copyLinkBtn.classList.remove("is-copied");
-        if (copyIconEl) copyIconEl.innerHTML = defaultCopySvg;
       }, 2000);
     } catch {
       window.prompt("Özel kart bağlantınız:", url);
@@ -761,6 +802,7 @@
   els.forgetDeviceBtn.addEventListener("click", () => {
     if (!forgetConfirmArmed) {
       forgetConfirmArmed = true;
+      clearTimeout(forgetConfirmTimer);
       els.forgetDeviceBtn.textContent = FORGET_CONFIRM_LABEL;
       els.forgetDeviceBtn.classList.add("is-confirming");
       forgetConfirmTimer = setTimeout(resetForgetConfirm, 3000);

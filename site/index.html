@@ -40,7 +40,7 @@
   <link rel="preload" href="/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/tokens.css?v=5">
-  <link rel="stylesheet" href="/style.css?v=34">
+  <link rel="stylesheet" href="/style.css?v=35">
   <link rel="stylesheet" href="/theme-core.css?v=11">
   <script src="/theme-boot.js?v=10"></script>
 
@@ -321,7 +321,9 @@
       </button>
       <button type="button" class="menu-btn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menu">
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 6h16M4 12h16M4 18h16" />
+          <line class="menu-line menu-line--top" x1="4" y1="6" x2="20" y2="6" />
+          <line class="menu-line menu-line--mid" x1="4" y1="12" x2="20" y2="12" />
+          <line class="menu-line menu-line--bot" x1="4" y1="18" x2="20" y2="18" />
         </svg>
       </button>
     </div>
@@ -909,9 +911,14 @@
                 </svg></span>
               <div class="contact-mail-tools">
                 <button type="button" class="copy-email-btn copy-email-btn--compact" data-copy-email="iletisim@esoguespor.org" aria-label="iletisim@esoguespor.org adresini kopyala">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-copy" />
-                  </svg>
+                  <span class="copy-icon-stack" aria-hidden="true">
+                    <svg class="icon icon-copy" aria-hidden="true">
+                      <use href="#i-copy" />
+                    </svg>
+                    <svg class="icon icon-check" aria-hidden="true">
+                      <use href="#i-check" />
+                    </svg>
+                  </span>
                   <span>Kopyala</span>
                 </button>
                 <svg class="icon contact-ext" aria-hidden="true">
@@ -1010,9 +1017,14 @@
                 <span class="btn-top">E-posta Gönder</span>
               </a>
               <button type="button" class="copy-email-btn copy-email-btn--lg" data-copy-email="sponsor@esoguespor.org">
-                <svg class="icon" aria-hidden="true">
-                  <use href="#i-copy" />
-                </svg>
+                <span class="copy-icon-stack" aria-hidden="true">
+                  <svg class="icon icon-copy" aria-hidden="true">
+                    <use href="#i-copy" />
+                  </svg>
+                  <svg class="icon icon-check" aria-hidden="true">
+                    <use href="#i-check" />
+                  </svg>
+                </span>
                 <span>E-posta Adresini Kopyala</span>
               </button>
             </div>
@@ -1174,7 +1186,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="/data.js?v=14" defer></script>
-  <script src="/script.js?v=25" defer></script>
+  <script src="/script.js?v=26" defer></script>
   <script src="/themes.js?v=25" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>

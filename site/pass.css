@@ -342,6 +342,7 @@ html.light-mode .lookup-error strong {
 }
 
 .link-danger {
+  position: relative;
   appearance: none;
   border: none;
   background: none;
@@ -359,12 +360,49 @@ html.light-mode .lookup-error strong {
   text-underline-offset: 3px;
   transition: color 180ms ease, transform 140ms var(--ease-out);
 }
+.link-danger::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 10px;
+  height: 2px;
+  border-radius: 99px;
+  background: currentColor;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
 .link-danger:active {
   transform: scale(0.96);
 }
 .link-danger.is-confirming {
   color: #fecaca;
-  font-weight: 700;
+  text-decoration: none;
+  animation: forget-confirm-in 160ms var(--ease-out) backwards;
+}
+.link-danger.is-confirming::after {
+  opacity: 0.9;
+  animation: forget-countdown 3000ms linear forwards;
+}
+@keyframes forget-confirm-in {
+  from {
+    transform: scale(0.97);
+    opacity: 0.82;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes forget-countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
 }
 @media (hover: hover) and (pointer: fine) {
   .link-danger:hover {
@@ -567,7 +605,7 @@ html.light-mode .lookup-error strong {
   transition: transform 280ms var(--ease-out), box-shadow 250ms ease;
 }
 .pass-card.is-tilting {
-  transition: box-shadow 250ms ease;
+  transition: transform 75ms linear, box-shadow 250ms ease;
   will-change: transform;
 }
 
@@ -1091,6 +1129,27 @@ html.light-mode .lookup-error strong {
   border-color: var(--teal);
   color: var(--teal);
 }
+.copy-icon-stack {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.copy-icon-stack svg {
+  grid-area: 1 / 1;
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+.copy-icon-stack .icon-check {
+  opacity: 0;
+  transform: scale(0.72);
+}
+.btn-ghost.is-copied .icon-copy {
+  opacity: 0;
+  transform: scale(0.72);
+}
+.btn-ghost.is-copied .icon-check {
+  opacity: 1;
+  transform: scale(1);
+}
 .btn-ghost svg {
   width: 16px;
   height: 16px;
@@ -1198,6 +1257,25 @@ html.light-mode .lookup-error strong {
   .back-link,
   .link-danger {
     transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, opacity 150ms ease;
+  }
+  .copy-icon-stack svg {
+    transition: opacity 150ms ease;
+  }
+  .copy-icon-stack .icon-check,
+  .btn-ghost.is-copied .icon-copy,
+  .btn-ghost.is-copied .icon-check {
+    transform: none;
+  }
+  .link-danger.is-confirming {
+    animation: none;
+  }
+  .link-danger::after {
+    transition: opacity 150ms ease;
+  }
+  .link-danger.is-confirming::after {
+    animation: none;
+    transform: scaleX(1);
+    opacity: 0.9;
   }
   .btn-primary:hover,
   .btn-primary:active,

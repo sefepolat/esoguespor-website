@@ -515,7 +515,11 @@
     }
 
     // Takvim Izgarasını Çiz
-    function renderCalendar() {
+    let calDaysAnim = null;
+    let calEmptyAnim = null;
+
+    function renderCalendar(stepDir = 0) {
+      const emptyWasHidden = monthEmptyEl ? monthEmptyEl.hidden : true;
       daysContainer.innerHTML = '';
       const firstDayOfMonth = new Date(viewYear, viewMonth, 1);
       const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
@@ -610,17 +614,58 @@
               text: formatYearReturnLabel(jumpTarget)
             });
             jumpBtn.addEventListener('click', () => {
+              const currentStamp = viewYear * 12 + viewMonth;
+              const targetStamp = jumpTarget.getFullYear() * 12 + jumpTarget.getMonth();
+              const jumpDir = targetStamp >= currentStamp ? 1 : -1;
               viewYear = jumpTarget.getFullYear();
               viewMonth = jumpTarget.getMonth();
-              renderCalendar();
+              renderCalendar(jumpDir);
               if (prevBtn) prevBtn.focus();
             });
             monthEmptyEl.appendChild(jumpBtn);
           }
           monthEmptyEl.hidden = false;
+          if (emptyWasHidden && typeof monthEmptyEl.animate === 'function') {
+            if (calEmptyAnim) {
+              calEmptyAnim.cancel();
+              calEmptyAnim = null;
+            }
+            const isReduced = reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+            calEmptyAnim = isReduced
+              ? monthEmptyEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: 'ease' })
+              : monthEmptyEl.animate(
+                [
+                  { opacity: 0, transform: 'translateY(-4px)' },
+                  { opacity: 1, transform: 'translateY(0)' }
+                ],
+                { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+              );
+          }
         } else {
+          if (calEmptyAnim) {
+            calEmptyAnim.cancel();
+            calEmptyAnim = null;
+          }
           monthEmptyEl.hidden = true;
         }
+      }
+
+      if (stepDir !== 0 && typeof daysContainer.animate === 'function') {
+        if (calDaysAnim) {
+          calDaysAnim.cancel();
+          calDaysAnim = null;
+        }
+        const isReduced = reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const shiftX = stepDir > 0 ? 12 : -12;
+        calDaysAnim = isReduced
+          ? daysContainer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: 'ease' })
+          : daysContainer.animate(
+            [
+              { opacity: 0, transform: `translateX(${shiftX}px)` },
+              { opacity: 1, transform: 'translateX(0)' }
+            ],
+            { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+          );
       }
     }
 
@@ -783,7 +828,7 @@
         viewMonth = 11;
         viewYear--;
       }
-      renderCalendar();
+      renderCalendar(-1);
     });
 
     nextBtn.addEventListener('click', () => {
@@ -792,7 +837,7 @@
         viewMonth = 0;
         viewYear++;
       }
-      renderCalendar();
+      renderCalendar(1);
     });
 
     refreshView();
@@ -880,13 +925,52 @@
 
   // Masaüstü için Mikro Etkileşimler (Hover ve Pointer kontrolleri — mobilde scroll kasmaz)
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    // 1. Delegated Spotlight Cursor Tracking (Dinamik takvim kartları dahil her zaman aktif)
+    // 1. Delegated Spotlight Cursor Tracking (Dinamik takvim kartları dahil, rAF + rect önbellekli)
+    let spotCard = null;
+    let spotRect = null;
+    let spotRaf = 0;
+    let spotX = 0;
+    let spotY = 0;
+
+    const invalidateSpotRect = () => {
+      spotRect = null;
+    };
+    window.addEventListener('scroll', invalidateSpotRect, { passive: true });
+    window.addEventListener('resize', invalidateSpotRect, { passive: true });
+
+    document.addEventListener('pointerenter', e => {
+      const target = e.target;
+      if (target && target.classList && target.classList.contains('spotlight-card')) {
+        spotCard = target;
+        spotRect = target.getBoundingClientRect();
+      }
+    }, { capture: true, passive: true });
+
+    document.addEventListener('pointerleave', e => {
+      if (e.target === spotCard) {
+        spotCard = null;
+        spotRect = null;
+      }
+    }, { capture: true, passive: true });
+
     document.addEventListener('pointermove', e => {
       const card = e.target && e.target.closest ? e.target.closest('.spotlight-card') : null;
       if (!card) return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      if (card !== spotCard) {
+        spotCard = card;
+        spotRect = card.getBoundingClientRect();
+      } else if (!spotRect) {
+        spotRect = card.getBoundingClientRect();
+      }
+      spotX = e.clientX;
+      spotY = e.clientY;
+      if (spotRaf) return;
+      spotRaf = requestAnimationFrame(() => {
+        spotRaf = 0;
+        if (!spotCard || !spotRect) return;
+        spotCard.style.setProperty('--mouse-x', `${(spotX - spotRect.left).toFixed(1)}px`);
+        spotCard.style.setProperty('--mouse-y', `${(spotY - spotRect.top).toFixed(1)}px`);
+      });
     }, { passive: true });
 
     // 2. 3D Interactive Tilt (Hero Logo & Oyun Kartları — takip/bırakış transition ayrıştırılmış)
@@ -1005,10 +1089,18 @@
 
   // Ayrı "E-posta Adresini Kopyala" butonları (mailto: bağlantıları engellenmez)
   document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    let copyResetTimer = null;
     btn.addEventListener('click', () => {
       const email = (btn.getAttribute('data-copy-email') || '').trim();
       if (email) {
-        copyText(email).then(() => showToast(`${email} panoya kopyalandı!`));
+        copyText(email).then(() => {
+          clearTimeout(copyResetTimer);
+          btn.classList.add('is-copied');
+          copyResetTimer = setTimeout(() => {
+            btn.classList.remove('is-copied');
+          }, 2000);
+          showToast(`${email} panoya kopyalandı!`);
+        });
       }
     });
   });
