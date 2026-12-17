@@ -40,8 +40,10 @@ img { max-width: 100%; display: block; }
   stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none;
 }
 
+html.menu-open,
 body.menu-open {
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 /* Navbar (Yüzen Ada Geçişi + Mobilde Akıllı Gizle/Göster) */

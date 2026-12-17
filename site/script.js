@@ -31,6 +31,7 @@
     if (!navEl.classList.contains('open')) return;
     navEl.classList.remove('open');
     document.body.classList.remove('menu-open');
+    document.documentElement.classList.remove('menu-open');
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-label', 'Menüyü aç');
     if (restoreFocus) menuBtn.focus();
@@ -38,6 +39,7 @@
   menuBtn.addEventListener('click', () => {
     const open = navEl.classList.toggle('open');
     document.body.classList.toggle('menu-open', open);
+    document.documentElement.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
   });
