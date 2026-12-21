@@ -88,7 +88,7 @@
       img.addEventListener('error', () => {
         if (img.dataset.fallbackApplied) return;
         img.dataset.fallbackApplied = '1';
-        img.src = 'img/genelduyuru.webp';
+        img.src = 'img/duyurular/genelduyuru.webp';
       });
       slide.appendChild(el('div', { class: 'slide-media' }, [img]));
     }
@@ -1286,7 +1286,7 @@
         const isOnline = /online|çevrimiçi|sesli/i.test(ev.place || '');
         const imageUrl = ev.image
           ? (/^https?:\/\//i.test(ev.image) ? ev.image : `https://esoguespor.org/${String(ev.image).replace(/^\/+/, '')}`)
-          : 'https://esoguespor.org/img/og-image.jpg?v=2';
+          : 'https://esoguespor.org/img/marka/og-image.jpg?v=2';
         const node = {
           '@type': 'Event',
           name: ev.title,

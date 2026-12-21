@@ -58,7 +58,7 @@ Tüm yazı tipleri harici CDN gecikmelerini önlemek amacıyla yerel `.woff2` ol
     ├── robots.txt      # Arama motoru indeksleme rehberi
     ├── sitemap.xml     # Site haritası
     ├── fonts/          # Yerel font dosyaları (.woff2)
-    └── img/            # Logo, afiş ve optimize edilmiş WebP görselleri
+    └── img/            # Optimize görseller (marka/, oyunlar/, duyurular/, ikonlar/)
 ```
 
 ---
@@ -92,14 +92,14 @@ Duyurular ve etkinlikler tek bir merkezden, `site/data.js` dosyasından yönetil
   tag: "Kayıtlar Açık",                       // Rozet etiketi
   title: "Aktif üye alımları başladı!",       // Duyuru başlığı
   text: "Aramıza katılmak için formu doldur.", // Açıklama metni
-  image: "img/kayit.png",                     // Önerilen boyut: 1600x640 px
+  image: "img/duyurular/kayit.webp",          // Önerilen boyut: 1920x1080 px (16:9)
   alt: "Duyuru görseli açıklaması",
   link: "https://forms.gle/...",              // Tıklama linki (opsiyonel)
   linkText: "Forma Git"                       // 3D buton metni (opsiyonel)
 }
 ```
 
-> **Görsel İpucu:** Duyuru görsellerini `site/img/` klasörüne ekleyin. Dosya adlarında boşluk ve Türkçe karakter kullanmamaya özen gösterin.
+> **Görsel İpucu:** Duyuru görsellerini `site/img/duyurular/` klasörüne ekleyin. Dosya adlarında boşluk ve Türkçe karakter kullanmamaya özen gösterin.
 
 ### Yeni Etkinlik Eklemek (`EVENTS`)
 

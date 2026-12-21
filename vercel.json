@@ -41,6 +41,30 @@
     {
       "source": "/pass/:code",
       "destination": "/pass"
+    },
+    {
+      "source": "/img/logo-96.png",
+      "destination": "/img/marka/logo-96.png"
+    },
+    {
+      "source": "/img/logo-400.webp",
+      "destination": "/img/marka/logo-400.webp"
+    },
+    {
+      "source": "/img/og-image.jpg",
+      "destination": "/img/marka/og-image.jpg"
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": "/img/ikonlar/apple-touch-icon.png"
+    },
+    {
+      "source": "/favicon-96.png",
+      "destination": "/img/ikonlar/favicon-96.png"
+    },
+    {
+      "source": "/favicon-192.png",
+      "destination": "/img/ikonlar/favicon-192.png"
     }
   ],
   "headers": [
