@@ -7,6 +7,7 @@
     var p = new URLSearchParams(window.location.search);
     var t = p.get('theme');
     var d = new Date();
+    var y = d.getFullYear();
     var m = d.getMonth();
     var g = d.getDate();
     var isNov10 = (t === 'nov10') || (!t && m === 10 && g === 10);
@@ -20,6 +21,7 @@
       (m === 4 && g >= 18 && g <= 20) ||
       (m === 3 && g >= 22 && g <= 24) ||
       (m === 7 && g >= 29 && g <= 31) ||
+      (y === 2027 && m === 0 && g >= 4 && g <= 15) ||
       m === 11 ||
       (m === 0 && g <= 7) ||
       (m === 2 && g >= 21) ||

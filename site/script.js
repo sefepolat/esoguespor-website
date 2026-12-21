@@ -66,7 +66,31 @@
   const counterEl = document.getElementById('slider-counter');
   const liveEl = document.getElementById('slider-live');
   const pauseBtn = document.getElementById('slider-pause');
-  const announcements = typeof ANNOUNCEMENTS !== 'undefined' ? ANNOUNCEMENTS : [];
+  function parseAnnouncementBound(raw, isEnd) {
+    const str = String(raw || '').trim();
+    if (!str) return null;
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+    if (m) {
+      return isEnd
+        ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 23, 59, 59, 999).getTime()
+        : new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 0, 0, 0, 0).getTime();
+    }
+    const t = new Date(str).getTime();
+    return Number.isNaN(t) ? null : t;
+  }
+
+  function isAnnouncementActive(a, nowMs) {
+    if (!a) return false;
+    const startMs = parseAnnouncementBound(a.startDate, false);
+    if (startMs !== null && nowMs < startMs) return false;
+    const endMs = parseAnnouncementBound(a.endDate, true);
+    if (endMs !== null && nowMs > endMs) return false;
+    return true;
+  }
+
+  const nowAnnMs = Date.now();
+  const announcements = (typeof ANNOUNCEMENTS !== 'undefined' && Array.isArray(ANNOUNCEMENTS) ? ANNOUNCEMENTS : [])
+    .filter(a => isAnnouncementActive(a, nowAnnMs));
 
   announcements.forEach((a, i) => {
     const hasLink = Boolean(a.link);

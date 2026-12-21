@@ -112,8 +112,10 @@
 
   // 2. ÖNCELİK: Mevsimsel & Üniversite Dönemleri
   function getSeasonalDateTheme(now) {
+    const y = now.getFullYear();
     const m = now.getMonth();
     const d = now.getDate();
+    if (y === 2027 && m === 0 && d >= 4 && d <= 15) return 'finals'; // 4–15 Ocak 2027 (Final Haftası, Kış temasını ezer)
     if (m === 11 || (m === 0 && d <= 7)) return 'winter';          // 1 Aralık – 7 Ocak
     if ((m === 2 && d >= 21) || (m === 3 && d <= 15)) return 'sakura'; // 21 Mart – 15 Nisan
     if ((m === 5 && d >= 21) || m === 6 || m === 7) return 'summer'; // 21 Haziran – 31 Ağustos (29-31 Ağu: 30 Ağustos ezer)

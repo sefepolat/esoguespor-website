@@ -36,7 +36,7 @@
     member: {
       code: "ESOGU-042",
       name: "Emre Kaya",
-      nickname: "KayaWave#TR1",
+      studentNo: "152120231042",
       role: "Aktif Üye",
       tier: "member",
       term: "2026–2027",
@@ -46,7 +46,7 @@
     player: {
       code: "ESOGU-011",
       name: "Mert Demir",
-      nickname: "VortexAim#ESOGU",
+      studentNo: "152120221018",
       role: "Takım Oyuncusu",
       tier: "player",
       term: "2026–2027",
@@ -56,7 +56,7 @@
     board: {
       code: "ESOGU-001",
       name: "Kadir Yılmaz",
-      nickname: "Commander#26",
+      studentNo: "152120211005",
       role: "Yönetim Kurulu",
       tier: "board",
       term: "2026–2027",
@@ -66,7 +66,7 @@
     passive: {
       code: "ESOGU-099",
       name: "Örnek Pasif Üye",
-      nickname: "OfflineGG",
+      studentNo: "152120201099",
       role: "Aktif Üye",
       tier: "member",
       term: "2025–2026",
@@ -339,9 +339,10 @@
     els.memberName.textContent = safeName;
     els.memberTierSub.textContent = meta.sub;
 
-    if (member.nickname) {
+    const studentNo = String(member.studentNo || "").trim();
+    if (studentNo) {
       els.memberNickWrap.hidden = false;
-      els.memberNick.textContent = member.nickname;
+      els.memberNick.textContent = studentNo;
     } else {
       els.memberNickWrap.hidden = true;
     }

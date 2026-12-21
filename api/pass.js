@@ -7,8 +7,8 @@
  *
  * Desteklenen Google E-Tablo sütunları:
  *   - Üye Kodu (zorunlu, örn: ESOGU-042)
- *   - Ad Soyad (zorunlu)
- *   - Nickname (opsiyonel)
+ *   - Ad Soyad    (zorunlu)
+ *   - Öğrenci No  (opsiyonel)
  *   - Statü    (Aktif Üye | Takım Oyuncusu | Yönetim Kurulu)
  *   - Dönem    (örn: 2026-2027)
  *   - Durum    (AKTİF | PASİF)
@@ -510,14 +510,18 @@ module.exports = async function handler(req, res) {
     "name",
     "fullname",
   ]);
-  const colNick = findColumnIndex(headers, [
-    "nickname",
-    "nick",
-    "oyunnicki",
-    "oyunicinnickname",
-    "oyunicinickname",
-    "ign",
-    "tag",
+  const colStudentNo = findColumnIndex(headers, [
+    "ogrencino",
+    "ogrencinumarasi",
+    "ogrencinumaraniz",
+    "ogrno",
+    "okulno",
+    "okulnumarasi",
+    "studentno",
+    "studentid",
+    "studentnumber",
+    "numara",
+    "no",
   ]);
   const colStatusRole = findColumnIndex(headers, [
     "statu",
@@ -620,8 +624,8 @@ module.exports = async function handler(req, res) {
   const statuText = colStatusRole !== -1 ? (match[colStatusRole] || "").trim() : "Aktif Üye";
   const { tier, label } = resolveTier(statuText);
   const active = colActive !== -1 ? isStatusActive(match[colActive]) : false;
-  const rawNick = colNick !== -1 ? (match[colNick] || "").trim() : "";
-  const nickname = isPlaceholderValue(rawNick) ? "" : rawNick;
+  const rawStudentNo = colStudentNo !== -1 ? (match[colStudentNo] || "").trim() : "";
+  const studentNo = isPlaceholderValue(rawStudentNo) ? "" : rawStudentNo;
 
   sendJson(res, 200, {
     ok: true,
@@ -630,7 +634,7 @@ module.exports = async function handler(req, res) {
     member: {
       code: (match[colCode] || "").trim(),
       name: (match[colName] || "").trim(),
-      nickname,
+      studentNo,
       role: label,
       tier,
       term: colTerm !== -1 && match[colTerm] ? match[colTerm].trim() : "2026–2027",

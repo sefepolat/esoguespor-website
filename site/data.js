@@ -9,6 +9,8 @@
  *   alt      : Görselin alternatif metni (ekran okuyucular ve görsel yüklenmezse için)
  *   link     : (opsiyonel) Tıklanınca gidilecek adres
  *   linkText : (opsiyonel) Bağlantı rozetinin yazısı
+ *   startDate: (opsiyonel) Yayına giriş tarihi ("YYYY-AA-GG" veya "YYYY-AA-GGTSS:DD", dahil)
+ *   endDate  : (opsiyonel) Yayından kalkış tarihi ("YYYY-AA-GG" veya "YYYY-AA-GGTSS:DD", gün sonuna kadar dahil)
  *
  * ETKİNLİK alanları:
  *   date          : "YYYY-AA-GG" ya da "YYYY-AA-GGTSS:DD" (örn. "2026-12-15T19:00")
@@ -24,12 +26,13 @@
  *   "auto"       : Takvime göre otomatik çalışır.
  *                  1. Öncelik (Her zaman ezer): 10 Kasım, 29 Ekim (28-30 Eki),
  *                     19 Mayıs (18-20 May), 23 Nisan (22-24 Nis), 30 Ağustos (29-31 Ağu)
- *                  2. Öncelik: Kış (1 Ara–7 Oca), Bahar/Sakura (21 Mar–15 Nis),
+ *                  2. Öncelik: Final Haftası (4–15 Oca 2027, Kış temasını ezer),
+ *                     Kış (1 Ara–7 Oca), Bahar/Sakura (21 Mar–15 Nis),
  *                     Yaz (21 Haz–31 Ağu, 29-31 Ağu hariç),
  *                     Hoş Geldin Kampüs (15 Eyl–10 Eki),
  *                     Cadılar Bayramı (24 Eki–2 Kas, 28-30 Eki hariç),
  *                     Sonbahar (11 Eki–30 Kas, Cadılar Bayramı & 10 Kas hariç)
- *   "finals"     : Final Haftası modu (manuel; Milli Bayramlar yine önceliklidir)
+ *   "finals"     : Final Haftası modu (4–15 Oca 2027 otomatik; diğer zamanlar manuel, Milli Bayramlar önceliklidir)
  *   "tournament" : Büyük Turnuva / Şampiyonluk modu (manuel; Milli Bayramlar yine önceliklidir)
  *   "winter" / "sakura" / "spring" / "summer" / "autumn" / "campus" / "halloween" / "oct29" / "may19" / "apr23" / "aug30" / "nov10"
  *   "none"       : Tüm dönemsel temaları kapatır
@@ -50,65 +53,31 @@ const TOURNAMENT_TICKER = [
 const ANNOUNCEMENTS = [
   {
     tag: "Kayıtlar Açık",
-    title: "Aktif üye alımları başladı!",
-    text: "Aramıza katılmak için kayıt formunu doldur.",
+    title: "Aktif Üye Alımları Açık",
+    text: "League of Legends, VALORANT ve Teamfight Tactics turnuvalarımızda mücadele etmek veya topluluk etkinliklerimize katılmak için kayıt formunu doldur.",
     image: "img/duyurular/kayit.webp",
     width: 1920,
     height: 1080,
-    alt: "ESOGÜ E-Spor Kulübü aktif üye alımları başladı",
+    alt: "ESOGÜ E-Spor Kulübü aktif üye alımları açık",
     link: "/kayit",
-    linkText: "Forma Git"
+    linkText: "Kayıt Formu"
   },
   {
-    tag: "Turnuva",
-    title: "Eskişehir'deki LoL Kafe Kupası Elemesi heyecanı MCY E-Spor'da başlıyor!",
-    text: "Tüm Türkiye'de 32 kafede yapılacak LoL Kafe Kupası Elemeleri'nden biri 19 Aralık 2026 Cumartesi günü MCY E-Spor internet kafede olacak. Unutmadan yerini ayır, playoff'a katılma şansını kaçırma!",
-    image: "img/duyurular/mcy-lol-kafe-elemesi.webp",
+    tag: "Final Haftası",
+    title: "Final Haftasında Başarılar — Bahar Sezonu Geliyor",
+    text: "Tüm ESOGÜ öğrencilerine final sınavlarında başarılar! Sınavlar biter bitmez LoL, VALORANT ve TFT kulüp etkinlikleriyle geri dönüyoruz; duyurular için WhatsApp topluluğumuzda yerini al.",
+    image: "img/duyurular/genelduyuru.webp",
     width: 1920,
     height: 1080,
-    alt: "Kafe Kupası MCY Espor Kafe Elemesi - 19 Aralık 11.00",
-    link: "https://optimi.gg/eskisehir---lol-kafe-kupasi-elemesi---mcy-espor",
-    linkText: "Kayıt Ol"
-  },
-  {
-    tag: "Turnuva",
-    title: "Eskişehir'deki LoL Kafe Kupası Elemesi heyecanı LEO Game Center'da başlıyor!",
-    text: "Tüm Türkiye'de 32 kafede yapılacak LoL Kafe Kupası Elemeleri'nden biri 20 Aralık 2026 Pazar günü LEO Game Center internet kafede olacak. Unutmadan yerini ayır, playoff'a katılma şansını kaçırma!",
-    image: "img/duyurular/leo-lol-kafe-elemesi.webp",
-    width: 1920,
-    height: 1080,
-    alt: "Kafe Kupası LEO Game Center Espor Kafe Elemesi - 20 Aralık 11.00",
-    link: "https://optimi.gg/eskisehir---lol-kafe-kupasi-elemesi---leo-game-center",
-    linkText: "Kayıt Ol"
+    alt: "ESOGÜ E-Spor Kulübü Final Haftası Başarı Mesajı ve Bahar Sezonu Ön Duyurusu",
+    link: "/whatsapp",
+    linkText: "WhatsApp Topluluğu",
+    startDate: "2027-01-04",
+    endDate: "2027-01-15"
   }
 ];
 
-const EVENTS = [
-  {
-    date: "2026-12-19T11:00",
-    title: "Eskişehir - LoL Kafe Kupası Elemesi - MCY Espor",
-    game: "League of Legends",
-    gameCode: "lol",
-    place: "MCY E-spor internet kafe",
-    placeLink: "https://maps.app.goo.gl/2UEf1bvgTjZJKhNy7",
-    prize: "Kafe Kupası Play-off Aşaması Katılım Hakkı + Kupa Bardak",
-    status: "Kayıtlar Açık",
-    link: "https://optimi.gg/eskisehir---lol-kafe-kupasi-elemesi---mcy-espor",
-    linkText: "Kayıt Ol"
-  },
-  {
-    date: "2026-12-20T11:00",
-    title: "Eskişehir - LoL Kafe Kupası Elemesi - LEO Game Center",
-    game: "League of Legends",
-    gameCode: "lol",
-    place: "LEO Game Center internet kafe",
-    placeLink: "https://maps.app.goo.gl/EYPMBnXbFPNNKyiSA",
-    prize: "Kafe Kupası Play-off Aşaması Katılım Hakkı + Kupa Bardak",
-    status: "Kayıtlar Açık",
-    link: "https://optimi.gg/eskisehir---lol-kafe-kupasi-elemesi---leo-game-center",
-    linkText: "Kayıt Ol"
-  }
-];
+const EVENTS = [];
 
 const FAQS = [
   {
