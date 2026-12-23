@@ -377,8 +377,8 @@
     .filter(ev => ev && !Number.isNaN(new Date(ev.date).getTime()) && parseEventDate(ev.date) !== null)
     .sort((a, b) => parseEventDate(a.date).date - parseEventDate(b.date).date);
 
-  if (events.length) {
-    const calEl = document.getElementById('etkinlikler');
+  const calEl = document.getElementById('etkinlikler');
+  if (calEl) {
     const navEvents = document.getElementById('nav-events');
     const heroNextEl = document.getElementById('hero-next-event');
     const monthTitle = document.getElementById('cal-month-title');
@@ -460,7 +460,8 @@
       const meta = parsed ? getCountdownMeta(parsed.date, parsed.hasTime) : null;
       return meta && !meta.isPast;
     });
-    const firstDate = parseEventDate((upcoming || events[0]).date).date;
+    const firstEvent = upcoming || events[0] || null;
+    const firstDate = firstEvent ? parseEventDate(firstEvent.date).date : new Date();
     let viewYear = firstDate.getFullYear();
     let viewMonth = firstDate.getMonth();
 
@@ -740,7 +741,9 @@
       if (!items || items.length === 0) {
         eventsList.appendChild(el('li', {
           class: 'no-events-box',
-          text: 'Seçilen filtrede planlanmış turnuva bulunmuyor. Diğer oyunları veya tarihleri inceleyebilirsiniz.'
+          text: events.length === 0
+            ? 'Şu an planlanmış yaklaşan turnuva veya etkinlik bulunmuyor. Yeni etkinlikler açıklandığında burada yer alacak.'
+            : 'Seçilen filtrede planlanmış turnuva bulunmuyor. Diğer oyunları veya tarihleri inceleyebilirsiniz.'
         }));
         return;
       }
