@@ -18,7 +18,9 @@ main,footer{position:relative;z-index:1}
 
 /* WebGL yoksa durağan amblem; yazı her iki modda da koyu sahneye göre renklenir */
 .webgl-yok #sahne{background:#000 url("/img/sahne/amblem.webp") right -4vw center/auto 82% no-repeat}
-.webgl-yok .hareket{display:none}
+.webgl-yok .hareket,.sahne-dondu .hareket,.sahne-dondu .fener,.sahne-dondu .tema-soz button{display:none}
+/* yavaş bilgisayarda sahne tek karedir (scene.js); dar ekranda sayfayla birlikte kayar */
+@media (max-width:760px) and (max-aspect-ratio:3/2),(max-aspect-ratio:17/20){.sahne-dondu #sahne{position:absolute}}
 .webgl-yok .giris,.webgl-yok .ust:not(.dolu){--yazi:#eef1fb;--turuncu:#ffc592;--ust-golge:transparent;color:#eef1fb}
 
 /* üst çubuk: sahnede saydam, içerik bölümlerinde dolu */

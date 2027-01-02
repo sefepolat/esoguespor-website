@@ -16,7 +16,7 @@ Ağır framework'ler veya derleme (build) bağımlılıkları yerine; **saf HTML
 ## ✨ Öne Çıkan Özellikler
 
 ### 🎨 Tasarım
-- **Sahne:** İlk ekranda kulübün amblemi, sahne ışıkları altında üç boyutlu çizilir ve imlece göre hafifçe döner (`scene.js`, WebGL; kütüphane yok). WebGL yoksa aynı amblemin görseli görünür.
+- **Sahne:** İlk ekranda kulübün amblemi, sahne ışıkları altında üç boyutlu çizilir ve imlece göre hafifçe döner (`scene.js`, WebGL; kütüphane yok). WebGL yoksa aynı amblemin görseli görünür. Yavaş bilgisayarda sahne önce çözünürlüğünü düşürür, yetmezse hareketsiz tek kareye geçer.
 - **Renkler:** Koyu lacivert zemin (`#0d1127`) ve tonları, teal (`#69c5c3`) ve turuncu (`#F4A261`). Açık görünüm lacivertin açık tonlarını kullanır.
 - **3B butonlar:** Basınca çöken katmanlı butonlar (`.btn-3d`).
 - **Bölümler:** Ana sayfada bölümler sunum gibi ekrana oturur; oyun listesi ve ekip metinleri dokununca açılır.

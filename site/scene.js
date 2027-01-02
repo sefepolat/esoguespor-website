@@ -362,7 +362,8 @@ void main(){vec2 b=1./vec2(textureSize(uS,0)),u=gl_FragCoord.xy*b,q=(gl_FragCoor
   if (tema && ayar) { ayar.kar = 0; ayar.renk = null; } /* temada bütün sayfalar aynı ışıktadır */
   if (ayar) { d.aci = ayar.aci.slice(); d.hedef = ayar.aci.slice(); d.kar = ayar.kar || 0; if (ayar.renk) d.renk = ayar.renk.slice(); }
   var durus = d.hedef.slice(), darMq = matchMedia('(max-width: 760px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 17/20)'); /* style.css ile aynı eşik */
-  var kalite = 1, olcu = { w: 0, h: 0 }, bas = 0, son = 0, sure = [], calisiyor = false, hazir = false, istek = 0, durdu = false, zaman = 0;
+  var kalite = .3, isinma = 1, atla = 0, agir = 0, dondu = false, sirada = 0, piksel = new Uint8Array(4); /* hız uyumu: olc, dondur, uyum */
+  var olcu = { w: 0, h: 0 }, bas = 0, son = 0, sure = [], calisiyor = false, hazir = false, istek = 0, durdu = false, zaman = 0;
   var yagis = azHareket ? 0 : 1, kutlama = -1, ustCubuk = document.querySelector('body > .ust');
 
   function suz() {
@@ -385,7 +386,7 @@ void main(){vec2 b=1./vec2(textureSize(uS,0)),u=gl_FragCoord.xy*b,q=(gl_FragCoor
   function ciz(t) {
     var oran = olcu.w / olcu.h, dar = darMq.matches;
     var renk = gecici ? RENK[gecici] : ayar && ayar.renk || RENK.lol;
-    var dt = Math.min((t - son) / 1000, .05); son = t;
+    var dt = dondu ? 9 : Math.min((t - son) / 1000, .05), kay = dondu ? 0 : scrollY; son = t;
     if (!durdu) zaman += dt;
     var gec = azHareket || durdu ? 9 : (t - bas) / 1000;
     for (var i = 0; i < 5; i++) { /* ışıklar sırayla yanar */
@@ -395,8 +396,9 @@ void main(){vec2 b=1./vec2(textureSize(uS,0)),u=gl_FragCoord.xy*b,q=(gl_FragCoor
     d.kar = yum(d.kar, gecici ? 1 : ayar && ayar.kar || 0, dt, 5);
     for (i = 0; i < 3; i++) d.renk[i] = yum(d.renk[i], renk[i], dt, 5);
     d.acik = yum(d.acik, kok.classList.contains('light-mode') ? 1 : 0, azHareket ? 1 : dt, 8);
-    d.sal = azHareket || tema === 5 ? .3 : Math.sin(zaman * .35);
-    for (i = 0; i < 2; i++) { /* ağır bir metal gibi: hafif gecikir, az taşar, oturur */
+    d.sal = azHareket || dondu || tema === 5 ? .3 : Math.sin(zaman * .35);
+    if (dondu) { d.aci = durus.slice(); d.hiz = [0, 0]; }
+    else for (i = 0; i < 2; i++) { /* ağır bir metal gibi: hafif gecikir, az taşar, oturur */
       d.hiz[i] += ((d.hedef[i] + (azHareket || durdu || tema === 5 ? 0 : Math.sin(zaman * (.5 + i * .17)) * .035) - d.aci[i]) * 42 - d.hiz[i] * 10) * dt;
       d.aci[i] += d.hiz[i] * dt;
     }
@@ -414,8 +416,8 @@ void main(){vec2 b=1./vec2(textureSize(uS,0)),u=gl_FragCoord.xy*b,q=(gl_FragCoor
       var alt = dar ? py - ol : 1 - 2 * giris.offsetHeight / tuval.clientHeight, boy = ust - alt, G = Math.min(boy * (dar ? .70 : .64), dar ? oran * 1.66 / 1.5 : Math.min(oran * .66, (oran - px - .05) / .8)); /* uçları ekrandan taşmaz */
       py = alt + boy * (dar ? .07 : .12) + ol * .84; bay = [px + G * .02, ust - G * .17, G, ust - G * .17 - (py - ol * .84) + .012];
     }
-    if (dar) { ust += 2 * scrollY / tuval.clientHeight; bay[1] += 2 * scrollY / tuval.clientHeight; }
-    if (dar) py += 2 * scrollY / tuval.clientHeight; /* dar ekranda amblem bölümüyle birlikte kayar, yazının altına girmez */
+    if (dar) { ust += 2 * kay / tuval.clientHeight; bay[1] += 2 * kay / tuval.clientHeight; }
+    if (dar) py += 2 * kay / tuval.clientHeight; /* dar ekranda amblem bölümüyle birlikte kayar, yazının altına girmez */
     gl.uniform2f(yer.uR, olcu.w, olcu.h); gl.uniform2f(yer.uPos, px, py); gl.uniform1f(yer.uOlc, ol);
     gl.uniform2f(yer.uAci, d.aci[0], d.aci[1]); gl.uniform1fv(yer.uIsik, d.isik); gl.uniform1f(yer.uSal, d.sal);
     gl.uniform1f(yer.uAcik, d.acik); gl.uniform3fv(yer.uRenk, d.renk); gl.uniform1f(yer.uKar, d.kar); gl.uniform1f(yer.uZ, zaman); gl.uniform1f(yer.uUst, ust); gl.uniform4fv(yer.uBay, bay); gl.uniform1f(yer.uDar, dar ? 1 : 0); gl.uniform1f(yer.uBos, ayar && ayar.bos || tema === 4 && !ayar ? 1 : 0);
@@ -431,16 +433,45 @@ void main(){vec2 b=1./vec2(textureSize(uS,0)),u=gl_FragCoord.xy*b,q=(gl_FragCoor
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, ara); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.useProgram(P);
   }
+  /* Hız uyumu. İlk kareler küçük çizilip ölçülür; sahne yavaşsa önce çözünürlük düşer, yetmezse son görünüm tek kare olarak kalır.
+     Karar yalnızca kare aralığına değil çizimin gerçek süresine de bakar: pil tasarrufu ya da 30 Hz ekran yavaşlık sayılmaz. */
+  function olc() {
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, piksel);
+    var a = performance.now(); ciz(son);
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, piksel);
+    return performance.now() - a;
+  }
+  function dondur(tam) { /* tam: tam çözünürlükte bir karenin tahmini süresi (ms) */
+    dondu = durdu = true; calisiyor = false; kutlama = -1; kok.classList.add('sahne-dondu');
+    kalite = Math.max(.5, Math.min(1, Math.sqrt(500 / tam))); boyut(); ciz(performance.now());
+  }
+  function uyum(fark) { /* sahne donduysa true döner */
+    if (atla > 0) { atla--; return false; }
+    sure.push(fark);
+    if (sure.length < 12 && !(sure.length > 2 && sure.reduce(function (a, b) { return a + b; }) > 600)) return false;
+    var orta = sure.sort(function (a, b) { return a - b; })[sure.length >> 1]; sure = [];
+    if (orta <= 24) { agir = 0; return false; }
+    var ms = olc();
+    if (ms < 16 && ms < orta * .5) { atla = 120; return false; } /* yavaşlık sahneden değil */
+    if (kalite > .5) { kalite = Math.max(.5, kalite * Math.min(.8, Math.sqrt(17 / Math.max(ms, orta)))); boyut(); atla = 3; return false; }
+    if (orta > 45 && ms > 30 && ++agir > 1) { dondur(ms / (kalite * kalite)); return true; }
+    return false;
+  }
   function dongu(t) {
     if (!hazir || !gorunur() || document.hidden || ((azHareket || durdu) && t - istek > 900)) { calisiyor = false; return; }
-    if (son && t - son < 200) { /* yavaş cihazda çözünürlüğü düşür */
-      sure.push(t - son);
-      if (sure.length === 40) { sure.sort(function (a, b) { return a - b; }); if (sure[20] > 24 && kalite > .5) { kalite *= .8; boyut(); } sure = []; }
-    }
-    ciz(t);
+    if (isinma) {
+      ciz(t);
+      if (isinma++ > 2) {
+        for (var i = 0, ms = 1e9; i < 4 && ms > 21; i++) ms = Math.min(ms, olc());
+        isinma = 0; atla = 3;
+        if (ms > 21) { dondur(ms / (kalite * kalite)); return; } /* en düşük çözünürlükte bile akıcı olamaz */
+        kalite = 1; boyut(); ciz(t);
+      }
+    } else { if (uyum(t - son)) return; ciz(t); }
     requestAnimationFrame(dongu);
   }
   function calis() {
+    if (dondu) { if (!sirada) sirada = requestAnimationFrame(function (t) { sirada = 0; ciz(t); }); return; }
     istek = performance.now();
     if (!calisiyor && hazir && gorunur()) { calisiyor = true; son = performance.now(); requestAnimationFrame(dongu); } }
 
@@ -464,13 +495,17 @@ void main(){vec2 b=1./vec2(textureSize(uS,0)),u=gl_FragCoord.xy*b,q=(gl_FragCoor
   };
   g.src = '/img/sahne/amblem-3b.webp';
 
-  addEventListener('resize', function () { boyut(); calis(); });
-  addEventListener('scroll', calis, { passive: true });
-  document.addEventListener('visibilitychange', calis);
+  var bekle = 0;
+  addEventListener('resize', function () {
+    if (!dondu) { boyut(); calis(); return; }
+    clearTimeout(bekle); bekle = setTimeout(function () { boyut(); calis(); }, 200);
+  });
+  addEventListener('scroll', function () { if (!dondu) calis(); }, { passive: true });
+  document.addEventListener('visibilitychange', function () { if (!dondu) calis(); });
   document.addEventListener('mod-degisti', calis);
   document.addEventListener('sahne-renk', function (e) { gecici = e.detail; calis(); }); /* takvim filtresi ışığı değiştirir */
   document.addEventListener('kutla', function () { if (!azHareket && !durdu) { kutlama = 0; calis(); } });
-  document.addEventListener('hareket', function (e) { durdu = e.detail; d.hedef = durus.slice(); calis(); });
+  document.addEventListener('hareket', function (e) { if (dondu) return; durdu = e.detail; d.hedef = durus.slice(); calis(); });
   if (!azHareket) { /* fareyle bakış; dokunmatikte yana sürükleyerek çevrilir */
     addEventListener('pointermove', function (e) {
       if (durdu) return;
